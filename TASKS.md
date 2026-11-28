@@ -40,6 +40,19 @@ templates (`SEREN/npcs/tables/roles/`), the hostile tier, the antagonist templat
 the adventurers, and the builder tables (`seren/BUILDER-TABLES.md`). The original SEREN research had more;
 it was narrowed by trope research so a town could be generated the moment it's entered. The well depends
 on these, so they come before it's built.
+Jay: "It's possible the design doesn't fit the stated goal." The core was **a town generated when it's
+entered** (not in advance), and **each NPC with their own grudges and opinions once the party has dealt
+with them, kept as a ledger**. Checked against `SEREN/docs/npc-containers.md` (24 Aug), open:
+- **The town when entered.** The spec generates *people* when met, but nothing generates the *town* when
+  the player walks in. There's no town record: its places, its trouble, its mood, which roles live there
+  (empty slots until met). What gets made on entry, and is that the well's job or its own step?
+- **The NPC ledger as data.** Grudges and opinions exist only as prose in each person's interactions log
+  ("He noticed that."), which the Director and the well can't read. Only full antagonists have a `grudge`
+  field. Needed as fields: stance toward the player and each companion, and why; debts and favours both
+  ways; promises made; maybe NPC-to-NPC ties ("who drinks with whom") and the town's view of the party.
+- **What counts as "met"** (the spec's own open question): the proposal was "the player asks them
+  something, or the DM names them".
+- **Whether the 24 Aug design needs reworking** to fit these goals, or only extending.
 
 **4. Villain moves: the next major set of decisions.** 90 researched, scored, picker built
 ([The Villain Cut](https://claude.ai/artifact/KUajGQbVNezf3PGXiX6yA9)), cut not made. Correct the
