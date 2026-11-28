@@ -66,7 +66,8 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   content, once it's in it's just more of the campaign. Main beast, Jay's: **the grenade**, integration as a
   checklist of changes, "an onramp, not a checklist... otherwise it's a grenade not a mini book"; and the
   seam (the campaign suddenly feels different). Proposal: released piece by piece through the payload
-  and the Director's pacing, never applied. Earlier note: its DM side stays on the server and the narrator gets one line at a time;
+  and the Director's pacing, never applied. Picker: [The Onramp](https://claude.ai/artifact/1UGCEPuPaiAN6ZWtLAuoy8).
+  Earlier note: its DM side stays on the server and the narrator gets one line at a time;
   does the player side become a new chapter in the in-game book; do its fronts get clocks the Director runs?
 - **The wait, and how a trip looks to the player** (widened 27 Nov, from question 5): most trips should
   happen quietly in the background (the well opens with about a session of fuel left), so there's no visible
