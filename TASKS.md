@@ -67,7 +67,12 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   checklist of changes, "an onramp, not a checklist... otherwise it's a grenade not a mini book"; and the
   seam (the campaign suddenly feels different). Jay, corrected: **not released by the server** ("a bunch
   of mini grenades"); the mini book becomes **slots the DM can see** and uses by judgement (truths fogged),
-  and it arrives with **its own handling instructions**, a short system prompt on how to treat it. Picker: [The Onramp](https://claude.ai/artifact/1UGCEPuPaiAN6ZWtLAuoy8).
+  and it arrives with **a reader's guide**, a light system prompt on how to *read* structured slots and how
+  to *treat* this mini book (Jay: the book as a blob carried its own context; structured data needs to come
+  with how to read it). **The mechanic:** one living book on the server, versioned; the slot index (faces
+  only) is the pointer in the DM's context; detail pulled on demand; truths only through a server-gated
+  reveal; the index and guide re-sent in the refresh ladder. Same for the first book. **Gap found:** the MCP
+  server has no play-time tools yet (no book read, no reveal); this defines part of the play API. Picker: [The Onramp](https://claude.ai/artifact/1UGCEPuPaiAN6ZWtLAuoy8).
   Earlier note: its DM side stays on the server and the narrator gets one line at a time;
   does the player side become a new chapter in the in-game book; do its fronts get clocks the Director runs?
 - **The wait, and how a trip looks to the player** (widened 27 Nov, from question 5): most trips should
