@@ -48,7 +48,9 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   the reviewer's attention and cost); and the server is blind to what was said between tool calls. Fix: every
   call the DM already makes carries the "serves" tag and the player's words since the last call (not a call
   every turn, Jay); at the well, the DM attaches the conversation since its last call, word for word.
-  Narration through the table app is filed in IDEAS. Picker: [Packing the Bag](https://claude.ai/artifact/Pp7ZgQpsBL8DNgkNvMsMW2).
+  Narration through the table app is filed in IDEAS.
+  **Picks in, 27 Nov** (DECISIONS, "Packing the bag: picks"): seven yes; a **Doorkeeper on every mini book**;
+  the profile as style (preferences) plus this campaign's moments (tone). Picker: [Packing the Bag](https://claude.ai/artifact/Pp7ZgQpsBL8DNgkNvMsMW2).
 - **The auditor's scope** (red team): names, but also impossible relationships, resurrections, repeated
   events, changed motivations, broken chronology. And **evolving intent**: the well follows what the player
   wants now, not the story they wanted six sessions ago (red team's "change your mind" test).

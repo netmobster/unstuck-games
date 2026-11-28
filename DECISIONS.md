@@ -1,5 +1,29 @@
 # Decisions — Unstuck Games
 
+## 2026-11-27 — the /next session, continued — Packing the bag: picks
+
+Jay's picks on [Packing the Bag](https://claude.ai/artifact/Pp7ZgQpsBL8DNgkNvMsMW2), after two of his own
+corrections in chat: the bag goes server to Bedrock, so MCP's size cap doesn't apply; and the server is
+blind to what was said between tool calls.
+- **Yes:** the server packs the bag, always; the DM only says "I'm going".
+- **Yes:** the DM carries the record, it never writes an account (courier, not author).
+- **Yes:** every call the DM already makes carries the "serves" tag and the player's words since the last
+  call. Not a call every turn (Jay: "hang on, every turn?"); narration isn't echoed.
+- **Yes:** at the well, the DM attaches the conversation since its last call, word for word, and the server
+  checks it against the player's words it already logged; a copy that doesn't match is dropped.
+- **Yes:** the bag includes tonight's turns, not just what was written at the last session close.
+- **Edit: the main book's truths arrive read-only, and a Doorkeeper checks every mini book** (Jay: "same
+  as on big book writes, to ensure that the well didn't make judgement calls it shouldn't since we're using
+  a flexible model like opus"). One pass before use: the spine's truths untouched and unresolved, no echo,
+  nothing beyond the well's remit. It absorbs the mini book's echo auditor.
+- **Yes:** recent play in full; older play as moments and canon keyframes.
+- **Edit: the profile in the bag is two layers, weighted by what they're for.** The base profile (style,
+  player-confirmed, cross-campaign) informs preferences. The moments Seren noticed in *this* campaign (mood,
+  not player-approved) carry little weight as claims about who the player is, but **set this campaign's
+  tone**. Jay's example: a relational player in a goofy campaign should get the goose, not the mimic town.
+  Nothing unapproved is promoted into the style layer without the door.
+- **Yes:** every bag is kept with the mini book it produced.
+
 ## 2026-11-27 — the /next session, continued — The fortune teller and the rock
 
 Jay: "agree yes, and at campaign resume IS sexy". Where the rock gets named and confirmed:
