@@ -62,9 +62,17 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   fill a need); guard confirmed: soft fences bend, hard ones (block lists, cruel off) never. Earlier note: which model; the fog; side quests never required; villains tuned to the
   character's level (real encounter maths); the persona's lists; and whether an auditor checks the mini book
   before it's used, as the main weave's does.
-- **What happens to the output:** its DM side stays on the server and the narrator gets one line at a time;
+- **What happens to the output (integrating the mini book):** aligned 27 Nov. Itch: no second-class
+  content, once it's in it's just more of the campaign. Main beast, Jay's: **the grenade**, integration as a
+  checklist of changes, "an onramp, not a checklist... otherwise it's a grenade not a mini book"; and the
+  seam (the campaign suddenly feels different). Proposal: released piece by piece through the payload
+  and the Director's pacing, never applied. Earlier note: its DM side stays on the server and the narrator gets one line at a time;
   does the player side become a new chapter in the in-game book; do its fronts get clocks the Director runs?
-- **The wait:** a weave takes minutes. The fortune teller narrates it, or the well starts in the background
+- **The wait, and how a trip looks to the player** (widened 27 Nov, from question 5): most trips should
+  happen quietly in the background (the well opens with about a session of fuel left), so there's no visible
+  moment; when one is visible, how it's presented (the fortune teller needs context, never a shock arrival);
+  and the **away player** who closed the app or left their desk mid-trip: nothing happens until they return,
+  then the resume replay gives the onramp in her voice. Earlier note on the wait: a weave takes minutes. The fortune teller narrates it, or the well starts in the background
   as the player heads off the map so it's ready when they arrive.
 - **Limits and failure:** how many trips; can the DM go twice in a row; what if the player ignores all of it
   (it waits, since nothing's required); a weave that fails or times out (the DM improvises, and it's logged);
