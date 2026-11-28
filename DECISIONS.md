@@ -1,5 +1,22 @@
 # Decisions — Unstuck Games
 
+## 2026-11-27 — the /next session, continued — Red team on the well
+
+Red team read [The Well](https://claude.ai/artifact/WvrezHJ9moWz7EqN2XhNqH) and largely agrees, including
+with CC's concerns. Their framing, worth keeping: **"The story has an end. The world doesn't. That's the
+architecture."** And: "You're not building an AI that can play D&D indefinitely. You're building an AI that
+can remember a player's adventures as a continuous life."
+- **Protect the split most carefully:** "The Director makes the world move. The Well gives the world
+  somewhere new to go." Two engines that both think they own the campaign is the failure.
+- **Nervous about three things:** canon integrity (the auditor must catch impossible relationships,
+  resurrections, repeated events, changed motivations and broken chronology, not just names); the NPC
+  ledger (structured, queryable opinions, and a scale test); player profiling ("the player should never
+  feel that Seren has secretly decided who they are").
+- **A sixth test: change your mind.** Six sessions of revenge, then the player forgives. Does the well
+  follow the player or keep serving the old story? Evolving intent, not accumulated history.
+- Their verdict on the claim: appropriately cautious; the **combination** is worth pursuing. And "the cow
+  is absolutely going to become Seren's unofficial mascot."
+
 ## 2026-11-27 — the /next session, continued — The mini book
 
 Jay: "So yes" to all nine on [The Mini Book](https://claude.ai/artifact/6xZeJ4FsJdUgndJGChkDDL):

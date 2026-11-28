@@ -33,6 +33,9 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   spent, the DM runs dry)? Does the player see it (a scene with the fortune teller)?
 - **Who packs the bag:** "here's what's happened" built by the server from canon and the log, not a DM's
   summary (a summary drifts, and the reviewer would inherit the drift).
+- **The auditor's scope** (red team): names, but also impossible relationships, resurrections, repeated
+  events, changed motivations, broken chronology. And **evolving intent**: the well follows what the player
+  wants now, not the story they wanted six sessions ago (red team's "change your mind" test).
 - **The reviewer's rules:** which model; the fog; side quests never required; villains tuned to the
   character's level (real encounter maths); the persona's lists; and whether an auditor checks the mini book
   before it's used, as the main weave's does.
@@ -71,6 +74,7 @@ with them, kept as a ledger**. Checked against `SEREN/docs/npc-containers.md` (2
   ("He noticed that."), which the Director and the well can't read. Only full antagonists have a `grudge`
   field. Needed as fields: stance toward the player and each companion, and why; debts and favours both
   ways; promises made; maybe NPC-to-NPC ties ("who drinks with whom") and the town's view of the party.
+- **A scale test for the ledger** (red team): does it hold, and stay readable, at a year of play?
 - **What counts as "met"** (the spec's own open question): the proposal was "the player asks them
   something, or the DM names them".
 - **Whether the 24 Aug design needs reworking** to fit these goals, or only extending.
