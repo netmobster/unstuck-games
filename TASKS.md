@@ -4,6 +4,26 @@ Decided work, in priority order. `[ ]` open · `[x]` done. Ideas that aren't dec
 [`IDEAS.md`](IDEAS.md). Where things run: [`INFRA.md`](INFRA.md). The 19 Nov audit behind this
 list: [`STATUS-2026-11-19.md`](STATUS-2026-11-19.md).
 
+## Pick up here (left 27 Nov, CC good night)
+
+Nothing below is pushed. Priority order:
+
+- [ ] **Push and PR the two open branches** (Jay's go). UNSTUCK `seren/open-questions`: all of 27 Nov's
+  design decisions (DECISIONS, TASKS, IDEAS, `seren/ADAPTIVE-DM.md`, `seren/GLOSSARY.md`); no PR yet.
+  SEREN `seren-1-5/villain-moves`: villain moves pass 1 (90) and the 17-system research
+  (`docs/research/2026-11-27-well-*.md`).
+- [ ] **SEREN's untracked files: keep or bin.** `IDEAS.md` and `labs/playtest/RUN-ME-{blood-and-ink,quire,tallage}.md`
+  are untracked on the villain branch, so they're in no commit.
+- [ ] **Well question 6:** the wait, how a trip looks to the player, and the away player (open question 1 below).
+- [ ] **Well question 7:** limits and failure. Then **1b**, the full red-team report on the well.
+- [ ] **The ten lifts (1c):** pick which to adopt.
+- [ ] **Docs that still say "one evening" (5):** the side-quest feasibility notes, the URGENT and adaptive-DM
+  rows in `IDEAS.md`, and the villain brief. Then re-score the villains and make the cut (4).
+- [ ] **Smoke Test 07 for real.** [The cow in the road](https://claude.ai/artifact/Dpvnt3CNHGtajaP42pB2bx)
+  (for Rina) is a scripted walkthrough of the designed engine: the cow, the rock moving, the gauge, the well,
+  the Doorkeeper rejecting an echo, the onramp, the goose vetoed, "Previously…". Once the well exists, run that
+  scenario for real against the MCP log and compare it with the sim. It's a ready-made case for 5b.
+
 ## Seren: open questions to settle, in this order (27 Nov)
 
 From the campaign-length talk ([The Cow in the Road](https://claude.ai/artifact/GXX4pYsbtMdeGcw4Ve77UF)).
