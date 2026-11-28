@@ -1,5 +1,18 @@
 # Decisions — Unstuck Games
 
+## 2026-11-27 — the /next session, continued — The mini book
+
+Jay: "So yes" to all nine on [The Mini Book](https://claude.ai/artifact/6xZeJ4FsJdUgndJGChkDDL):
+a small hand woven into one chapter (thread, place, trouble, two side quests, an optional dungeon); the
+well's reviewer chooses it from what's open, not at random; every mini book picks up an open thread and a
+moment; sized to one or two sessions; a promoted survivor before a fresh villain; its side quests from the
+37, woven together; an auditor checks it for **the echo** (Jay's beast: contradicting what happened, or
+bringing someone back wrongly) before use; it can feed the main spine, never resolve it; it uses the
+campaign format, a DM side and a player side.
+**"But":** Jay asked whether the player's profile and the moments noticed in the session are strong enough
+in it. Open: CC proposes making what the player chased this session the first ingredient (see TASKS).
+Red team brief: [The Well](https://claude.ai/artifact/WvrezHJ9moWz7EqN2XhNqH).
+
 ## 2026-11-27 — the /next session, continued — Campaign length, the well, and how a campaign ends
 
 Jay's picks on [The Cow in the Road](https://claude.ai/artifact/GXX4pYsbtMdeGcw4Ve77UF). Jay: a campaign is

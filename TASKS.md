@@ -25,6 +25,10 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   **beasts**, the bolt-on, the echo (contradicts what happened or brings someone back wrongly: Jay's), it
   eats the campaign, it stalls play. Picker: [The Mini Book](https://claude.ai/artifact/6xZeJ4FsJdUgndJGChkDDL).
   (Routine for each of the seven: itch and beast aligned in chat, then a page with recommendations and a picker.)
+  **Picks in, 27 Nov: yes to all nine** (DECISIONS). **Still open:** are the profile and the moments noticed
+  in the session strong enough? Proposal: what the player chased this session is the mini book's first
+  ingredient, open threads second, the profile shaping the rest. Red team brief:
+  [The Well](https://claude.ai/artifact/WvrezHJ9moWz7EqN2XhNqH).
 - **When the DM goes:** the DM's call, but on what signals (the player leaves the map, the spine is
   spent, the DM runs dry)? Does the player see it (a scene with the fortune teller)?
 - **Who packs the bag:** "here's what's happened" built by the server from canon and the log, not a DM's
