@@ -10,12 +10,14 @@ From the campaign-length talk ([The Cow in the Road](https://claude.ai/artifact/
 Jay: a campaign is **designed** for a length, never **set** to one; players wander off after the cow.
 These come before more building, because later answers depend on them.
 
-**1. The well (now).** The DM's pull tool for when the player goes somewhere the campaign never wrote.
-- What one draw returns (a place, people from the role templates, a rumour tied to a live front, a side
-  quest?) and how much it makes up front versus only when the player digs in.
+**1. The well (now).** Where the DM goes for inspiration, **when the DM decides to**, usually because the
+player went somewhere the campaign never wrote. Not the Director: no seeds, no schedule. The DM takes what
+fits and makes it its own.
+- What the well offers (a place, people from the role templates, a rumour that could tie to a live front,
+  a side quest?) and how little, so the DM goes back only when the player digs in.
 - The places library: towns, regions, roads as records. It's the one ingredient that doesn't exist yet.
 - Canon write-back: what gets written to world state from every invention, and the well reading from it.
-- Seeding, so a draw can be replayed; flavour by DM persona and by the player's style layer.
+- Flavour by DM persona and by the player's style layer. (Replay comes from canon write-back, not seeds.)
 - Fog: a rumour's truth stays on the server, the narrator gets one line, the same as campaign truths.
 
 **2. How a campaign ends.** Nobody has said. Candidates: the spine resolves (and she offers another
