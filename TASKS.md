@@ -110,7 +110,8 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   will-o'-wisps at the side of the table; the player clicks it when they're ready and the teller wants a word.
   Jay: "I keep forgetting we have a crazy level of visual control." (Imprint's habit, every interruption in
   chat, doesn't apply.) Anthropic's MCP Tasks and Elicitation (IDEAS, 28 Nov) may carry the trip and the
-  confirmations.
+  confirmations. Beasts aligned: the stale book, the peek, the nag, the ignored pool (the mini book doesn't
+  wait for the click). Picker: [The Wisps](https://claude.ai/artifact/NNPcSTVopgXfEFBrJPB1dT).
 - **Limits and failure:** how many trips; can the DM go twice in a row; what if the player ignores all of it
   (it waits, since nothing's required); a weave that fails or times out (the DM improvises, and it's logged);
   cost, since each trip is a real Opus weave.
