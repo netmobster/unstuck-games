@@ -1,5 +1,34 @@
 # Decisions — Unstuck Games
 
+## 2026-11-27 — the /next session, continued — Campaign length, the well, and how a campaign ends
+
+Jay's picks on [The Cow in the Road](https://claude.ai/artifact/GXX4pYsbtMdeGcw4Ve77UF). Jay: a campaign is
+**designed** for a length, never **set** to one; players wander off to find out why the cow is in the road.
+- **Yes:** a campaign has a designed length, never a set one; a one-shot is a short spine, labelled.
+- **Yes:** the length dial sets the designed length of the spine, **in sessions** (not story time).
+- **Yes:** undo CC's "one evening" assumption. **Documentation only** (Jay: every side quest and trick was
+  reviewed by hand, so nothing is re-evaluated). Villain moves aren't cut yet, so their brief is corrected
+  before Jay vetoes.
+- **Yes, with Jay's model: the well is a mini Director the DM consults.** The DM says "here's what's
+  happened, what do I do now?" A second AI model reviews what's been done and what's still open, the
+  characters' levels, the campaign, its cards and the book (and the player's profile and moments, where
+  they exist), and answers with material: for example two side quests freshly woven into a mini campaign,
+  a villain tuned from the antagonist schema, a dungeon if needed. **Not seeded at campaign start**; it's
+  a mini book that follows from the first. Plus a places library.
+- **Yes:** everything the DM invents is written to world state, and the well reads from it. (This is
+  SEREN's NPC-container design from 24 Aug, `SEREN/docs/npc-containers.md`: people are empty containers
+  filled from role templates when met, stored by location, written at session close.)
+- **Yes:** the DM going to the well doesn't trigger the Director.
+- **Yes:** a campaign gets a set number of trips to the well.
+- **Edited, how a campaign ends:** X trips to the well, and the campaign ends. **The chronicler fires**,
+  and the chronicle ends *"The end... or is it?"* with a link, **"Continue {name}'s journey"**, back to
+  the campaign picker: a new story, a new chapter, a new era for the same character, and the fortune
+  teller says **welcome back** (the door, `seren/ADAPTIVE-DM.md`). Not another hand mid-campaign.
+- **Edited, the NPC and antagonist libraries:** score, categorise, and maybe extend them. The original
+  SEREN research had more; it was narrowed by trope research, with the goal that a town could be
+  generated the moment it's entered, by filling in the NPC schemas.
+- **Yes:** multi-session restarts are the core test for 1.5, as in the last version.
+
 ## 2026-11-27 — the /next session, continued — Side quests are never required
 
 Jay, reminding: "it's important that side quests aren't required." A campaign can always be finished

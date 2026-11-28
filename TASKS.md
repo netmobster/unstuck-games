@@ -10,48 +10,47 @@ From the campaign-length talk ([The Cow in the Road](https://claude.ai/artifact/
 Jay: a campaign is **designed** for a length, never **set** to one; players wander off after the cow.
 These come before more building, because later answers depend on them.
 
-**1. The well (now).** Where the DM goes, **when the DM decides to**, usually because the player went
-somewhere the campaign never wrote. It takes **the book and the campaign so far** (canon, open threads,
-where the player is heading) and, where they exist, **the player's profile and moments** (the profile
-steers which ideas suit them; the moments give it callbacks), and comes back with **a mini book**: ideas from the libraries (a place, its
-people, a trouble, side quests, a villain move) woven together into one chapter that ties to what's
-already true (Jay, 27 Nov). The weave engine, smaller. Not the Director: no seeds, no schedule.
-- What goes in a mini book, how long it is, and how it ties back to open threads.
+**Decided 27 Nov** (`DECISIONS.md`, "Campaign length, the well, and how a campaign ends"): a designed
+length, never a set one; the length dial is the spine's length in sessions; the well; canon write-back;
+the well and the Director kept apart; a set number of trips to the well; multi-session restarts as the
+core test. What's still open:
+
+**1. The well (now): a mini Director the DM consults.** The DM says "here's what's happened, what do I do
+now?" A second model reviews what's done and what's open, the characters' levels, the campaign, its cards
+and the book, plus the player's profile and moments where they exist, and answers with material: two side
+quests freshly woven into a mini campaign, a villain tuned from the antagonist schema, a dungeon if needed.
+A mini book that follows from the first, not seeded at campaign start (Jay, 27 Nov).
+- What a mini book holds and how long it is; how it ties back to open threads.
 - The wait: a weave takes minutes, so the fortune teller narrates it, as she does the main book.
-- The places library: towns, regions, roads as records. It's the one ingredient that doesn't exist yet.
-- Canon write-back: what gets written to world state from every invention, and the well reading from it.
-- Flavour by DM persona and by the player's style layer. (Replay comes from canon write-back, not seeds.)
-- Fog: a rumour's truth stays on the server, the narrator gets one line, the same as campaign truths.
+- The places library (towns, regions, roads), the one ingredient that doesn't exist yet.
+- Canon write-back is the NPC-container design (`SEREN/docs/npc-containers.md`, 24 Aug): people are
+  empty containers filled from role templates when met, stored by location in `charactermap.md`, written at
+  session close. The well gives a town its shape; its people fill in as the player meets them.
+- Flavour by DM persona; the fog (a mini book's truths stay on the server).
 
-**2. How a campaign ends.** Nobody has said. Candidates: the spine resolves (and she offers another
-hand), a front's clock fills (a failure ending), the character dies or retires, the player stops
-coming back. And **what "book close" means without a set length**: the profile, the moments, the
-chronicle and XP all write "at book close" (`seren/ADAPTIVE-DM.md`, the vault's write-at-completion rule).
-Per arc? Per campaign? Both?
-**Jay's shape (27 Nov), to discuss after the well and before villains:** the well is visited a **set
-number of times**; after that, the campaign ends, and the player can **weave a new book for a new
-campaign and take the same character** with them. That makes this really a question of **character
-survivability**: what carries over between campaigns (level, gear, scars, companions, moments, the
-profile), what resets, and how the ladder fits a seasoned character to a new campaign's level.
+**2. How a campaign ends, and character survivability (after the well, before villains).** Decided shape:
+X trips to the well, then the campaign ends. The chronicler fires; the chronicle ends *"The end... or
+is it?"* with **"Continue {name}'s journey"** back to the campaign picker, where the fortune teller says
+welcome back. Still open: how many trips; what carries over to the next campaign (level, gear, scars,
+companions, moments, the profile) and what resets; how the ladder fits a seasoned character to a new
+campaign's level; and whether anything ends a campaign early (death, retirement, a front's clock filling).
 
-**3. Villain moves: the next major set of decisions.** 90 researched, scored, picker built
-([The Villain Cut](https://claude.ai/artifact/KUajGQbVNezf3PGXiX6yA9)), cut not made. Re-score with the
-one-evening assumption taken out of the brief before Jay vetoes.
+**3. The NPC and antagonist libraries: score, categorise, maybe extend** (Jay's edit). The 42 role
+templates (`SEREN/npcs/tables/roles/`), the hostile tier, the antagonist templates (`SEREN/npcs/antagonists/`),
+the adventurers, and the builder tables (`seren/BUILDER-TABLES.md`). The original SEREN research had more;
+it was narrowed by trope research so a town could be generated the moment it's entered. The well depends
+on these, so they come before it's built.
 
-**4. The NPC and antagonist libraries have never been evaluated.** The well leans on them: the 42 role
-templates (`SEREN/npcs/tables/roles/`), the antagonist templates (`SEREN/npcs/antagonists/`), the
-adventurers, and the builder tables (`seren/BUILDER-TABLES.md`). Same treatment as the other libraries?
+**4. Villain moves: the next major set of decisions.** 90 researched, scored, picker built
+([The Villain Cut](https://claude.ai/artifact/KUajGQbVNezf3PGXiX6yA9)), cut not made. Correct the
+one-evening line in the brief and re-score before Jay vetoes.
 
-**5. The eight length decisions** on the page above, Jay's picks pending: the designed length, what the
-length dial measures (sessions or story time), the well, canon write-back, the well and the Director
-kept apart, another hand when the spine is spent, multi-session restarts as the core test.
+**5. Docs to correct, no re-evaluation** (Jay: everything was reviewed by hand). "One evening" crept
+into: the side-quest feasibility notes (Five Nights, the Villain's Old Nurse), the URGENT and adaptive-DM
+rows in `IDEAS.md`, and the villain scoring brief.
 
 **6. Director pacing across sessions.** Do threads carry over or wait? The cold pile spans sessions.
 Is the 7-turn floor counted across them?
-
-**7. Docs to correct, no re-evaluation** (Jay: everything was reviewed by hand). "One evening" crept
-into: the side-quest feasibility notes (Five Nights, the Villain's Old Nurse), the URGENT and adaptive-DM
-rows in `IDEAS.md`, and the villain scoring brief.
 
 ## P0: Elsewhere back out (Roman asked to play)
 
