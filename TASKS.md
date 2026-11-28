@@ -46,8 +46,9 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
 - **Who packs the bag:** aligned 27 Nov: the server, always, from the record; the DM's account is never an
   input. Jay's two corrections: the bag goes server to Bedrock, so MCP's size cap doesn't apply (the limit is
   the reviewer's attention and cost); and the server is blind to what was said between tool calls. Fix: every
-  turn's call carries the player's words verbatim and the DM's narration, with a verbatim tail only as a
-  gap-filler. Picker: [Packing the Bag](https://claude.ai/artifact/Pp7ZgQpsBL8DNgkNvMsMW2).
+  call the DM already makes carries the "serves" tag and the player's words since the last call (not a call
+  every turn, Jay); at the well, the DM attaches the conversation since its last call, word for word.
+  Narration through the table app is filed in IDEAS. Picker: [Packing the Bag](https://claude.ai/artifact/Pp7ZgQpsBL8DNgkNvMsMW2).
 - **The auditor's scope** (red team): names, but also impossible relationships, resurrections, repeated
   events, changed motivations, broken chronology. And **evolving intent**: the well follows what the player
   wants now, not the story they wanted six sessions ago (red team's "change your mind" test).
