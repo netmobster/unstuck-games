@@ -97,6 +97,12 @@ log, and what changed since red team's first read ([The Well](https://claude.ai/
 Jay: "this work is really great and pretty foundational and wouldn't have been caught until real players
 used it most likely, AND unpacked huge continuity and wins for play!"
 
+**1c. The competitive dive's ten lifts: which to adopt** (27 Nov). Red team brief part two:
+[The Well, Revisited](https://claude.ai/artifact/3Dw3VHJ6FkVXq2C1dM3jLC). Research in SEREN
+`docs/research/2026-11-27-well-*.md`. Top three: hard facts checked in code before the Doorkeeper; never
+summarise a summary; every slot needs a mechanical hook. Flags: the Nemesis patent (US 10,926,179, claim 1)
+before grudges spread between NPCs; run part of the behavioural evaluation blind.
+
 **2. How a campaign ends, and character survivability (after the well, before villains).** Decided shape:
 X trips to the well, then the campaign ends. The chronicler fires; the chronicle ends *"The end... or
 is it?"* with **"Continue {name}'s journey"** back to the campaign picker, where the fortune teller says
