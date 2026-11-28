@@ -132,6 +132,13 @@ one-evening line in the brief and re-score before Jay vetoes.
 into: the side-quest feasibility notes (Five Nights, the Villain's Old Nurse), the URGENT and adaptive-DM
 rows in `IDEAS.md`, and the villain scoring brief.
 
+**5b. Behavioural evaluation of the new play prompt** (Jay, 27 Nov: "behavioural evaluation is going to be
+a bitch... THIS change could shift Seren from moment one, but the system prompt is the mechanism for
+tuning"). The structured bible and the reader's guide change how the DM reads its campaign. Proposal:
+keep the first book as prose *alongside* the index, so moment one stays close to today; replay the same
+campaign (same hand, same player turns, from the MCP log) on the old prompt and the new; use red team's six
+tests as the cases; have the LABS judges compare the pairs blind.
+
 **6. Director pacing across sessions.** Do threads carry over or wait? The cold pile spans sessions.
 Is the 7-turn floor counted across them?
 

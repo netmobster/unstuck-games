@@ -1,5 +1,26 @@
 # Decisions — Unstuck Games
 
+## 2026-11-27 — the /next session, continued — The onramp: integrating the mini book
+
+Jay's picks on [The Onramp](https://claude.ai/artifact/1UGCEPuPaiAN6ZWtLAuoy8). Itch: no second-class
+content. Jay's beasts: **the grenade** (integration as a checklist of changes; "an onramp, not a checklist")
+and **the seam** (the campaign suddenly feels different). Jay corrected CC twice in chat: not released by
+the server ("a bunch of mini grenades"), and structured data needs to come with how to read it.
+- **Two books, named** (Jay, settling "living book"): **the bible** is the DM's campaign document, the
+  spine, truths, fronts and goals, Seren's behavioural contract for the campaign, reminded through the
+  refresh ladder the way TICKER reminds Imprint of its contract. **The player's book** is the woven story
+  the player reads and downloads, player-safe.
+- **Yes:** the mini book becomes **slots** in the bible that the DM can see and uses by judgement. Jay:
+  without slots, updating the bible would be "an even bigger grenade", rewriting the DM's contract at once.
+- **Yes:** it arrives with **a reader's guide**, a light system prompt on how to read the slots and how to
+  treat this mini book, re-sent with the index in the refresh ladder.
+- **Yes:** one living bible on the server, versioned; the slot index is the pointer; reads are pulled;
+  truths are server-gated. The first book uses the same mechanic.
+- **Yes:** the trouble joins the Director's clocks (one engine).
+- **Yes, clarified:** the **player's book** grows as the story is played, never pre-written.
+- **Yes:** canon appended, never overwritten; the Doorkeeper checks voice and tone; an ignored mini book
+  cools into the cold pile and can return as a callback; whether it still counts as a trip is question 7.
+
 ## 2026-11-27 — the /next session, continued — The reviewer's rules: picks
 
 Jay's picks on [The Reviewer's Rules](https://claude.ai/artifact/28fYSccgtF6NRVNroo6kXV). Itch: creative
