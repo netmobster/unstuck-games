@@ -10,7 +10,7 @@ where it SHOULD be at").
   (the Doorkeeper).
 - **Edit, the menu with an exception:** the server offers only allowed cards, **unless there's a need the
   allowed cards can't fill**; then an unallowed card can be used as **inspiration**, re-skinned by a quick
-  Sonnet call to fit ("less goofy", the persona, the dials). CC's guard, to confirm: re-skinning may bend the
+  Sonnet call to fit ("less goofy", the persona, the dials). **Guard confirmed (Jay):** re-skinning may bend the
   soft fences (the persona's lists, style preferences) but never the hard ones (a creator's block list,
   cruel when it's off); the Doorkeeper checks the re-skin.
 - **Yes:** the server computes encounter difficulty; the model picks the shape.

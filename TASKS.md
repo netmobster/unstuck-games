@@ -59,7 +59,7 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   versus read from play, the gap as the instruction. Picker:
   [The Reviewer's Rules](https://claude.ai/artifact/28fYSccgtF6NRVNroo6kXV). **Picks in, 27 Nov:** nine yes, and
   the menu's exception (an unallowed card as inspiration, re-skinned by Sonnet, when the allowed ones can't
-  fill a need); CC's guard to confirm: soft fences bend, hard ones (block lists, cruel off) never. Earlier note: which model; the fog; side quests never required; villains tuned to the
+  fill a need); guard confirmed: soft fences bend, hard ones (block lists, cruel off) never. Earlier note: which model; the fog; side quests never required; villains tuned to the
   character's level (real encounter maths); the persona's lists; and whether an auditor checks the mini book
   before it's used, as the main weave's does.
 - **What happens to the output:** its DM side stays on the server and the narrator gets one line at a time;
