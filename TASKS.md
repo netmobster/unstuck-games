@@ -4,6 +4,45 @@ Decided work, in priority order. `[ ]` open · `[x]` done. Ideas that aren't dec
 [`IDEAS.md`](IDEAS.md). Where things run: [`INFRA.md`](INFRA.md). The 19 Nov audit behind this
 list: [`STATUS-2026-11-19.md`](STATUS-2026-11-19.md).
 
+## Seren: open questions to settle, in this order (27 Nov)
+
+From the campaign-length talk ([The Cow in the Road](https://claude.ai/artifact/GXX4pYsbtMdeGcw4Ve77UF)).
+Jay: a campaign is **designed** for a length, never **set** to one; players wander off after the cow.
+These come before more building, because later answers depend on them.
+
+**1. The well (now).** The DM's pull tool for when the player goes somewhere the campaign never wrote.
+- What one draw returns (a place, people from the role templates, a rumour tied to a live front, a side
+  quest?) and how much it makes up front versus only when the player digs in.
+- The places library: towns, regions, roads as records. It's the one ingredient that doesn't exist yet.
+- Canon write-back: what gets written to world state from every invention, and the well reading from it.
+- Seeding, so a draw can be replayed; flavour by DM persona and by the player's style layer.
+- Fog: a rumour's truth stays on the server, the narrator gets one line, the same as campaign truths.
+
+**2. How a campaign ends.** Nobody has said. Candidates: the spine resolves (and she offers another
+hand), a front's clock fills (a failure ending), the character dies or retires, the player stops
+coming back. And **what "book close" means without a set length**: the profile, the moments, the
+chronicle and XP all write "at book close" (`seren/ADAPTIVE-DM.md`, the vault's write-at-completion rule).
+Per arc? Per campaign? Both?
+
+**3. Villain moves: the next major set of decisions.** 90 researched, scored, picker built
+([The Villain Cut](https://claude.ai/artifact/KUajGQbVNezf3PGXiX6yA9)), cut not made. Re-score with the
+one-evening assumption taken out of the brief before Jay vetoes.
+
+**4. The NPC and antagonist libraries have never been evaluated.** The well leans on them: the 42 role
+templates (`SEREN/npcs/tables/roles/`), the antagonist templates (`SEREN/npcs/antagonists/`), the
+adventurers, and the builder tables (`seren/BUILDER-TABLES.md`). Same treatment as the other libraries?
+
+**5. The eight length decisions** on the page above, Jay's picks pending: the designed length, what the
+length dial measures (sessions or story time), the well, canon write-back, the well and the Director
+kept apart, another hand when the spine is spent, multi-session restarts as the core test.
+
+**6. Director pacing across sessions.** Do threads carry over or wait? The cold pile spans sessions.
+Is the 7-turn floor counted across them?
+
+**7. Docs to correct, no re-evaluation** (Jay: everything was reviewed by hand). "One evening" crept
+into: the side-quest feasibility notes (Five Nights, the Villain's Old Nurse), the URGENT and adaptive-DM
+rows in `IDEAS.md`, and the villain scoring brief.
+
 ## P0: Elsewhere back out (Roman asked to play)
 
 - [x] **Reset Elsewhere's password**: 19 Nov, the one set on 16 Nov didn't open the door.
