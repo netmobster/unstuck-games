@@ -12,7 +12,8 @@ These come before more building, because later answers depend on them.
 
 **1. The well (now).** Where the DM goes, **when the DM decides to**, usually because the player went
 somewhere the campaign never wrote. It takes **the book and the campaign so far** (canon, open threads,
-where the player is heading) and comes back with **a mini book**: ideas from the libraries (a place, its
+where the player is heading) and, where they exist, **the player's profile and moments** (the profile
+steers which ideas suit them; the moments give it callbacks), and comes back with **a mini book**: ideas from the libraries (a place, its
 people, a trouble, side quests, a villain move) woven together into one chapter that ties to what's
 already true (Jay, 27 Nov). The weave engine, smaller. Not the Director: no seeds, no schedule.
 - What goes in a mini book, how long it is, and how it ties back to open threads.
