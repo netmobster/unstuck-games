@@ -40,6 +40,8 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   unfinished in the last book ("you never did find out about the cow") and they can seed the new deal. The
   **mid-campaign** check belongs to the session-resume recap and to the payload, when the server sees the
   rock changing.
+  The payload pattern to copy: Imprint's PAYLOAD and the **Hooks and TICKER** draft (IDEAS, 27 Nov), whose
+  refresh ladder (canon keyframes) is also the answer to red team's canon-drift worry.
 - **Who packs the bag:** "here's what's happened" built by the server from canon and the log, not a DM's
   summary (a summary drifts, and the reviewer would inherit the drift).
 - **The auditor's scope** (red team): names, but also impossible relationships, resurrections, repeated
