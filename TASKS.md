@@ -21,6 +21,10 @@ and the book, plus the player's profile and moments where they exist, and answer
 quests freshly woven into a mini campaign, a villain tuned from the antagonist schema, a dungeon if needed.
 A mini book that follows from the first, not seeded at campaign start (Jay, 27 Nov).
 - **What a mini book holds:** how many side quests, villains, dungeons; how long; how it ties back to open threads.
+  Aligned 27 Nov: **itch**, more campaign on demand that still feels written for this story and this player;
+  **beasts**, the bolt-on, the echo (contradicts what happened or brings someone back wrongly: Jay's), it
+  eats the campaign, it stalls play. Picker: [The Mini Book](https://claude.ai/artifact/6xZeJ4FsJdUgndJGChkDDL).
+  (Routine for each of the seven: itch and beast aligned in chat, then a page with recommendations and a picker.)
 - **When the DM goes:** the DM's call, but on what signals (the player leaves the map, the spine is
   spent, the DM runs dry)? Does the player see it (a scene with the fortune teller)?
 - **Who packs the bag:** "here's what's happened" built by the server from canon and the log, not a DM's
