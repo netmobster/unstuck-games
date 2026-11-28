@@ -1,5 +1,33 @@
 # Decisions — Unstuck Games
 
+## 2026-11-28 — the Seren session — The wisps: the wait, the trip as the player sees it, the away player (well question 6)
+
+Jay's picks on [The Wisps](https://claude.ai/artifact/NNPcSTVopgXfEFBrJPB1dT), version 2: **ten yes**. Itch: the
+player never waits on the well and never sees the machinery; when a rock runs out, the teller tells the chapter
+back. Beasts: the stale book, the peek, the nag, the ignored pool. Jay struck two of CC's: "the world that moves
+without you" (nothing happens without the player; it's Claude running, with no schedules) and grumpy's "the
+recap nobody needs" (CC assumed a forty-minute session; a trip only happens when the rock has run out, many
+sessions in). Jay, rethinking out loud: "I keep forgetting we have a crazy level of visual control."
+- **The server does the pre-work.** It starts the trip itself on the call where the gauge drops. That call
+  carries the player's words since the last one, so the bag is whole. **There is no well call**, and the DM never
+  chooses when to go. *This supersedes "at the well, the DM attaches the conversation since its last call"
+  (Packing the bag, 27 Nov): the trigger call carries it.*
+- **The slots ride the DM's next call.** The mini book waits on nobody; the visit unlocks nothing.
+- **The DM or the player brings in the teller.** The server can't speak into the chat, so someone calls her: the
+  DM through a teller tool at a beat that suits the story, or the player by clicking the wisps. The server
+  refuses the teller during combat (it knows initiative).
+- **The wisps:** with the app open, a slow poll (about once a minute) animates a pool of will-o'-wisps at the
+  table's edge while the weave runs. Presentation only; the work never depends on it.
+- **No nag:** no count, no badge, no pulse that grows. The pool fills to full and stays exactly that bright.
+- **The visit is a mini chronicle of the rock that just ran out**, in her voice: **hilarious moments first**,
+  then **story** (up to two moments, asked as "is this you?"; a yes writes it to style), then **a hint** of what
+  the wisps brought, from slot faces only, through the same leak refusal as Tallage's sidebar table.
+- **Away, or no app:** nothing is lost; the visit folds into "welcome back" ("Previously…"), one visit, never two.
+- **The stale book:** the bag records its cut-off turn ("packed at turn N"), and the reader's guide tells the DM
+  what happened since.
+- **To check (MCP review task):** whether an open app can poll our server without asking the player each time;
+  whether MCP Tasks carries the trip and Elicitation the story questions.
+
 ## 2026-11-27 — the /next session, continued — The onramp: integrating the mini book (the bible and the journal)
 
 Jay's picks on [The Onramp](https://claude.ai/artifact/1UGCEPuPaiAN6ZWtLAuoy8). Itch: no second-class

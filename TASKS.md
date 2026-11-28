@@ -6,15 +6,16 @@ list: [`STATUS-2026-11-19.md`](STATUS-2026-11-19.md).
 
 ## Pick up here (left 27 Nov, CC good night)
 
-Nothing below is pushed. Priority order:
+Priority order. The first two landed 28 Nov (unstuck-games #167, #168; SEREN-AI #4, #5).
 
-- [ ] **Push and PR the two open branches** (Jay's go). UNSTUCK `seren/open-questions`: all of 27 Nov's
+- [x] **Push and PR the two open branches** (Jay's go). UNSTUCK `seren/open-questions`: all of 27 Nov's
   design decisions (DECISIONS, TASKS, IDEAS, `seren/ADAPTIVE-DM.md`, `seren/GLOSSARY.md`); no PR yet.
   SEREN `seren-1-5/villain-moves`: villain moves pass 1 (90) and the 17-system research
   (`docs/research/2026-11-27-well-*.md`).
-- [ ] **SEREN's untracked files: keep or bin.** `IDEAS.md` and `labs/playtest/RUN-ME-{blood-and-ink,quire,tallage}.md`
+- [x] **SEREN's untracked files: keep or bin.** `IDEAS.md` and `labs/playtest/RUN-ME-{blood-and-ink,quire,tallage}.md`
   are untracked on the villain branch, so they're in no commit.
-- [ ] **Well question 6:** the wait, how a trip looks to the player, and the away player (open question 1 below).
+- [x] **Well question 6:** the wait, how a trip looks to the player, and the away player. Decided 28 Nov,
+  ten yes ([The Wisps](https://claude.ai/artifact/NNPcSTVopgXfEFBrJPB1dT); DECISIONS, "The wisps").
 - [ ] **Well question 7:** limits and failure. Then **1b**, the full red-team report on the well.
 - [ ] **The ten lifts (1c):** pick which to adopt.
 - [ ] **Docs that still say "one evening" (5):** the side-quest feasibility notes, the URGENT and adaptive-DM
