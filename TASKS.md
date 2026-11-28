@@ -17,6 +17,10 @@ Priority order. The first two landed 28 Nov (unstuck-games #167, #168; SEREN-AI 
 - [x] **Well question 6:** the wait, how a trip looks to the player, and the away player. Decided 28 Nov,
   ten yes ([The Wisps](https://claude.ai/artifact/NNPcSTVopgXfEFBrJPB1dT); DECISIONS, "The wisps").
 - [ ] **Well question 7:** limits and failure. Then **1b**, the full red-team report on the well.
+- [ ] **Jay's hope for 29 Nov: a live test on the real MCP, a new user signing up from scratch.** First
+  check what exists: where the MCP server runs (the laptop and tunnel from CC-168, or deployed), what
+  "sign up" means today (the `SEREN_BYOK` email list, Auth0, or nothing), and what a brand-new player
+  needs to reach the table.
 - [ ] **The ten lifts (1c):** pick which to adopt.
 - [ ] **Docs that still say "one evening" (5):** the side-quest feasibility notes, the URGENT and adaptive-DM
   rows in `IDEAS.md`, and the villain brief. Then re-score the villains and make the cut (4).
