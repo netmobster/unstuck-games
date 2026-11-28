@@ -4,6 +4,181 @@ Decided work, in priority order. `[ ]` open · `[x]` done. Ideas that aren't dec
 [`IDEAS.md`](IDEAS.md). Where things run: [`INFRA.md`](INFRA.md). The 19 Nov audit behind this
 list: [`STATUS-2026-11-19.md`](STATUS-2026-11-19.md).
 
+## Pick up here (left 27 Nov, CC good night)
+
+Nothing below is pushed. Priority order:
+
+- [ ] **Push and PR the two open branches** (Jay's go). UNSTUCK `seren/open-questions`: all of 27 Nov's
+  design decisions (DECISIONS, TASKS, IDEAS, `seren/ADAPTIVE-DM.md`, `seren/GLOSSARY.md`); no PR yet.
+  SEREN `seren-1-5/villain-moves`: villain moves pass 1 (90) and the 17-system research
+  (`docs/research/2026-11-27-well-*.md`).
+- [ ] **SEREN's untracked files: keep or bin.** `IDEAS.md` and `labs/playtest/RUN-ME-{blood-and-ink,quire,tallage}.md`
+  are untracked on the villain branch, so they're in no commit.
+- [ ] **Well question 6:** the wait, how a trip looks to the player, and the away player (open question 1 below).
+- [ ] **Well question 7:** limits and failure. Then **1b**, the full red-team report on the well.
+- [ ] **The ten lifts (1c):** pick which to adopt.
+- [ ] **Docs that still say "one evening" (5):** the side-quest feasibility notes, the URGENT and adaptive-DM
+  rows in `IDEAS.md`, and the villain brief. Then re-score the villains and make the cut (4).
+- [ ] **Smoke Test 07 for real.** [The cow in the road](https://claude.ai/artifact/Dpvnt3CNHGtajaP42pB2bx)
+  (for Rina) is a scripted walkthrough of the designed engine: the cow, the rock moving, the gauge, the well,
+  the Doorkeeper rejecting an echo, the onramp, the goose vetoed, "Previously…". Once the well exists, run that
+  scenario for real against the MCP log and compare it with the sim. It's a ready-made case for 5b.
+
+## Seren: open questions to settle, in this order (27 Nov)
+
+From the campaign-length talk ([The Cow in the Road](https://claude.ai/artifact/GXX4pYsbtMdeGcw4Ve77UF)).
+Jay: a campaign is **designed** for a length, never **set** to one; players wander off after the cow.
+These come before more building, because later answers depend on them.
+
+**Decided 27 Nov** (`DECISIONS.md`, "Campaign length, the well, and how a campaign ends"): a designed
+length, never a set one; the length dial is the spine's length in sessions; the well; canon write-back;
+the well and the Director kept apart; a set number of trips to the well; multi-session restarts as the
+core test. What's still open:
+
+**1. The well (now): a mini Director the DM consults.** The DM says "here's what's happened, what do I do
+now?" A second model reviews what's done and what's open, the characters' levels, the campaign, its cards
+and the book, plus the player's profile and moments where they exist, and answers with material: two side
+quests freshly woven into a mini campaign, a villain tuned from the antagonist schema, a dungeon if needed.
+A mini book that follows from the first, not seeded at campaign start (Jay, 27 Nov).
+- **What a mini book holds:** how many side quests, villains, dungeons; how long; how it ties back to open threads.
+  Aligned 27 Nov: **itch**, more campaign on demand that still feels written for this story and this player;
+  **beasts**, the bolt-on, the echo (contradicts what happened or brings someone back wrongly: Jay's), it
+  eats the campaign, it stalls play. Picker: [The Mini Book](https://claude.ai/artifact/6xZeJ4FsJdUgndJGChkDDL).
+  (Routine for each of the seven: itch and beast aligned in chat, then a page with recommendations and a picker.)
+  **Picks in, 27 Nov: yes to all nine** (DECISIONS). **Still open:** are the profile and the moments noticed
+  in the session strong enough? Proposal: what the player chased this session is the mini book's first
+  ingredient, open threads second, the profile shaping the rest. Red team brief:
+  [The Well](https://claude.ai/artifact/WvrezHJ9moWz7EqN2XhNqH).
+- **When the DM goes:** decided in concept, 27 Nov: **when the rock is getting small or there's no rock**
+  (DECISIONS, "The rock"). Measured by the MCP server from its log, not by the DM. Open: the rock as a
+  record in state (statement, source, evidence); a `serves` field on each turn (rock, thread, side quest,
+  nothing); engagement, fuel and progress as the gauge; the gauge attached to tool replies; the server
+  refusing a trip when the tank is full; the fortune teller naming the rock at the door. Picker: [The Rock and the Well](https://claude.ai/artifact/N45ioGXJawZkfQzYqoGnuo).
+  **Picks in, 27 Nov:** eight yes, the gauge as Imprint's **payload** (yes). **The fortune teller, decided:**
+  unfinished rocks at a new campaign; at **resume**, an animated mini-chronicle replay in her voice, then she
+  confirms the rock; mid-session, the payload (DECISIONS, "The fortune teller and the rock"). Earlier note: CC's revision: she appears at campaign boundaries, not each session,
+  so she isn't the right place to confirm a live rock. At **a new campaign** she reads out the rocks left
+  unfinished in the last book ("you never did find out about the cow") and they can seed the new deal. The
+  **mid-campaign** check belongs to the session-resume recap and to the payload, when the server sees the
+  rock changing.
+  The payload pattern to copy: Imprint's PAYLOAD and the **Hooks and TICKER** draft (IDEAS, 27 Nov), whose
+  refresh ladder (canon keyframes) is also the answer to red team's canon-drift worry.
+- **Who packs the bag:** aligned 27 Nov: the server, always, from the record; the DM's account is never an
+  input. Jay's two corrections: the bag goes server to Bedrock, so MCP's size cap doesn't apply (the limit is
+  the reviewer's attention and cost); and the server is blind to what was said between tool calls. Fix: every
+  call the DM already makes carries the "serves" tag and the player's words since the last call (not a call
+  every turn, Jay); at the well, the DM attaches the conversation since its last call, word for word.
+  Narration through the table app is filed in IDEAS.
+  **Picks in, 27 Nov** (DECISIONS, "Packing the bag: picks"): seven yes; a **Doorkeeper on every mini book**;
+  the profile as style (preferences) plus this campaign's moments (tone). Picker: [Packing the Bag](https://claude.ai/artifact/Pp7ZgQpsBL8DNgkNvMsMW2).
+- **The auditor's scope** (red team): names, but also impossible relationships, resurrections, repeated
+  events, changed motivations, broken chronology. And **evolving intent**: the well follows what the player
+  wants now, not the story they wanted six sessions ago (red team's "change your mind" test).
+- **The reviewer's rules:** aligned 27 Nov (itch: creative inside fences; beasts: beige, maths by vibes, the
+  rule it can't see, the reject loop, the flattened persona). Jay's addition: **the dials as a target**, set
+  versus read from play, the gap as the instruction. Picker:
+  [The Reviewer's Rules](https://claude.ai/artifact/28fYSccgtF6NRVNroo6kXV). **Picks in, 27 Nov:** nine yes, and
+  the menu's exception (an unallowed card as inspiration, re-skinned by Sonnet, when the allowed ones can't
+  fill a need); guard confirmed: soft fences bend, hard ones (block lists, cruel off) never. Earlier note: which model; the fog; side quests never required; villains tuned to the
+  character's level (real encounter maths); the persona's lists; and whether an auditor checks the mini book
+  before it's used, as the main weave's does.
+- **What happens to the output (integrating the mini book):** aligned 27 Nov. Itch: no second-class
+  content, once it's in it's just more of the campaign. Main beast, Jay's: **the grenade**, integration as a
+  checklist of changes, "an onramp, not a checklist... otherwise it's a grenade not a mini book"; and the
+  seam (the campaign suddenly feels different). Jay, corrected: **not released by the server** ("a bunch
+  of mini grenades"); the mini book becomes **slots the DM can see** and uses by judgement (truths fogged),
+  and it arrives with **a reader's guide**, a light system prompt on how to *read* structured slots and how
+  to *treat* this mini book (Jay: the book as a blob carried its own context; structured data needs to come
+  with how to read it). **The mechanic:** one living book on the server, versioned; the slot index (faces
+  only) is the pointer in the DM's context; detail pulled on demand; truths only through a server-gated
+  reveal; the index and guide re-sent in the refresh ladder. Same for the first book. **Gap found:** the MCP
+  server has no play-time tools yet (no book read, no reveal); this defines part of the play API. Picker: [The Onramp](https://claude.ai/artifact/1UGCEPuPaiAN6ZWtLAuoy8).
+  Earlier note: its DM side stays on the server and the narrator gets one line at a time;
+  does the player side become a new chapter in the in-game book; do its fronts get clocks the Director runs?
+- **The wait, and how a trip looks to the player** (widened 27 Nov, from question 5): most trips should
+  happen quietly in the background (the well opens with about a session of fuel left), so there's no visible
+  moment; when one is visible, how it's presented (the fortune teller needs context, never a shock arrival);
+  and the **away player** who closed the app or left their desk mid-trip: nothing happens until they return,
+  then the resume replay gives the onramp in her voice. Earlier note on the wait: a weave takes minutes. The fortune teller narrates it, or the well starts in the background
+  as the player heads off the map so it's ready when they arrive.
+- **Limits and failure:** how many trips; can the DM go twice in a row; what if the player ignores all of it
+  (it waits, since nothing's required); a weave that fails or times out (the DM improvises, and it's logged);
+  cost, since each trip is a real Opus weave.
+- The places library (towns, regions, roads), the one ingredient that doesn't exist yet.
+- Canon write-back is the NPC-container design (`SEREN/docs/npc-containers.md`, 24 Aug): people are
+  empty containers filled from role templates when met, stored by location in `charactermap.md`, written at
+  session close. The well gives a town its shape; its people fill in as the player meets them.
+- Flavour by DM persona; the fog (a mini book's truths stay on the server).
+
+**1b. After the well's seventh question: a full red-team report on the well** (Jay, 27 Nov), covering
+everything since "campaigns aren't just one session": the designed length, the well and the mini book, the
+rock and the gauge, the bag, the reviewer's rules, the onramp, the wait, the limits, the payload and the MCP
+log, and what changed since red team's first read ([The Well](https://claude.ai/artifact/WvrezHJ9moWz7EqN2XhNqH)).
+Jay: "this work is really great and pretty foundational and wouldn't have been caught until real players
+used it most likely, AND unpacked huge continuity and wins for play!"
+
+**1c. The competitive dive's ten lifts: which to adopt** (27 Nov). Red team brief part two:
+[The Well, Revisited](https://claude.ai/artifact/3Dw3VHJ6FkVXq2C1dM3jLC). Research in SEREN
+`docs/research/2026-11-27-well-*.md`. Top three: hard facts checked in code before the Doorkeeper; never
+summarise a summary; every slot needs a mechanical hook. Flags: the Nemesis patent (US 10,926,179, claim 1)
+before grudges spread between NPCs; run part of the behavioural evaluation blind.
+
+**1d. A /next refresh, once the well's last two questions are settled** (Jay, 27 Nov). Read against
+tonight, the site already promised much of the design: the chronicle's "Still open / Still out there / What
+Seren knew / Roads not taken" is the well's fuel; the engine page's "what you do is written down and stays
+done", "the storyteller never marks her own homework", "Sealed: shut until the story opens it"; the length
+dial already runs "one session ↔ a season". **Bring forward from the root site** (seren.unstuck-games.com):
+"a campaign that runs for months, not a weekend", the auditor ("a model's opinion can advise; it cannot
+refuse"), the gate, the ownership contract. **Change:** the promise "One character. One campaign. One story."
+becomes one character across many campaigns ("The end… or is it?", "Continue {name}'s journey"); show the
+world continuing past the spine (the well, "Previously…"); the mischief judge's "adds to what's happening"
+becomes "adds to the rock".
+
+**2. How a campaign ends, and character survivability (after the well, before villains).** Decided shape:
+X trips to the well, then the campaign ends. The chronicler fires; the chronicle ends *"The end... or
+is it?"* with **"Continue {name}'s journey"** back to the campaign picker, where the fortune teller says
+welcome back. Still open: how many trips; what carries over to the next campaign (level, gear, scars,
+companions, moments, the profile) and what resets; how the ladder fits a seasoned character to a new
+campaign's level; and whether anything ends a campaign early (death, retirement, a front's clock filling).
+
+**3. The NPC and antagonist libraries: score, categorise, maybe extend** (Jay's edit). The 42 role
+templates (`SEREN/npcs/tables/roles/`), the hostile tier, the antagonist templates (`SEREN/npcs/antagonists/`),
+the adventurers, and the builder tables (`seren/BUILDER-TABLES.md`). The original SEREN research had more;
+it was narrowed by trope research so a town could be generated the moment it's entered. The well depends
+on these, so they come before it's built.
+Jay: "It's possible the design doesn't fit the stated goal." The core was **a town generated when it's
+entered** (not in advance), and **each NPC with their own grudges and opinions once the party has dealt
+with them, kept as a ledger**. Checked against `SEREN/docs/npc-containers.md` (24 Aug), open:
+- **The town when entered.** The spec generates *people* when met, but nothing generates the *town* when
+  the player walks in. There's no town record: its places, its trouble, its mood, which roles live there
+  (empty slots until met). What gets made on entry, and is that the well's job or its own step?
+- **The NPC ledger as data.** Grudges and opinions exist only as prose in each person's interactions log
+  ("He noticed that."), which the Director and the well can't read. Only full antagonists have a `grudge`
+  field. Needed as fields: stance toward the player and each companion, and why; debts and favours both
+  ways; promises made; maybe NPC-to-NPC ties ("who drinks with whom") and the town's view of the party.
+- **A scale test for the ledger** (red team): does it hold, and stay readable, at a year of play?
+- **What counts as "met"** (the spec's own open question): the proposal was "the player asks them
+  something, or the DM names them".
+- **Whether the 24 Aug design needs reworking** to fit these goals, or only extending.
+
+**4. Villain moves: the next major set of decisions.** 90 researched, scored, picker built
+([The Villain Cut](https://claude.ai/artifact/KUajGQbVNezf3PGXiX6yA9)), cut not made. Correct the
+one-evening line in the brief and re-score before Jay vetoes.
+
+**5. Docs to correct, no re-evaluation** (Jay: everything was reviewed by hand). "One evening" crept
+into: the side-quest feasibility notes (Five Nights, the Villain's Old Nurse), the URGENT and adaptive-DM
+rows in `IDEAS.md`, and the villain scoring brief.
+
+**5b. Behavioural evaluation of the new play prompt** (Jay, 27 Nov: "behavioural evaluation is going to be
+a bitch... THIS change could shift Seren from moment one, but the system prompt is the mechanism for
+tuning"). The structured bible and the reader's guide change how the DM reads its campaign. Proposal:
+keep the first book as prose *alongside* the index, so moment one stays close to today; replay the same
+campaign (same hand, same player turns, from the MCP log) on the old prompt and the new; use red team's six
+tests as the cases; have the LABS judges compare the pairs blind.
+
+**6. Director pacing across sessions.** Do threads carry over or wait? The cold pile spans sessions.
+Is the 7-turn floor counted across them?
+
 ## P0: Elsewhere back out (Roman asked to play)
 
 - [x] **Reset Elsewhere's password**: 19 Nov, the one set on 16 Nov didn't open the door.

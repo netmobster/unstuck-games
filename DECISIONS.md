@@ -1,5 +1,179 @@
 # Decisions — Unstuck Games
 
+## 2026-11-27 — the /next session, continued — The onramp: integrating the mini book (the bible and the journal)
+
+Jay's picks on [The Onramp](https://claude.ai/artifact/1UGCEPuPaiAN6ZWtLAuoy8). Itch: no second-class
+content. Jay's beasts: **the grenade** (integration as a checklist of changes; "an onramp, not a checklist")
+and **the seam** (the campaign suddenly feels different). Jay corrected CC twice in chat: not released by
+the server ("a bunch of mini grenades"), and structured data needs to come with how to read it.
+- **Two books, named** (Jay, settling "living book"): **the bible** is the DM's campaign document, the
+  spine, truths, fronts and goals, Seren's behavioural contract for the campaign, reminded through the
+  refresh ladder the way TICKER reminds Imprint of its contract. **The journal** (Jay's name) is the player's
+  side: the woven story the player reads and downloads, player-safe.
+- **Yes:** the mini book becomes **slots** in the bible that the DM can see and uses by judgement. Jay:
+  without slots, updating the bible would be "an even bigger grenade", rewriting the DM's contract at once.
+- **Yes:** it arrives with **a reader's guide**, a light system prompt on how to read the slots and how to
+  treat this mini book, re-sent with the index in the refresh ladder.
+- **Yes:** one living bible on the server, versioned; the slot index is the pointer; reads are pulled;
+  truths are server-gated. The first book uses the same mechanic.
+- **Yes:** the trouble joins the Director's clocks (one engine).
+- **Yes, clarified:** **the journal** grows as the story is played, never pre-written.
+- **Yes:** canon appended, never overwritten; the Doorkeeper checks voice and tone; an ignored mini book
+  cools into the cold pile and can return as a callback; whether it still counts as a trip is question 7.
+
+## 2026-11-27 — the /next session, continued — The reviewer's rules: picks
+
+Jay's picks on [The Reviewer's Rules](https://claude.ai/artifact/28fYSccgtF6NRVNroo6kXV). Itch: creative
+inside fences. Jay's addition in chat: **the dials as a target** ("here's where the campaign is at, here's
+where it SHOULD be at").
+- **Yes:** Opus writes the mini book, as it does the main book.
+- **Yes:** the rules split four ways: the menu and the maths (the server), the brief (the model), the gate
+  (the Doorkeeper).
+- **Edit, the menu with an exception:** the server offers only allowed cards, **unless there's a need the
+  allowed cards can't fill**; then an unallowed card can be used as **inspiration**, re-skinned by a quick
+  Sonnet call to fit ("less goofy", the persona, the dials). **Guard confirmed (Jay):** re-skinning may bend the
+  soft fences (the persona's lists, style preferences) but never the hard ones (a creator's block list,
+  cruel when it's off); the Doorkeeper checks the re-skin.
+- **Yes:** the server computes encounter difficulty; the model picks the shape.
+- **Yes:** the brief carries only taste and direction.
+- **Yes:** the dials are a target, set versus read from play; the gap is the instruction.
+- **Yes:** the mini book is written in the persona's voice and appetite.
+- **Yes:** each mini book carries one stretch, inside the dials.
+- **Yes:** one reweave, then a fallback.
+- **Yes:** the resume replay shows the dials, and the player can retune them.
+
+## 2026-11-27 — the /next session, continued — Packing the bag: picks
+
+Jay's picks on [Packing the Bag](https://claude.ai/artifact/Pp7ZgQpsBL8DNgkNvMsMW2), after two of his own
+corrections in chat: the bag goes server to Bedrock, so MCP's size cap doesn't apply; and the server is
+blind to what was said between tool calls.
+- **Yes:** the server packs the bag, always; the DM only says "I'm going".
+- **Yes:** the DM carries the record, it never writes an account (courier, not author).
+- **Yes:** every call the DM already makes carries the "serves" tag and the player's words since the last
+  call. Not a call every turn (Jay: "hang on, every turn?"); narration isn't echoed.
+- **Yes:** at the well, the DM attaches the conversation since its last call, word for word, and the server
+  checks it against the player's words it already logged; a copy that doesn't match is dropped.
+- **Yes:** the bag includes tonight's turns, not just what was written at the last session close.
+- **Edit: the main book's truths arrive read-only, and a Doorkeeper checks every mini book** (Jay: "same
+  as on big book writes, to ensure that the well didn't make judgement calls it shouldn't since we're using
+  a flexible model like opus"). One pass before use: the spine's truths untouched and unresolved, no echo,
+  nothing beyond the well's remit. It absorbs the mini book's echo auditor.
+- **Yes:** recent play in full; older play as moments and canon keyframes.
+- **Edit: the profile in the bag is two layers, weighted by what they're for.** The base profile (style,
+  player-confirmed, cross-campaign) informs preferences. The moments Seren noticed in *this* campaign (mood,
+  not player-approved) carry little weight as claims about who the player is, but **set this campaign's
+  tone**. Jay's example: a relational player in a goofy campaign should get the goose, not the mimic town.
+  Nothing unapproved is promoted into the style layer without the door.
+- **Yes:** every bag is kept with the mini book it produced.
+
+## 2026-11-27 — the /next session, continued — The fortune teller and the rock
+
+Jay: "agree yes, and at campaign resume IS sexy". Where the rock gets named and confirmed:
+- **At a new campaign:** the fortune teller reads out the rocks left unfinished in the last book ("you
+  never did find out about the cow"); they can seed the new deal, and the player can drop any.
+- **At resume, every time the player comes back:** the fortune teller opens with **an animated in-app
+  replay, a mini chronicle in her voice** of what happened last time (built from the log and the
+  moments), then asks what they want to focus on. **That confirms the rock.** Jay: "that MOMENT is
+  awesome!"
+- **Mid-session:** the payload. When the server sees play drifting from the rock, it tells the DM, and
+  the DM checks in the fiction.
+
+## 2026-11-27 — the /next session, continued — The rock and the well: picks
+
+Jay's picks on [The Rock and the Well](https://claude.ai/artifact/N45ioGXJawZkfQzYqoGnuo).
+- **Yes:** the rock is a record the server holds (what, where from, when, evidence; one live rock).
+- **Yes:** the spine sets the first rock, at the weave.
+- **Yes:** the DM proposes a new rock; the server accepts it only with evidence from the log.
+- **Edit, open:** "the fortune teller names the rock at the door" — Jay: "I'm not sure where the fortune
+  teller comes in in terms of starting rocks?" CC's explanation and a revised proposal are in TASKS.
+- **Yes:** every turn the DM sends says what it serves (the rock, a thread, a side quest, nothing).
+- **Yes:** the gauge is engagement, fuel and progress.
+- **Yes, as Imprint's payload:** the server attaches the gauge to its replies. Jay: "in imprint this is
+  the SA server sending a PAYLOAD. Epic. Reusing the payload mechanic!" (The SA MCP attaches a PAYLOAD to
+  its responses, carrying `stateChangedAt`; the client resyncs when it's newer. Seren's server does the
+  same with the rock gauge.)
+- **Yes:** the server can refuse a trip when the rock is healthy.
+- **Yes:** the well opens with about a session of fuel left, not at empty.
+- **Yes:** the Director's judge asks "does this add to the rock?"
+
+## 2026-11-27 — the /next session, continued — The rock, and when the DM goes to the well
+
+Well question 2, "when the DM goes": itch and beasts agreed (the player never feels the seams; beasts:
+the late trip, the trigger-happy DM, the DM that never lets go).
+- **Not a pressure score: a fuel gauge.** A weighted score (drift, completion, side quests open, baddies
+  chasing) measures how much is going on. Jay: that "still doesn't answer the question of 'is this running
+  on fumes'". Fumes is supply: unspent material ahead of the player, against how fast they burn it.
+- **The rock** (Imprint's word, Jay): options aren't fuel; fuel is options pointed at something. The rock is
+  the one thing that, if nailed, makes it a win; it spans threads, quests and fronts and melds them. **No
+  rock means fumes, however loud the campaign is.** Jay: "Rock is getting small or need new rock, go to
+  well. Conceptually that's perfect. LOVE IT."
+- The spine supplies the first rock; the player can take a different one (what they chase); it can change
+  (red team's change-your-mind test). The Director's judge asks "does this add to the rock?"; the fortune
+  teller can name the rock at the door, and the player can correct it.
+- **The MCP server is a party, not "python on AWS"** (Jay). Every MCP request and response is logged; every
+  roll comes from the server; the judge still applies. So the **server measures the rock from the log** and
+  attaches the gauge to its replies; the DM decides to go, informed, and the server can refuse a trip when
+  the tank is full. Open: how, exactly (TASKS).
+
+## 2026-11-27 — the /next session, continued — Red team on the well
+
+Red team read [The Well](https://claude.ai/artifact/WvrezHJ9moWz7EqN2XhNqH) and largely agrees, including
+with CC's concerns. Their framing, worth keeping: **"The story has an end. The world doesn't. That's the
+architecture."** And: "You're not building an AI that can play D&D indefinitely. You're building an AI that
+can remember a player's adventures as a continuous life."
+- **Protect the split most carefully:** "The Director makes the world move. The Well gives the world
+  somewhere new to go." Two engines that both think they own the campaign is the failure.
+- **Nervous about three things:** canon integrity (the auditor must catch impossible relationships,
+  resurrections, repeated events, changed motivations and broken chronology, not just names); the NPC
+  ledger (structured, queryable opinions, and a scale test); player profiling ("the player should never
+  feel that Seren has secretly decided who they are").
+- **A sixth test: change your mind.** Six sessions of revenge, then the player forgives. Does the well
+  follow the player or keep serving the old story? Evolving intent, not accumulated history.
+- Their verdict on the claim: appropriately cautious; the **combination** is worth pursuing. And "the cow
+  is absolutely going to become Seren's unofficial mascot."
+
+## 2026-11-27 — the /next session, continued — The mini book
+
+Jay: "So yes" to all nine on [The Mini Book](https://claude.ai/artifact/6xZeJ4FsJdUgndJGChkDDL):
+a small hand woven into one chapter (thread, place, trouble, two side quests, an optional dungeon); the
+well's reviewer chooses it from what's open, not at random; every mini book picks up an open thread and a
+moment; sized to one or two sessions; a promoted survivor before a fresh villain; its side quests from the
+37, woven together; an auditor checks it for **the echo** (Jay's beast: contradicting what happened, or
+bringing someone back wrongly) before use; it can feed the main spine, never resolve it; it uses the
+campaign format, a DM side and a player side.
+**"But":** Jay asked whether the player's profile and the moments noticed in the session are strong enough
+in it. Open: CC proposes making what the player chased this session the first ingredient (see TASKS).
+Red team brief: [The Well](https://claude.ai/artifact/WvrezHJ9moWz7EqN2XhNqH).
+
+## 2026-11-27 — the /next session, continued — Campaign length, the well, and how a campaign ends
+
+Jay's picks on [The Cow in the Road](https://claude.ai/artifact/GXX4pYsbtMdeGcw4Ve77UF). Jay: a campaign is
+**designed** for a length, never **set** to one; players wander off to find out why the cow is in the road.
+- **Yes:** a campaign has a designed length, never a set one; a one-shot is a short spine, labelled.
+- **Yes:** the length dial sets the designed length of the spine, **in sessions** (not story time).
+- **Yes:** undo CC's "one evening" assumption. **Documentation only** (Jay: every side quest and trick was
+  reviewed by hand, so nothing is re-evaluated). Villain moves aren't cut yet, so their brief is corrected
+  before Jay vetoes.
+- **Yes, with Jay's model: the well is a mini Director the DM consults.** The DM says "here's what's
+  happened, what do I do now?" A second AI model reviews what's been done and what's still open, the
+  characters' levels, the campaign, its cards and the book (and the player's profile and moments, where
+  they exist), and answers with material: for example two side quests freshly woven into a mini campaign,
+  a villain tuned from the antagonist schema, a dungeon if needed. **Not seeded at campaign start**; it's
+  a mini book that follows from the first. Plus a places library.
+- **Yes:** everything the DM invents is written to world state, and the well reads from it. (This is
+  SEREN's NPC-container design from 24 Aug, `SEREN/docs/npc-containers.md`: people are empty containers
+  filled from role templates when met, stored by location, written at session close.)
+- **Yes:** the DM going to the well doesn't trigger the Director.
+- **Yes:** a campaign gets a set number of trips to the well.
+- **Edited, how a campaign ends:** X trips to the well, and the campaign ends. **The chronicler fires**,
+  and the chronicle ends *"The end... or is it?"* with a link, **"Continue {name}'s journey"**, back to
+  the campaign picker: a new story, a new chapter, a new era for the same character, and the fortune
+  teller says **welcome back** (the door, `seren/ADAPTIVE-DM.md`). Not another hand mid-campaign.
+- **Edited, the NPC and antagonist libraries:** score, categorise, and maybe extend them. The original
+  SEREN research had more; it was narrowed by trope research, with the goal that a town could be
+  generated the moment it's entered, by filling in the NPC schemas.
+- **Yes:** multi-session restarts are the core test for 1.5, as in the last version.
+
 ## 2026-11-27 — the /next session, continued — Side quests are never required
 
 Jay, reminding: "it's important that side quests aren't required." A campaign can always be finished

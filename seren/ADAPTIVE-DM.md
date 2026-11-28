@@ -14,8 +14,11 @@ isn't a different product: it's the difference between a module and a DM who has
 - **The Seren container** in the player's selfActual vault, created at registration. It holds the **style
   layer**, **Seren preferences** (the dials they like, DM persona, opt-outs such as cruel and romance) and
   **Seren moments**. Everything later lands here.
-- **Moments:** at book close, a pass over the log writes the campaign's moments (the source of the door's
-  "what happened last session").
+- **Moments** (corrected by Jay, 27 Nov): **behavioural things the DM notices during play that are not
+  confirmed.** They're noted as they happen, not written at book close: a log of things to confirm with
+  the player later, as Imprint used to keep. They go into the well's bag (they set this campaign's tone) but
+  are **never written to the player's style until the player confirms them** at the door. "What happened
+  last session" for the resume replay comes from the MCP log, not from moments.
 - **Profile updates:** the style claims written at book close, and the door's yes / no / not tonight.
 - **The welcome.** After registration and login, a new player meets her before anything else:
   *"Oh, you're new here. What should I call you?"* It's in the teller's own UI, the one the weave uses: her
