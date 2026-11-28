@@ -33,7 +33,7 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   (DECISIONS, "The rock"). Measured by the MCP server from its log, not by the DM. Open: the rock as a
   record in state (statement, source, evidence); a `serves` field on each turn (rock, thread, side quest,
   nothing); engagement, fuel and progress as the gauge; the gauge attached to tool replies; the server
-  refusing a trip when the tank is full; the fortune teller naming the rock at the door.
+  refusing a trip when the tank is full; the fortune teller naming the rock at the door. Picker: [The Rock and the Well](https://claude.ai/artifact/N45ioGXJawZkfQzYqoGnuo).
 - **Who packs the bag:** "here's what's happened" built by the server from canon and the log, not a DM's
   summary (a summary drifts, and the reviewer would inherit the drift).
 - **The auditor's scope** (red team): names, but also impossible relationships, resurrections, repeated
