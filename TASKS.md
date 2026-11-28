@@ -43,8 +43,11 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   rock changing.
   The payload pattern to copy: Imprint's PAYLOAD and the **Hooks and TICKER** draft (IDEAS, 27 Nov), whose
   refresh ladder (canon keyframes) is also the answer to red team's canon-drift worry.
-- **Who packs the bag:** "here's what's happened" built by the server from canon and the log, not a DM's
-  summary (a summary drifts, and the reviewer would inherit the drift).
+- **Who packs the bag:** aligned 27 Nov: the server, always, from the record; the DM's account is never an
+  input. Jay's two corrections: the bag goes server to Bedrock, so MCP's size cap doesn't apply (the limit is
+  the reviewer's attention and cost); and the server is blind to what was said between tool calls. Fix: every
+  turn's call carries the player's words verbatim and the DM's narration, with a verbatim tail only as a
+  gap-filler. Picker: [Packing the Bag](https://claude.ai/artifact/Pp7ZgQpsBL8DNgkNvMsMW2).
 - **The auditor's scope** (red team): names, but also impossible relationships, resurrections, repeated
   events, changed motivations, broken chronology. And **evolving intent**: the well follows what the player
   wants now, not the story they wanted six sessions ago (red team's "change your mind" test).
