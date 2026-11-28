@@ -83,6 +83,13 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   session close. The well gives a town its shape; its people fill in as the player meets them.
 - Flavour by DM persona; the fog (a mini book's truths stay on the server).
 
+**1b. After the well's seventh question: a full red-team report on the well** (Jay, 27 Nov), covering
+everything since "campaigns aren't just one session": the designed length, the well and the mini book, the
+rock and the gauge, the bag, the reviewer's rules, the onramp, the wait, the limits, the payload and the MCP
+log, and what changed since red team's first read ([The Well](https://claude.ai/artifact/WvrezHJ9moWz7EqN2XhNqH)).
+Jay: "this work is really great and pretty foundational and wouldn't have been caught until real players
+used it most likely, AND unpacked huge continuity and wins for play!"
+
 **2. How a campaign ends, and character survivability (after the well, before villains).** Decided shape:
 X trips to the well, then the campaign ends. The chronicler fires; the chronicle ends *"The end... or
 is it?"* with **"Continue {name}'s journey"** back to the campaign picker, where the fortune teller says
