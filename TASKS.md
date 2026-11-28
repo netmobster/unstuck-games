@@ -23,6 +23,11 @@ hand), a front's clock fills (a failure ending), the character dies or retires, 
 coming back. And **what "book close" means without a set length**: the profile, the moments, the
 chronicle and XP all write "at book close" (`seren/ADAPTIVE-DM.md`, the vault's write-at-completion rule).
 Per arc? Per campaign? Both?
+**Jay's shape (27 Nov), to discuss after the well and before villains:** the well is visited a **set
+number of times**; after that, the campaign ends, and the player can **weave a new book for a new
+campaign and take the same character** with them. That makes this really a question of **character
+survivability**: what carries over between campaigns (level, gear, scars, companions, moments, the
+profile), what resets, and how the ladder fits a seasoned character to a new campaign's level.
 
 **3. Villain moves: the next major set of decisions.** 90 researched, scored, picker built
 ([The Villain Cut](https://claude.ai/artifact/KUajGQbVNezf3PGXiX6yA9)), cut not made. Re-score with the
