@@ -20,8 +20,21 @@ now?" A second model reviews what's done and what's open, the characters' levels
 and the book, plus the player's profile and moments where they exist, and answers with material: two side
 quests freshly woven into a mini campaign, a villain tuned from the antagonist schema, a dungeon if needed.
 A mini book that follows from the first, not seeded at campaign start (Jay, 27 Nov).
-- What a mini book holds and how long it is; how it ties back to open threads.
-- The wait: a weave takes minutes, so the fortune teller narrates it, as she does the main book.
+- **What a mini book holds:** how many side quests, villains, dungeons; how long; how it ties back to open threads.
+- **When the DM goes:** the DM's call, but on what signals (the player leaves the map, the spine is
+  spent, the DM runs dry)? Does the player see it (a scene with the fortune teller)?
+- **Who packs the bag:** "here's what's happened" built by the server from canon and the log, not a DM's
+  summary (a summary drifts, and the reviewer would inherit the drift).
+- **The reviewer's rules:** which model; the fog; side quests never required; villains tuned to the
+  character's level (real encounter maths); the persona's lists; and whether an auditor checks the mini book
+  before it's used, as the main weave's does.
+- **What happens to the output:** its DM side stays on the server and the narrator gets one line at a time;
+  does the player side become a new chapter in the in-game book; do its fronts get clocks the Director runs?
+- **The wait:** a weave takes minutes. The fortune teller narrates it, or the well starts in the background
+  as the player heads off the map so it's ready when they arrive.
+- **Limits and failure:** how many trips; can the DM go twice in a row; what if the player ignores all of it
+  (it waits, since nothing's required); a weave that fails or times out (the DM improvises, and it's logged);
+  cost, since each trip is a real Opus weave.
 - The places library (towns, regions, roads), the one ingredient that doesn't exist yet.
 - Canon write-back is the NPC-container design (`SEREN/docs/npc-containers.md`, 24 Aug): people are
   empty containers filled from role templates when met, stored by location in `charactermap.md`, written at
