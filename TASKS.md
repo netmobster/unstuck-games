@@ -103,6 +103,17 @@ used it most likely, AND unpacked huge continuity and wins for play!"
 summarise a summary; every slot needs a mechanical hook. Flags: the Nemesis patent (US 10,926,179, claim 1)
 before grudges spread between NPCs; run part of the behavioural evaluation blind.
 
+**1d. A /next refresh, once the well's last two questions are settled** (Jay, 27 Nov). Read against
+tonight, the site already promised much of the design: the chronicle's "Still open / Still out there / What
+Seren knew / Roads not taken" is the well's fuel; the engine page's "what you do is written down and stays
+done", "the storyteller never marks her own homework", "Sealed: shut until the story opens it"; the length
+dial already runs "one session ↔ a season". **Bring forward from the root site** (seren.unstuck-games.com):
+"a campaign that runs for months, not a weekend", the auditor ("a model's opinion can advise; it cannot
+refuse"), the gate, the ownership contract. **Change:** the promise "One character. One campaign. One story."
+becomes one character across many campaigns ("The end… or is it?", "Continue {name}'s journey"); show the
+world continuing past the spine (the well, "Previously…"); the mischief judge's "adds to what's happening"
+becomes "adds to the rock".
+
 **2. How a campaign ends, and character survivability (after the well, before villains).** Decided shape:
 X trips to the well, then the campaign ends. The chronicler fires; the chronicle ends *"The end... or
 is it?"* with **"Continue {name}'s journey"** back to the campaign picker, where the fortune teller says
