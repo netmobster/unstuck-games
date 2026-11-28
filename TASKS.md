@@ -65,8 +65,9 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
 - **What happens to the output (integrating the mini book):** aligned 27 Nov. Itch: no second-class
   content, once it's in it's just more of the campaign. Main beast, Jay's: **the grenade**, integration as a
   checklist of changes, "an onramp, not a checklist... otherwise it's a grenade not a mini book"; and the
-  seam (the campaign suddenly feels different). Proposal: released piece by piece through the payload
-  and the Director's pacing, never applied. Picker: [The Onramp](https://claude.ai/artifact/1UGCEPuPaiAN6ZWtLAuoy8).
+  seam (the campaign suddenly feels different). Jay, corrected: **not released by the server** ("a bunch
+  of mini grenades"); the mini book becomes **slots the DM can see** and uses by judgement (truths fogged),
+  and it arrives with **its own handling instructions**, a short system prompt on how to treat it. Picker: [The Onramp](https://claude.ai/artifact/1UGCEPuPaiAN6ZWtLAuoy8).
   Earlier note: its DM side stays on the server and the narrator gets one line at a time;
   does the player side become a new chapter in the in-game book; do its fronts get clocks the Director runs?
 - **The wait, and how a trip looks to the player** (widened 27 Nov, from question 5): most trips should
