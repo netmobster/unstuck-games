@@ -112,6 +112,14 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   chat, doesn't apply.) Anthropic's MCP Tasks and Elicitation (IDEAS, 28 Nov) may carry the trip and the
   confirmations. Beasts aligned: the stale book, the peek, the nag, the ignored pool (the mini book doesn't
   wait for the click). Picker: [The Wisps](https://claude.ai/artifact/NNPcSTVopgXfEFBrJPB1dT).
+  **Version 2, same day (Jay):** the work never needed the player or the app. **The server does the
+  pre-work:** it starts the trip on the call where the gauge drops (that call carries the player's words, so
+  no well call), the weave runs on our server, and the slots ride the DM's next call. **The DM opens the
+  door:** the server can't speak into chat, so the DM calls the teller at a story beat, or the player clicks
+  the wisps; never mid-combat. With the app open, a slow poll makes the wisps live (presentation only).
+  **The visit is a mini chronicle of the rock that just ran out** (hilarious moments first, then story
+  confirmations, then a hint), because a trip only happens many sessions in; grumpy's "forty minutes" was
+  wrong. Away or no app: it folds into "welcome back". Picker republished as version 2, ten choices.
 - **Limits and failure:** how many trips; can the DM go twice in a row; what if the player ignores all of it
   (it waits, since nothing's required); a weave that fails or times out (the DM improvises, and it's logged);
   cost, since each trip is a real Opus weave.
