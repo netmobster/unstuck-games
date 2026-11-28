@@ -1,5 +1,24 @@
 # Decisions — Unstuck Games
 
+## 2026-11-27 — the /next session, continued — The rock, and when the DM goes to the well
+
+Well question 2, "when the DM goes": itch and beasts agreed (the player never feels the seams; beasts:
+the late trip, the trigger-happy DM, the DM that never lets go).
+- **Not a pressure score: a fuel gauge.** A weighted score (drift, completion, side quests open, baddies
+  chasing) measures how much is going on. Jay: that "still doesn't answer the question of 'is this running
+  on fumes'". Fumes is supply: unspent material ahead of the player, against how fast they burn it.
+- **The rock** (Imprint's word, Jay): options aren't fuel; fuel is options pointed at something. The rock is
+  the one thing that, if nailed, makes it a win; it spans threads, quests and fronts and melds them. **No
+  rock means fumes, however loud the campaign is.** Jay: "Rock is getting small or need new rock, go to
+  well. Conceptually that's perfect. LOVE IT."
+- The spine supplies the first rock; the player can take a different one (what they chase); it can change
+  (red team's change-your-mind test). The Director's judge asks "does this add to the rock?"; the fortune
+  teller can name the rock at the door, and the player can correct it.
+- **The MCP server is a party, not "python on AWS"** (Jay). Every MCP request and response is logged; every
+  roll comes from the server; the judge still applies. So the **server measures the rock from the log** and
+  attaches the gauge to its replies; the DM decides to go, informed, and the server can refuse a trip when
+  the tank is full. Open: how, exactly (TASKS).
+
 ## 2026-11-27 — the /next session, continued — Red team on the well
 
 Red team read [The Well](https://claude.ai/artifact/WvrezHJ9moWz7EqN2XhNqH) and largely agrees, including

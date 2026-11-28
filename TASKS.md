@@ -29,8 +29,11 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   in the session strong enough? Proposal: what the player chased this session is the mini book's first
   ingredient, open threads second, the profile shaping the rest. Red team brief:
   [The Well](https://claude.ai/artifact/WvrezHJ9moWz7EqN2XhNqH).
-- **When the DM goes:** the DM's call, but on what signals (the player leaves the map, the spine is
-  spent, the DM runs dry)? Does the player see it (a scene with the fortune teller)?
+- **When the DM goes:** decided in concept, 27 Nov: **when the rock is getting small or there's no rock**
+  (DECISIONS, "The rock"). Measured by the MCP server from its log, not by the DM. Open: the rock as a
+  record in state (statement, source, evidence); a `serves` field on each turn (rock, thread, side quest,
+  nothing); engagement, fuel and progress as the gauge; the gauge attached to tool replies; the server
+  refusing a trip when the tank is full; the fortune teller naming the rock at the door.
 - **Who packs the bag:** "here's what's happened" built by the server from canon and the log, not a DM's
   summary (a summary drifts, and the reviewer would inherit the drift).
 - **The auditor's scope** (red team): names, but also impossible relationships, resurrections, repeated
