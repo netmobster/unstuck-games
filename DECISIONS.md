@@ -1,5 +1,23 @@
 # Decisions — Unstuck Games
 
+## 2026-11-27 — the /next session, continued — The rock and the well: picks
+
+Jay's picks on [The Rock and the Well](https://claude.ai/artifact/N45ioGXJawZkfQzYqoGnuo).
+- **Yes:** the rock is a record the server holds (what, where from, when, evidence; one live rock).
+- **Yes:** the spine sets the first rock, at the weave.
+- **Yes:** the DM proposes a new rock; the server accepts it only with evidence from the log.
+- **Edit, open:** "the fortune teller names the rock at the door" — Jay: "I'm not sure where the fortune
+  teller comes in in terms of starting rocks?" CC's explanation and a revised proposal are in TASKS.
+- **Yes:** every turn the DM sends says what it serves (the rock, a thread, a side quest, nothing).
+- **Yes:** the gauge is engagement, fuel and progress.
+- **Yes, as Imprint's payload:** the server attaches the gauge to its replies. Jay: "in imprint this is
+  the SA server sending a PAYLOAD. Epic. Reusing the payload mechanic!" (The SA MCP attaches a PAYLOAD to
+  its responses, carrying `stateChangedAt`; the client resyncs when it's newer. Seren's server does the
+  same with the rock gauge.)
+- **Yes:** the server can refuse a trip when the rock is healthy.
+- **Yes:** the well opens with about a session of fuel left, not at empty.
+- **Yes:** the Director's judge asks "does this add to the rock?"
+
 ## 2026-11-27 — the /next session, continued — The rock, and when the DM goes to the well
 
 Well question 2, "when the DM goes": itch and beasts agreed (the player never feels the seams; beasts:
