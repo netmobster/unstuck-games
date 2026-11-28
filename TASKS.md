@@ -34,8 +34,9 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   record in state (statement, source, evidence); a `serves` field on each turn (rock, thread, side quest,
   nothing); engagement, fuel and progress as the gauge; the gauge attached to tool replies; the server
   refusing a trip when the tank is full; the fortune teller naming the rock at the door. Picker: [The Rock and the Well](https://claude.ai/artifact/N45ioGXJawZkfQzYqoGnuo).
-  **Picks in, 27 Nov:** eight yes, the gauge as Imprint's **payload** (yes), and one open: **where the
-  fortune teller comes in for rocks.** CC's revision: she appears at campaign boundaries, not each session,
+  **Picks in, 27 Nov:** eight yes, the gauge as Imprint's **payload** (yes). **The fortune teller, decided:**
+  unfinished rocks at a new campaign; at **resume**, an animated mini-chronicle replay in her voice, then she
+  confirms the rock; mid-session, the payload (DECISIONS, "The fortune teller and the rock"). Earlier note: CC's revision: she appears at campaign boundaries, not each session,
   so she isn't the right place to confirm a live rock. At **a new campaign** she reads out the rocks left
   unfinished in the last book ("you never did find out about the cow") and they can seed the new deal. The
   **mid-campaign** check belongs to the session-resume recap and to the payload, when the server sees the

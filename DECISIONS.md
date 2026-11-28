@@ -1,5 +1,17 @@
 # Decisions — Unstuck Games
 
+## 2026-11-27 — the /next session, continued — The fortune teller and the rock
+
+Jay: "agree yes, and at campaign resume IS sexy". Where the rock gets named and confirmed:
+- **At a new campaign:** the fortune teller reads out the rocks left unfinished in the last book ("you
+  never did find out about the cow"); they can seed the new deal, and the player can drop any.
+- **At resume, every time the player comes back:** the fortune teller opens with **an animated in-app
+  replay, a mini chronicle in her voice** of what happened last time (built from the log and the
+  moments), then asks what they want to focus on. **That confirms the rock.** Jay: "that MOMENT is
+  awesome!"
+- **Mid-session:** the payload. When the server sees play drifting from the rock, it tells the DM, and
+  the DM checks in the fiction.
+
 ## 2026-11-27 — the /next session, continued — The rock and the well: picks
 
 Jay's picks on [The Rock and the Well](https://claude.ai/artifact/N45ioGXJawZkfQzYqoGnuo).
