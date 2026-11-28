@@ -101,6 +101,16 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   and the **away player** who closed the app or left their desk mid-trip: nothing happens until they return,
   then the resume replay gives the onramp in her voice. Earlier note on the wait: a weave takes minutes. The fortune teller narrates it, or the well starts in the background
   as the player heads off the map so it's ready when they arrive.
+  **Jay's shape, 28 Nov:** nothing happens without the player (it's Claude running; no schedules), so the
+  "world moves while you're away" and orphaned-trip beasts are struck. The trip takes a minute, and that's
+  fine: the server flags "go to the well when the player isn't busy" on every MCP call until it's done, and the
+  DM picks a non-combat moment. The return is **almost the returning player**: not "welcome back" but "you've
+  been busy", with the teller's loader and muttering as spec'd, and her confirmations (moments into style).
+  **It needn't interrupt:** we host the app and can animate it, so each server ping gathers a little pool of
+  will-o'-wisps at the side of the table; the player clicks it when they're ready and the teller wants a word.
+  Jay: "I keep forgetting we have a crazy level of visual control." (Imprint's habit, every interruption in
+  chat, doesn't apply.) Anthropic's MCP Tasks and Elicitation (IDEAS, 28 Nov) may carry the trip and the
+  confirmations.
 - **Limits and failure:** how many trips; can the DM go twice in a row; what if the player ignores all of it
   (it waits, since nothing's required); a weave that fails or times out (the DM improvises, and it's logged);
   cost, since each trip is a real Opus weave.
@@ -365,3 +375,13 @@ and decked; the weave unchanged except its inputs, on our server; campaigns set 
 - [ ] Decide whether SEREN and Elsewhere move from Nova to Claude on Bedrock (SA's quota allows it).
 - [ ] SEREN own key for more players: today it's one email list (`SEREN_BYOK`). Decide the
       policy (guest list or paid) when there's a paid tier.
+
+## Review for Seren: MCP skills, Tasks and Elicitation (added 28 Nov)
+
+- [ ] **Read Anthropic's 24 Nov update against Seren's MCP design**
+      ([MCP servers can now ship skills, run tasks, and more](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more);
+      IDEAS row, 28 Nov). Read the linked specs first (Tasks, Elicitation 2026-07-28, Skills), then decide for each:
+      **Tasks** as the well's trip and the weave, in place of our own background weave and `seren_weave_status`;
+      **Elicitation** for the teller's confirmations (moments into style) and the door's questions;
+      **Skills over MCP** as the way the server ships the DM's contract and the reader's guide, loaded only when needed.
+      Also check how each behaves beside an open MCP App (the article doesn't say).
