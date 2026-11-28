@@ -1,5 +1,26 @@
 # Decisions — Unstuck Games
 
+## 2026-11-27 — the /next session, continued — The reviewer's rules: picks
+
+Jay's picks on [The Reviewer's Rules](https://claude.ai/artifact/28fYSccgtF6NRVNroo6kXV). Itch: creative
+inside fences. Jay's addition in chat: **the dials as a target** ("here's where the campaign is at, here's
+where it SHOULD be at").
+- **Yes:** Opus writes the mini book, as it does the main book.
+- **Yes:** the rules split four ways: the menu and the maths (the server), the brief (the model), the gate
+  (the Doorkeeper).
+- **Edit, the menu with an exception:** the server offers only allowed cards, **unless there's a need the
+  allowed cards can't fill**; then an unallowed card can be used as **inspiration**, re-skinned by a quick
+  Sonnet call to fit ("less goofy", the persona, the dials). CC's guard, to confirm: re-skinning may bend the
+  soft fences (the persona's lists, style preferences) but never the hard ones (a creator's block list,
+  cruel when it's off); the Doorkeeper checks the re-skin.
+- **Yes:** the server computes encounter difficulty; the model picks the shape.
+- **Yes:** the brief carries only taste and direction.
+- **Yes:** the dials are a target, set versus read from play; the gap is the instruction.
+- **Yes:** the mini book is written in the persona's voice and appetite.
+- **Yes:** each mini book carries one stretch, inside the dials.
+- **Yes:** one reweave, then a fallback.
+- **Yes:** the resume replay shows the dials, and the player can retune them.
+
 ## 2026-11-27 — the /next session, continued — Packing the bag: picks
 
 Jay's picks on [Packing the Bag](https://claude.ai/artifact/Pp7ZgQpsBL8DNgkNvMsMW2), after two of his own
