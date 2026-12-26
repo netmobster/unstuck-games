@@ -96,6 +96,34 @@ def check(camp: dict) -> list[str]:
     return problems
 
 
+OWED = re.compile(r"\b(?:bond|loan|promissory|you owe|(?:he|she|they) owes?|debts? (?:falls?|fell|comes?|is|are) due)\b", re.I)
+_NUMBER = (r"(?:\d[\d,]*|(?:a |one |two |three |four |five |six |seven |eight |nine )?(?:hundred|thousand)|ten|eleven|twelve|"
+           r"fifteen|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ]\w+)?)")
+FIGURE = re.compile(r"\b" + _NUMBER + r"\s+(?:\w+\s+)?(?:gold|silver|copper|gp|sp|crowns?|coins?|marks?|pounds?|shillings?|guineas?)\b", re.I)
+
+
+def gaps(camp: dict) -> list[str]:
+    """What the dungeon master would have to make up at the table. Sent back with the mend, once;
+    never a reason to refuse the campaign, because a good DM can fill these and the player has
+    already dealt a hand they like.
+
+    From the first full playthrough (26 Dec): Blood and Ink's third front never said what moved its
+    clock, and the bond that fell due at the burial had no price, so the DM ruled both."""
+    out: list[str] = []
+    for f in camp.get("fronts") or []:
+        if len(str(f.get("advances_when") or "").split()) < 4:
+            out.append(f"front {f.get('name', '?')!r} never says what moves its clock. Fill `advances_when` with "
+                       "things the player does, or leaves undone, that somebody would notice")
+    # Only a debt the player can see: what the book will tell them they owe.
+    pc = camp.get("pc") or {}
+    told = " ".join([str(camp.get(k) or "") for k in ("premise", "opening")] + [str(pc.get("why_here") or "")]
+                    + [str(f.get("fact") or "") for f in camp.get("facts") or []
+                       if str(f.get("visibility", "")).lower() in ("known", "suspected")])
+    if OWED.search(told) and not FIGURE.search(json.dumps(camp, ensure_ascii=False)):
+        out.append("the player owes something and nobody says how much. Name the sum, in gold, in a fact")
+    return out
+
+
 def check_folder(folder: Path) -> list[str]:
     """The same audit against a module already on disk, for anything not written by us."""
     problems: list[str] = []

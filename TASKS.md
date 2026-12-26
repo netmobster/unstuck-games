@@ -4,6 +4,34 @@ Decided work, in priority order. `[ ]` open · `[x]` done. Ideas that aren't dec
 [`IDEAS.md`](IDEAS.md). Where things run: [`INFRA.md`](INFRA.md). The 19 Nov audit behind this
 list: [`STATUS-2026-11-19.md`](STATUS-2026-11-19.md).
 
+## Seren: fixes from the first full playthrough (26 Dec)
+
+Jay played Blood and Ink start to finish as Sylas, tried to break it for 40 minutes, and it held. What
+didn't: getting to the table, and getting the ending. From the chat, the ledger and the recording. In order:
+
+- [x] **1. The ending runs itself.** `SEREN/scripts/ending.py` builds the chronicle and the story for any finished
+  campaign, three tabs (The Table, The Chronicle, The Story); `dm/DM.md` section 6 tells the DM to do it unasked;
+  `docs/ending.md` says how to write them. The Squint page is shared too (`labs/squint/table_page.py`).
+- [x] **2. "Start Seren" opens the fortune teller** (the skill, `ug:seren`).
+- [x] **3. One step from the book to the table.** `/ug:seren sit`, and `SEREN/scripts/seat.py`: about a second, was seven
+  minutes. What needs a DM's judgement goes in the game's `SEATING.md`.
+- [x] **4. The table can't stick on "Setting the table…".** Cause: a dropped connection with no second try.
+- [x] **5. Dropped:** check-ins during play don't bother Jay (26 Dec: "I'm not too concerned with checkin and
+  stuff interrupting").
+- [x] **6. The weave stops leaving gaps:** every clock says what moves it, every debt has a figure, and the book is
+  written from the character's real sheet. The Doorkeeper sends gaps back once and never refuses over them.
+- [x] **7. Buttons never carry the DM's knowledge, and one is still marked Recommended** (`dm/DM.md`).
+- [x] **8. Advantage and Disadvantage in one roll** (`gate.py roll <file> adv`), both dice on the Record.
+- [x] **9. Spent spells are red** on the sheet and still open.
+- [x] **10. The Seren server keeps a log file,** `seren/.local/logs/seren-<date>.log`.
+- [x] **Found on the way: writers' notes in the decks reached the app.** `published.py` keeps them back now.
+- [ ] **Prove it in a real game.** Tested on scratch copies and canned weaves (all six characters in all three campaigns).
+  Not yet: a real Opus weave with the new asks, `start Seren` and `sit` from a fresh chat, and a DM ending a campaign
+  unasked. The Seren server needs a restart to pick up 6 and 10.
+- [ ] **Then: the campaign generator behind "start Seren"** (Jay, 26 Dec: two of the three campaigns came from
+  it). The shelf already has the card, "Make your own", but in Claude its button is off and says "On the
+  web table for now" (`seren/web/static/deal.html`).
+
 ## Pick up here (left 27 Nov, CC good night)
 
 Nothing below is pushed. Priority order:
