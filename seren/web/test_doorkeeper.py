@@ -57,6 +57,18 @@ if shelf:
     check("Invisibility" in sheet and "Dark One" in sheet, "the book writer gets Sylas's real sheet at level 3")
     check("Hellish Rebuke" not in sheet and "Counterspell" not in sheet, "and nothing he doesn't have at that level")
     check(weave._player_side(camp, {"pc": {"name": "Wren"}}, shelf, {})["their_sheet"] is None, "a character we don't hold has no sheet to give")
+    own = published.own()
+    check(bool(own) and all(s["mode"] == "dealt" and len(s["deck"]) >= 4 for s in own["deck"]["slots"].values()),
+          "make your own deals every slot and locks nothing")
+    check(all(own["deck"]["dials"]["ranges"][k] == [0, 100] for k in own["deck"]["dials"]["defaults"]), "with every dial open")
+    check("from-scratch" not in [c["slug"] for c in published.listing()], "and it isn't on the shelf as a campaign")
+    hand = {k: (s["deck"][:2] if k == "companions" else s["deck"][0]) for k, s in own["deck"]["slots"].items()}
+    hand["pc"] = {"id": "shared:sylas-fennick", "name": "Sylas Fennick"}
+    asked = weave.full_brief({"level": 5}, own["deck"]["dials"]["defaults"], hand)
+    check("THIS STORY IS YOURS" in asked and "level 5" in asked and "PUBLISHED CAMPAIGN" not in asked, "the weaver is told the story is its own")
+    check("THIS STORY IS YOURS" not in weave.full_brief({"campaign": "blood-and-ink"}, {}, hand), "and only then")
+    five = weave._player_side(camp, hand, None, {}, 5)["their_sheet"]
+    check(bool(five) and five["level"] == "5" and "Counterspell" in json.dumps(five), "and the book writer still gets the sheet, at that level")
 else:
     print("skip the published campaigns aren't beside this checkout")
 
