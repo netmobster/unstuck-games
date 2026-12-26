@@ -47,6 +47,18 @@ secret = json.loads(json.dumps(camp))
 secret["facts"][0]["fact"] = "The guild holds a bond nobody has mentioned."
 check(audit.gaps(secret) == [], "a secret debt isn't the player's to be told about")
 
+pim = {"name": "Pim Ashcombe", "age": 15, "does": "volunteers", "friction": "is not ready, and knows it"}
+young = dict(camp, companions=[pim])
+check(any("grown adult" in p for p in audit.check(young)), "a fifteen-year-old companion is refused")
+check(audit.check(dict(camp, companions=[dict(pim, age="19")])) == [], "at nineteen she is fine, written as a number or as text")
+ageless = dict(camp, companions=[{k: v for k, v in pim.items() if k != "age"}])
+check(any("no age" in p for p in audit.gaps(ageless)) and audit.check(ageless) == [], "a companion with no age is sent back, never refused")
+dog = {"name": "Ha'penny", "age": "animal", "does": "knows", "friction": "has not settled"}
+check(audit.check(dict(camp, companions=[dog])) == [] and audit.gaps(dict(camp, companions=[dog])) == [],
+      "a dog is an animal, not a child: no age asked for, nothing refused")
+check("SEX IS NOT" in weave.SYSTEM and "GROWN ADULT" in weave.SYSTEM and "never past a kiss" in weave.BOOK_SYSTEM,
+      "the weaver and the book writer are both told the content rule")
+
 check(weave.slugify("Ha'penny") == "hapenny" and weave.slugify("Ha\u2019penny") == "hapenny", "Ha'penny is hapenny")
 check(weave.slugify("Agnes Tull's Press!") == "agnes-tulls-press", "and other names still slug")
 

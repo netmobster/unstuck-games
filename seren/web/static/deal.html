@@ -625,9 +625,10 @@ var PADLOCK='<svg class="lock" viewBox="0 0 34 40" aria-hidden="true"><path d="M
 // played card is fixed unless you deal again. She plays her card after your last pick.
 var ROW=[['trope','Trope'],['world','World'],['trouble','Trouble'],['pc','You play'],['origin','Origin'],
   ['companions','Companion'],['companions','Companion'],['persona','Told by']];
-var ASK={trope:'What is your story about? Three, dealt.',world:'Where does it happen? Three places, dealt.',trouble:'What has gone wrong? Three kinds of trouble, dealt.',
-  pc:'Who are you? Three, dealt.',origin:'Where did you come from? Three things, dealt.',
-  companions:'Who is beside you? Four, dealt. Take two.',persona:'Who is telling it? Three voices, dealt.'};
+var ASK={trope:'What is your story about? {n}, dealt.',world:'Where does it happen? {n} places, dealt.',trouble:'What has gone wrong? {n} kinds of trouble, dealt.',
+  pc:'Who are you? {n}, dealt.',origin:'Where did you come from? {n} things, dealt.',
+  companions:'Who is beside you? {n}, dealt. Take two.',persona:'Who is telling it? {n} voices, dealt.'};
+var NUM=['None','One','Two','Three','Four','Five','Six','Seven'];
 var KICK={trope:'Trope · what it is about',world:'World · who can arrest you',trouble:'Trouble · what has gone wrong',pc:'You play · who you are',origin:'Origin · where you came from',companions:'Companion · who is beside you',persona:'Told by · the voice'};
 var HAND={pc:3,origin:3,companions:4,persona:3};
 var T=null;
@@ -641,7 +642,10 @@ function slotsOf(c){var s=c.deck.slots;
 function herFilter(){var took=T.picks.companions.map(function(p){return p.same_as}).filter(Boolean);
   if(!took.length)return;var left=T.her.filter(function(h){return !h.same_as||took.indexOf(h.same_as)<0});
   if(left.length&&left.length!==T.her.length){T.her=left;T.herAt=0}}
-function drawHand(k){var d=T.c.deck.slots[k].deck;return shuffle(d).slice(0,Math.min(HAND[k]||3,d.length))}
+// "Make your own" deals five, as the Loom did (Jay, 26 Dec: "only 3 cards per category?"). A published
+// campaign's decks are small, so it keeps its threes.
+function handSize(k){var d=T.c.deck.slots[k].deck;return Math.min(T.c.own?5:(HAND[k]||3),d.length)}
+function drawHand(k){return shuffle(T.c.deck.slots[k].deck).slice(0,handSize(k))}
 // The Loom's trick: a trope pulls some origins, troubles and enemies towards it. Once you've played one, each
 // of those hands has at least one card that suits it. A published campaign's cards pull nothing.
 function pulled(k){var t=T.picks.trope;return (t&&t.pulls&&t.pulls[k])||[]}
@@ -665,7 +669,7 @@ function laid(){return Object.keys(T.hands).every(chosen)}
 function done(){return laid()&&(!T.her.length||T.herKept)}
 function nextActive(){var order=ROW.map(function(x){return x[0]});for(var i=0;i<order.length;i++){var k=order[i];if(T.hands[k]&&!chosen(k))return k}return null}
 function says(){
-  if(T.active)return ASK[T.active]||'Choose.';
+  if(T.active)return (ASK[T.active]||'Choose.').replace('{n}',NUM[handSize(T.active)]||handSize(T.active));
   if(T.her.length&&!T.herUp)return 'I have played. Turn it over when you are ready.';
   if(T.her.length&&!T.herKept)return 'That is who you are up against. Keep it, or make me play again.';
   return 'That is a game. Shall we?';
@@ -857,6 +861,14 @@ function smoke(el,n){
     document.body.appendChild(w);(function(x){setTimeout(function(){x.remove()},4200)})(w)}
 }
 setInterval(function(){if(T&&!$('table').hidden&&$('veil').hidden&&!document.hidden)smoke(document.querySelector('.pile .stack'),1)},3800);
+/* A picture that doesn't arrive is asked for again, for about half a minute (26 Dec: the road dropped for 19
+   seconds while the six portraits were being sent, and they stayed blank). */
+document.addEventListener('error',function(e){
+  var i=e.target;if(!i||i.tagName!=='IMG'||!i.src||i.src.indexOf('data:')===0)return;
+  var n=+(i.dataset.again||0),from=i.dataset.from||i.src;if(n>=6)return;
+  i.dataset.again=n+1;i.dataset.from=from;
+  setTimeout(function(){if(i.isConnected&&i.dataset.from===from)i.src=from+(from.indexOf('?')<0?'?':'&')+'again='+(n+1)},[800,2000,4000,6000,9000,12000][n]);
+},true);
 /* ── music: Forest Pulse, the Loom's own, with its hand-made loop ── */
 var MKEY='seren.loom.sound',FADE_IN=2.0,FADE_OUT=5.0,XFADE=1.6;
 var mset=(function(){try{return JSON.parse(localStorage.getItem(MKEY))||{}}catch(e){return {}}})();

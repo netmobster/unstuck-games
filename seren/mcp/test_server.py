@@ -57,18 +57,31 @@ async def main() -> int:
 
         res = dump(await client.read_resource(seren.APP_URI))["contents"][0]
         check(res.get("mimeType") == APP_MIME_TYPE, f"the app is served as {APP_MIME_TYPE}")
-        html = res.get("text", "")
+        door = res.get("text", "")
+        check(len(door) < 5000 and f'"{seren.PUBLIC}/assets/table"' in door and "document.write" in door,
+              f"Claude is given a small page that fetches the table ({len(door)} characters)")
+        html = seren.table_page()
+        check(html.endswith(seren.LAST_LINE), "the table ends with the line that says it all arrived")
         check("window.McpApps={" in html and "App:" in html, "the app library is inlined and exposes App")
         check("window.serenShelf" in html and "window.serenWeave" in html, "the bridge answers the deal page's hooks")
         check("Blood and Ink" not in html and "truths" not in html.lower(), "no campaign data baked into the page")
         meta = (res.get("_meta") or {}).get("ui") or {}
         check(seren.PUBLIC in ((meta.get("csp") or {}).get("resourceDomains") or []),
               "the app's CSP allows this server's public address for art and music")
+        check(seren.PUBLIC in ((meta.get("csp") or {}).get("connectDomains") or []), "and for fetching the table")
+        check(seren.SITE in ((meta.get("csp") or {}).get("resourceDomains") or []) and f'"{seren.SITE}/static/audio/' in html
+              and "/assets/audio" not in html, "music comes from the public site, not through the tunnel")
+        big = [n for c in seren.published.characters() for n in (c["art"]["p"], c["art"]["s"])
+               if len(seren.published.character_art(n.removeprefix("/characters/"), small=True) or b"x" * 999999) > 140_000]
+        check(not big, f"every portrait it sends is a small one ({big or 'twelve checked'})")
         check("export{" not in html[-2000:], "the library's trailing export was rewritten")
 
         old = dump(await client.read_resource("ui://seren/table-deadbeef.html"))["contents"][0]
-        check(old.get("text") == html and old.get("mimeType") == APP_MIME_TYPE,
-              "an old address still answers with today's page")
+        check(old.get("text") == door and old.get("mimeType") == APP_MIME_TYPE,
+              "an old address still answers with the same page")
+        old_csp = (((old.get("_meta") or {}).get("ui") or {}).get("csp") or {})
+        check(seren.PUBLIC in (old_csp.get("connectDomains") or []) and seren.PUBLIC in (old_csp.get("resourceDomains") or []),
+              "and is allowed to reach this server too")
 
         result = dump(await client.call_tool("open_seren", {}))
         sc = result.get("structuredContent") or {}

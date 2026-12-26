@@ -158,21 +158,25 @@ def characters() -> list[dict]:
     return out
 
 
-def character_art(name: str) -> bytes | None:
+def _picture(path: Path, small: bool) -> bytes | None:
+    """A picture's bytes. `small` prefers the copy tools/small_art.py keeps beside it, for a slow road."""
+    for p in ([path.parent / "small" / path.name] if small else []) + [path]:
+        try:
+            return p.read_bytes()
+        except OSError:
+            continue
+    return None
+
+
+def character_art(name: str, small: bool = False) -> bytes | None:
     base = _shared()
     if base is None or not CHAR_ART.match(name):
         return None
-    try:
-        return (base / "art" / name).read_bytes()
-    except OSError:
-        return None
+    return _picture(base / "art" / name, small)
 
 
-def art(slug: str, name: str) -> bytes | None:
+def art(slug: str, name: str, small: bool = False) -> bytes | None:
     base = root()
     if base is None or not SLUG.match(slug) or name not in ART:
         return None
-    try:
-        return (base / slug / "art" / name).read_bytes()
-    except OSError:
-        return None
+    return _picture(base / slug / "art" / name, small)

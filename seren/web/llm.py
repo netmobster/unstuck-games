@@ -148,8 +148,14 @@ def _client():
     except ImportError:
         return None
     region = os.environ.get("AWS_REGION") or os.environ.get("AWS_DEFAULT_REGION") or "us-east-2"
+    # botocore waits 60 seconds for an answer and then asks again, twice. A weave on Opus can think for longer
+    # than that, so on 26 Dec one gave up after three tries of a minute each (3:02, "ReadTimeoutError"), and
+    # each try was likely billed. Wait four minutes, and ask again once. The table waits eight.
     try:
-        return boto3.client("bedrock-runtime", region_name=region)
+        from botocore.config import Config
+        wait = Config(read_timeout=int(os.environ.get("SEREN_READ_TIMEOUT", "240")), connect_timeout=10,
+                      retries={"total_max_attempts": 2, "mode": "standard"})
+        return boto3.client("bedrock-runtime", region_name=region, config=wait)
     except Exception:
         return None
 

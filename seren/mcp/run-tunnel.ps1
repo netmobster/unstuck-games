@@ -16,7 +16,10 @@
 param(
   [switch]$Real,
   [ValidateSet('free', 'paid')][string]$Tier = 'free',
-  [int]$Port = 3020
+  [int]$Port = 3020,
+  # QUIC since 26 Dec: under the table's real load HTTP/2 lost 215 of 460 pictures and QUIC lost none of 440.
+  # HTTP/2 was tried from 26 Nov because one QUIC tunnel died silently; the server now watches for that.
+  [ValidateSet('quic', 'http2')][string]$Protocol = 'quic'
 )
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -70,7 +73,7 @@ if (-not (Test-Path (Join-Path $certs 'cert.pem'))) {
   & $openssl req -x509 -newkey rsa:2048 -nodes -keyout (Join-Path $certs 'key.pem') -out (Join-Path $certs 'cert.pem') `
     -days 365 -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1' 2>$null
 }
-$tunnel = Start-Process -FilePath $cf -ArgumentList @('tunnel', '--no-autoupdate', '--protocol', 'http2', '--no-tls-verify', '--url', "https://127.0.0.1:$Port") `
+$tunnel = Start-Process -FilePath $cf -ArgumentList @('tunnel', '--no-autoupdate', '--protocol', $Protocol, '--no-tls-verify', '--url', "https://127.0.0.1:$Port") `
   -RedirectStandardError $log -WindowStyle Hidden -PassThru
 $url = $null
 for ($i = 0; $i -lt 60 -and -not $url; $i++) {
