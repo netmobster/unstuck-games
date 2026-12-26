@@ -37,6 +37,7 @@ SCHEMA = """Return ONE json object and nothing else:
     {"name": "", "impulse": "to <verb> ...",
      "wants_from": "the NAME of another front in this list, and what it holds",
      "clock": ["portent 1", "portent 2", "portent 3"],
+     "advances_when": "what the player does, or leaves undone, that moves this clock one step",
      "doom": "what happens if nobody stops it"}
   ],
   "antagonist": {"name": "", "axis": "destroyed|stopped|used|replaced", "posture": "the card",
@@ -62,6 +63,10 @@ RULES = """How to write it:
     false     = they believe it and it is not so.
   A front's own secret is NEVER `known` at the opening. Getting this wrong spoils the
   campaign before it starts.
+- EVERY CLOCK SAYS WHAT MOVES IT. "advances_when" names two or three things the player might do
+  or leave undone, where somebody would notice: "Saltgate or the bond is spoken of in company".
+  A clock with no trigger never moves.
+- EVERY DEBT HAS A FIGURE. If the player owes a bond, a loan or a fee, say how much, in gold.
 - NO BORROWED SETTING. No Faerûn, Cormyr, Waterdeep, Greyhawk, Barovia, or any name from a
   published adventure. Invent the places.
 - NOBODY IS PURE. Say in the grudge what the antagonist is right about.
@@ -197,14 +202,17 @@ def _mock_campaign(picks: dict, cards: dict) -> dict:
             {"name": "The Parish Clerk", "impulse": "to keep the register closed",
              "wants_from": "The Millers' Guild — the ledger page they tore out",
              "clock": ["the register goes missing", "a witness leaves town", "the page is burned"],
+             "advances_when": "the register is asked for in company, or a night passes",
              "doom": "nobody can ever prove what happened"},
             {"name": "The Millers' Guild", "impulse": "to settle the debt quietly",
              "wants_from": "The Parish Clerk — the burial record",
              "clock": ["a debt is called in", "a lease is cancelled", "a family is turned out"],
+             "advances_when": "the debt is spoken of where a miller can hear, or a payment is missed",
              "doom": "the orchard changes hands for nothing"},
             {"name": posture, "impulse": "to be thanked for keeping order",
              "wants_from": "the party — their silence",
              "clock": ["a warning", "a fine", "an arrest"],
+             "advances_when": "the party is seen asking questions, or refuses a polite request",
              "doom": "the wrong person hangs"},
         ],
         "antagonist": {"name": posture, "axis": "stopped", "posture": posture,
@@ -271,7 +279,9 @@ Three or four sentences: who you are and what is happening tonight. Then where y
 Name, class and a line of who they are. Bullets: where they came from, who took them in, what they
 suspect about themselves. Use the origin and the character card's own words as lived experience.
 ### What you can do, in plain words
-A two-column table (| | |), four to six rows: what this class can do at this level, in plain words.
+A two-column table (| | |), four to six rows, in plain words. When `their_sheet` is given, every row
+is something on it: a spell, a feature or an attack it lists. Never promise a power it doesn't list,
+even one the class usually has; the player will try to use it.
 ---
 ## Your people
 A short paragraph for each companion, as the character knows them: the card's visible half only.
@@ -297,6 +307,22 @@ book is true. The rest is there to find."
 Return the markdown and nothing else."""
 
 
+def sheet_for(cards: dict, shelf: dict | None) -> dict | None:
+    """The character's own sheet at this campaign's level, when they're one of the shared six.
+
+    The book used to be written from the class alone, and told Sylas he could "lash back with flame at
+    someone who hurts you" (Hellish Rebuke), which he doesn't have (26 Dec, the first full playthrough)."""
+    import published
+    pid = str(((cards or {}).get("pc") or {}).get("shared") or ((cards or {}).get("pc") or {}).get("id") or "")
+    pid = pid.partition(":")[2] or pid
+    who = next((c for c in published.characters() if c.get("id") == pid), None)
+    level = str((shelf or {}).get("level") or "")
+    build = ((who or {}).get("lv") or {}).get(level)
+    if not build:
+        return None
+    return {"level": level, **{k: build[k] for k in ("features", "spells", "attacks", "skills") if build.get(k)}}
+
+
 def _player_side(camp: dict, cards: dict, shelf: dict | None, dials: dict) -> dict:
     """What the book writer may see. No fronts, no grudges, no true or false facts: it can't leak
     what it was never told."""
@@ -304,6 +330,7 @@ def _player_side(camp: dict, cards: dict, shelf: dict | None, dials: dict) -> di
     return {
         "title": camp.get("title"), "premise": camp.get("premise"), "where": camp.get("where"),
         "opening": camp.get("opening"), "pc": camp.get("pc"), "companions": camp.get("companions"),
+        "their_sheet": sheet_for(cards, shelf),
         "antagonist": {"kind": a.get("posture"), "note": "public reputation only; the book never names them"},
         "what_the_player_suspects": [f.get("fact") for f in camp.get("facts") or []
                                      if str(f.get("visibility", "")).lower() == "suspected"],
@@ -408,7 +435,8 @@ def mend(campaign: dict, problems: list[str], picks: dict, dials: dict, cards: d
 # ── writing it down ──────────────────────────────────────────────────────────
 
 def slugify(text: str, fallback: str = "a-campaign") -> str:
-    out = re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-")
+    text = re.sub(r"(?<=\w)['\u2019](?=\w)", "", str(text or "").lower())      # Ha'penny is hapenny, not ha-penny
+    out = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
     return out[:48] or fallback
 
 
@@ -439,7 +467,7 @@ def write_module(out: Path, camp: dict, picks: dict, dials: dict, cards: dict, s
 {(camp.get('pc') or {}).get('why_here', '')}
 
 ## At the table
-""" + nl.join(f"- **{c.get('name','')}** — {c.get('does','')}, but {c.get('friction','')}" for c in comps)
+""" + nl.join(f"- **{c.get('name','')}** — {str(c.get('does','')).strip()} **But:** {str(c.get('friction','')).strip()}" for c in comps)
         + f"""
 
 ## The opening
@@ -468,6 +496,7 @@ It changes how a thing is said and never what is true.
 **Impulse:** {f.get('impulse','')}
 **Wants from:** {f.get('wants_from','')}
 **Doom:** {f.get('doom','')}
+**Advances when:** {f.get('advances_when','')}
 
 """ + nl.join(f"{i+1}. {step}" for i, step in enumerate(f.get("clock") or []))
         for f in fronts)

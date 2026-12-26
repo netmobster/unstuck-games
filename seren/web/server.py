@@ -585,7 +585,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 out = weave.weave(picks, dials, cards, tier=TIER)
                 campaign_obj, spent = out["campaign"], out["spent"]
-                problems = audit.check(campaign_obj) + weave.player_leaks(campaign_obj, picks, cards)
+                problems = audit.check(campaign_obj) + weave.player_leaks(campaign_obj, picks, cards) + audit.gaps(campaign_obj)
                 mended = False
                 if problems:
                     # One fix pass: the auditor's complaints go back to the weaver before

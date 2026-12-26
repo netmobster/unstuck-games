@@ -345,7 +345,7 @@ def _weave_now(picks: dict[str, Any], cards: dict[str, Any], dials: dict[str, An
         out = weave.weave(picks, dials, cards, tier=tier)
         camp, spent = out["campaign"], out["spent"]
         note("The Doorkeeper reads it")
-        problems = audit.check(camp) + weave.player_leaks(camp, picks, cards)
+        problems = audit.check(camp) + weave.player_leaks(camp, picks, cards) + audit.gaps(camp)
         if problems:
             note(f"The Doorkeeper sent back {len(problems)} thing{'s' if len(problems) != 1 else ''}; she mends it")
             out = weave.mend(camp, problems, picks, dials, cards, tier=tier)
@@ -534,6 +534,35 @@ def asgi_app():
 
 
 CERT, KEY = HERE / "certs" / "cert.pem", HERE / "certs" / "key.pem"
+LOGS = LOCAL / "logs"
+
+
+class Tee:
+    """Everything this window prints, kept in seren/.local/logs/seren-<date>.log as well.
+
+    The weave's progress and any crash used to live only in the window, so once it closed there was
+    nothing to read (26 Dec, after the first full playthrough). A log that can't be written never
+    stops the server."""
+
+    def __init__(self, stream):
+        self.stream, self.start = stream, True
+
+    def write(self, text: str) -> int:
+        n = self.stream.write(text)
+        try:
+            LOGS.mkdir(parents=True, exist_ok=True)
+            out = ""
+            for line in text.splitlines(keepends=True):
+                out += (time.strftime("%H:%M:%S ") if self.start else "") + line
+                self.start = line.endswith("\n")
+            with open(LOGS / f"seren-{time.strftime('%Y-%m-%d')}.log", "a", encoding="utf-8") as f:
+                f.write(re.sub(r"\x1b\[[0-9;]*m", "", out))
+        except OSError:
+            pass
+        return n
+
+    def __getattr__(self, name):
+        return getattr(self.stream, name)
 
 
 def main() -> None:
@@ -544,6 +573,8 @@ def main() -> None:
     Over TLS it can't touch the traffic. cloudflared connects with --no-tls-verify (run-tunnel.ps1).
     The certificate is self-signed for localhost, made locally and gitignored."""
     import uvicorn
+    sys.stdout, sys.stderr = Tee(sys.stdout), Tee(sys.stderr)      # before uvicorn picks up its streams
+    print(f"Seren server starting on port {PORT}, AI {ai_mode()}, public {PUBLIC}", flush=True)
     tls = {"ssl_certfile": str(CERT), "ssl_keyfile": str(KEY)} if CERT.is_file() and KEY.is_file() else {}
     uvicorn.run(asgi_app(), host=os.environ.get("SEREN_MCP_HOST", "127.0.0.1"), port=PORT, log_level="info", **tls)
 

@@ -57,7 +57,8 @@ def listing() -> list[dict]:
             for name, slot in (deck.get("slots") or {}).items():
                 if slot.get("mode") == "hidden":
                     deck["slots"][name] = {"mode": "hidden"}
-            c["deck"] = deck
+            # Notes to the writer stay here too; they aren't the player's to read (26 Dec).
+            c["deck"] = {k: v for k, v in deck.items() if not k.startswith("note")}
         out.append(c)
     return out
 
