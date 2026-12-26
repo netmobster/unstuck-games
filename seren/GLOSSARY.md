@@ -11,6 +11,10 @@ The words Seren's design uses, one line each. Settled by Jay, 27 Nov 2026, on
 - **Designed length:** how long the spine is built to run, in sessions, set by the length dial. Never a set
   length: play can go on past it.
 - **One-shot:** a campaign with a short spine, labelled as such on its card. Not a different kind of thing.
+- **Legendary Campaign** *(working name, filed 26 Dec 2026, not settled)*: one big pre-built campaign with a
+  written story, played across epochs. See `IDEAS.md`.
+- **Epoch** *(filed 26 Dec 2026, not settled)*: an age of a Legendary Campaign. A trigger ends it, and the next
+  one changes the world's underlying maths.
 - **The bible:** the DM's side of a campaign: spine, truths, fronts and goals. Seren's behavioural
   contract for the campaign, kept on the server, versioned, reminded through the refresh ladder. It is
   where the bible, the journal and the log collide, and **believed** is the purest case of how they
