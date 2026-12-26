@@ -63,6 +63,24 @@ def listing() -> list[dict]:
     return out
 
 
+SCRATCH = "from-scratch"
+SCRATCH_LEVELS = (3, 5)                # the shared six have a build at each
+
+
+def own() -> dict | None:
+    """"Make your own": the whole Loom's decks as one more thing to deal, with nothing locked.
+
+    None when the deck isn't there, and the shelf falls back to the Loom's own page. It has no story and
+    no truths, so there is nothing here to hide."""
+    base = root()
+    deck = _read(base / SCRATCH / "deck.json") if base else None
+    if not deck:
+        return None
+    return {"slug": "", "title": "Make your own", "tagline": "Nothing locked. She deals from the whole Loom.",
+            "level": SCRATCH_LEVELS[0], "levels": list(SCRATCH_LEVELS), "length": "you choose", "selectable": True,
+            "header": f"/published/{SCRATCH}/header.webp", "back": f"/published/{SCRATCH}/card-back.webp", "deck": deck}
+
+
 def sealed(slug: str) -> dict:
     """The hidden slots' cards, for the weaver only. {slot: card}; a dealt-hidden slot draws one."""
     import random

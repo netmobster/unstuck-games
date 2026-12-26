@@ -80,6 +80,13 @@ SYSTEM = ("You build campaign skeletons for an AI dungeon master. Structure, nev
           "beats an atmosphere every time.\n\n" + RULES + "\n\n" + SCHEMA)
 
 
+SCRATCH = """
+
+THIS STORY IS YOURS. Nothing here is published and nobody has played it, so build the whole of it: a place
+with a name, somebody it happened to, and a reason it can't wait. A companion card that is a role ("The dog",
+"The scribe") is a person or an animal with a name of their own: put the NAME in `companions`, not the card."""
+
+
 def brief(picks: dict, dials: dict, cards: dict) -> str:
     """The hand, as the weaver sees it. `cards` carries each card's own words."""
     def one(cat: str) -> str:
@@ -87,6 +94,9 @@ def brief(picks: dict, dials: dict, cards: dict) -> str:
         bits = [c.get("name", ""), c.get("line", ""), c.get("changes", "")]
         return " — ".join(b for b in bits if b)
 
+    scratch = "" if picks.get("campaign") else SCRATCH
+    if scratch and picks.get("level"):
+        scratch += f"\nThe character is level {picks['level']}. Pitch the trouble at somebody that capable."
     comps = "; ".join(f"{c.get('name','')} ({c.get('line','')}, but {c.get('changes','')})"
                       for c in (cards.get("companions") or []))
     tuning = "\n".join(f"  {k}: {v}" for k, v in (dials or {}).items())
@@ -106,7 +116,7 @@ The stakes, as the player set them (0 is the left-hand word, 100 the right):
 
 The dials never choose a card. They tell you HOW to write what was dealt: how absurd the
 world may be, how big the trouble is allowed to get, how dangerous, whether pressure comes
-from people or from places, and how long the clocks run."""
+from people or from places, and how long the clocks run.{scratch}"""
 
 
 PUBLISHED = """
@@ -323,14 +333,14 @@ def sheet_for(cards: dict, shelf: dict | None) -> dict | None:
     return {"level": level, **{k: build[k] for k in ("features", "spells", "attacks", "skills") if build.get(k)}}
 
 
-def _player_side(camp: dict, cards: dict, shelf: dict | None, dials: dict) -> dict:
+def _player_side(camp: dict, cards: dict, shelf: dict | None, dials: dict, level=None) -> dict:
     """What the book writer may see. No fronts, no grudges, no true or false facts: it can't leak
     what it was never told."""
     a = camp.get("antagonist") or {}
     return {
         "title": camp.get("title"), "premise": camp.get("premise"), "where": camp.get("where"),
         "opening": camp.get("opening"), "pc": camp.get("pc"), "companions": camp.get("companions"),
-        "their_sheet": sheet_for(cards, shelf),
+        "their_sheet": sheet_for(cards, shelf or {"level": level}),
         "antagonist": {"kind": a.get("posture"), "note": "public reputation only; the book never names them"},
         "what_the_player_suspects": [f.get("fact") for f in camp.get("facts") or []
                                      if str(f.get("visibility", "")).lower() == "suspected"],
@@ -387,7 +397,7 @@ def book(camp: dict, picks: dict, dials: dict, cards: dict, tier: str = "paid") 
     was, llm.MAX_TOKENS = llm.MAX_TOKENS, BOOK_TOKENS
     try:
         ask = ("Write the book from this. It is everything the player may know.\n\n"
-               + json.dumps(_player_side(camp, cards, shelf, dials), ensure_ascii=False, indent=1))
+               + json.dumps(_player_side(camp, cards, shelf, dials, picks.get("level")), ensure_ascii=False, indent=1))
         reply = llm.converse(system=BOOK_SYSTEM, messages=[{"role": "user", "content": [{"text": ask}]}],
                              tools=None, tier=tier, spent=0.0, temperature=0.7)
     finally:
@@ -583,6 +593,9 @@ foes:     {{}}
 """)
 
     # The provenance the brief asks for: the same hand, one dial moved, is a re-weave.
+    # The weave whole, DM-side, for whoever seats it (SEREN scripts/seat.py). When there is no published
+    # campaign behind it, this is all there is.
+    files.write(out / "woven.json", json.dumps({k: v for k, v in camp.items() if k != "briefing"}, indent=1, ensure_ascii=False))
     files.write(out / "hand.json", json.dumps(
         {"picks": picks, "dials": dials, "seed": seed,
          "cards": {k: (v if isinstance(v, list) else (v or {}).get("name"))

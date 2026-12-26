@@ -150,6 +150,11 @@ h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
 h3.sec{font:400 22px/1.2 var(--display);color:var(--gilt);text-align:center;margin:0 0 16px}
 
 /* make-your-own and the book */
+.lvls{display:flex;gap:8px;justify-content:center;margin:20px 0 18px}
+.lvl{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid var(--edge);border-radius:999px;
+  font:600 12.5px/1 var(--sans);color:var(--bone-lo);transition:border-color .2s,color .2s,background .2s}
+.lvl:hover{border-color:var(--gilt);color:var(--bone)}.lvl[aria-pressed=true]{border-color:var(--gilt);color:var(--gilt-hi);background:rgba(201,164,74,.12)}
+.lvl:focus-visible{outline:2px solid var(--gilt-hi);outline-offset:3px}
 .thumb.own{display:grid;place-items:center;font-size:30px;color:var(--gilt);background:radial-gradient(circle at 50% 40%,rgba(201,164,74,.25),var(--card-lo) 70%)}
 .ownhero{background:radial-gradient(700px 300px at 30% 30%,rgba(201,164,74,.22),transparent 70%),linear-gradient(160deg,var(--felt-hi),var(--card-lo))}
 .ownhero::after{display:none}
@@ -557,21 +562,30 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){re
 var LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 var FLAME='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>';
 var current=0;
+// "Make your own" (26 Dec): the whole Loom's decks, dealt at this table with nothing locked. The server
+// sends them with the shelf; without them this is the old card, and it opens the Loom's own page.
 var OWN={own:true,title:'Make your own',level:'any',length:'you choose',selectable:true};
+function ownStory(){return Object.assign({},OWN,{title:'a new story',tagline:'Nobody has played this one.',level:OWN.level,length:'as long as it takes'})}
 function renderOwn(){
+  var o=OWN,here=!!o.deck;
   $('detail').setAttribute('aria-labelledby','tab-'+current);
-  $('detail').innerHTML='<div class="hero ownhero"><div class="cap"><h2>Make your own</h2><div class="tag">Nothing locked. She deals every card from the whole Loom, and the weaver writes a campaign nobody has played.</div></div></div>'+
-    '<div class="body"><div><p class="desc">The fortune teller deals seven slots from every deck at once: trope, origin, world, trouble, her antagonist, two companions and the voice that tells it. Keep what you like, redeal what you don&#39;t, then tune the stakes.</p>'+
-    '<ul class="facts"><li>Every slot dealt, none locked</li><li>Any level, any length</li><li>All five dials, full range</li><li>A new book every time</li></ul></div>'+
-    '<div class="side">'+(window.SEREN_APP?'<button class="go" disabled>On the web table for now</button>':'<a class="go" href="/loom" style="text-decoration:none">Open the Loom</a>')+'</div></div>';
+  $('detail').innerHTML='<div class="hero'+(here?'':' ownhero')+'">'+(here?'<img src="'+esc(o.header)+'" alt="">':'')+'<div class="cap"><h2>Make your own</h2><div class="tag">Nothing locked. She deals every card from the whole Loom, and the weaver writes a campaign nobody has played.</div></div></div>'+
+    '<div class="body"><div><p class="desc">The fortune teller deals from every deck: what the story is, where it happens, what went wrong, why you came, who is beside you and who tells it. Then she plays the one you are up against. Keep what you like, redeal what you don&#39;t, then tune the stakes.</p>'+
+    '<ul class="facts"><li>Every slot dealt, none locked</li><li>Twelve cards in every deck</li><li>All five dials, full range</li><li>A new story every time</li></ul></div>'+
+    '<div class="side">'+(here?'<div class="backs" aria-hidden="true"><img src="'+esc(o.back)+'" alt=""><img src="'+esc(o.back)+'" alt=""><img src="'+esc(o.back)+'" alt=""></div>'+
+        '<div class="lvls" role="group" aria-label="Level">'+(o.levels||[o.level]).map(function(n){return '<button class="lvl" data-lvl="'+n+'" aria-pressed="'+(n===o.level)+'">Level '+n+'</button>'}).join('')+'</div>'+
+        '<button class="go" id="build">Deal me a story</button>'
+      :window.SEREN_APP?'<button class="go" disabled>On the web table for now</button>':'<a class="go" href="/loom" style="text-decoration:none">Open the Loom</a>')+'</div></div>';
+  $('detail').querySelectorAll('[data-lvl]').forEach(function(b){b.onclick=function(){OWN.level=+b.dataset.lvl;renderList();renderOwn();$('detail').querySelector('[data-lvl="'+OWN.level+'"]').focus()}});
+  if($('build'))$('build').onclick=function(){openTable(ownStory())};
 }
 
 /* ── shelf ── */
 function renderList(){
   $('list').innerHTML=D.campaigns.concat([OWN]).map(function(c,i){
     return '<button class="tab" role="tab" id="tab-'+i+'" aria-selected="'+(i===current)+'" aria-controls="detail" data-i="'+i+'">'+
-      (c.own?'<span class="thumb own" aria-hidden="true">✦</span>':'<img class="thumb" src="'+c.back+'" alt="">')+
-      '<span><span class="t">'+esc(c.title)+'</span><span class="m" style="display:block">Level '+c.level+' · '+esc(c.length)+'</span>'+
+      (c.own&&!c.back?'<span class="thumb own" aria-hidden="true">✦</span>':'<img class="thumb" src="'+c.back+'" alt="">')+
+      '<span><span class="t">'+esc(c.title)+'</span><span class="m" style="display:block">Level '+(c.own&&c.levels?c.levels.join(' or '):c.level)+' · '+esc(c.length)+'</span>'+
       '<span class="st '+(c.selectable?'ready':'soon')+'">'+(c.own?'From scratch':c.selectable?'Ready to deal':'Coming soon')+'</span></span></button>';
   }).join('');
   $('list').querySelectorAll('.tab').forEach(function(b){b.onclick=function(){current=+b.dataset.i;renderList();renderDetail()}});
@@ -611,9 +625,10 @@ var PADLOCK='<svg class="lock" viewBox="0 0 34 40" aria-hidden="true"><path d="M
 // played card is fixed unless you deal again. She plays her card after your last pick.
 var ROW=[['trope','Trope'],['world','World'],['trouble','Trouble'],['pc','You play'],['origin','Origin'],
   ['companions','Companion'],['companions','Companion'],['persona','Told by']];
-var ASK={pc:'Who are you? Three, dealt.',origin:'Where did you come from? Three things, dealt.',
+var ASK={trope:'What is your story about? Three, dealt.',world:'Where does it happen? Three places, dealt.',trouble:'What has gone wrong? Three kinds of trouble, dealt.',
+  pc:'Who are you? Three, dealt.',origin:'Where did you come from? Three things, dealt.',
   companions:'Who is beside you? Four, dealt. Take two.',persona:'Who is telling it? Three voices, dealt.'};
-var KICK={pc:'You play · who you are',origin:'Origin · where you came from',companions:'Companion · who is beside you',persona:'Told by · the voice'};
+var KICK={trope:'Trope · what it is about',world:'World · who can arrest you',trouble:'Trouble · what has gone wrong',pc:'You play · who you are',origin:'Origin · where you came from',companions:'Companion · who is beside you',persona:'Told by · the voice'};
 var HAND={pc:3,origin:3,companions:4,persona:3};
 var T=null;
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
@@ -627,6 +642,17 @@ function herFilter(){var took=T.picks.companions.map(function(p){return p.same_a
   if(!took.length)return;var left=T.her.filter(function(h){return !h.same_as||took.indexOf(h.same_as)<0});
   if(left.length&&left.length!==T.her.length){T.her=left;T.herAt=0}}
 function drawHand(k){var d=T.c.deck.slots[k].deck;return shuffle(d).slice(0,Math.min(HAND[k]||3,d.length))}
+// The Loom's trick: a trope pulls some origins, troubles and enemies towards it. Once you've played one, each
+// of those hands has at least one card that suits it. A published campaign's cards pull nothing.
+function pulled(k){var t=T.picks.trope;return (t&&t.pulls&&t.pulls[k])||[]}
+function handFor(k){var h=drawHand(k),want=pulled(k),suits=function(x){return want.indexOf(x.id)>=0};
+  if(want.length&&!h.some(suits)){var fit=shuffle(T.c.deck.slots[k].deck.filter(suits))[0];if(fit)h[Math.floor(Math.random()*h.length)]=fit}
+  return h}
+function followTrope(){
+  ['origin','trouble'].forEach(function(k){if(T.hands[k]&&!chosen(k))T.hands[k]=handFor(k)});
+  var want=pulled('posture');if(T.herUp||!want.length||Math.random()>.75)return;
+  var fit=T.her.filter(function(x){return want.indexOf(x.id)>=0});
+  if(fit.length){var first=shuffle(fit)[0];T.her=[first].concat(T.her.filter(function(x){return x!==first}));T.herAt=0}}
 function deal(c){
   var s=c.deck.slots,pile=0;
   T={c:c,hands:{},picks:{companions:[]},her:[],herAt:0,herUp:false,herKept:false,active:null,pile:0};
@@ -700,7 +726,7 @@ function sentence(){
     else if(k==='companions')card=T.picks.companions[n||0];
     else card=T.picks[k];
     if(!card)return '<span class="blank">'+(k==='posture'?'her card':'a card to choose')+'</span>';
-    var t=card.name;if(how==='low')t=t.charAt(0).toLowerCase()+t.slice(1);if(how==='the')t='the '+t.toLowerCase();
+    var t=card.name;if(how==='low'&&(k!=='companions'||/^(The|An?) /.test(t)))t=t.charAt(0).toLowerCase()+t.slice(1);if(how==='the')t='the '+t.toLowerCase();
     return '<i>'+esc(t)+'</i>';}
   return v('trope')+'. '+(s.pc?'You play '+v('pc')+', from ':'From ')+v('origin',0,'low')+', in '+v('world',0,'low')+', facing '+v('trouble',0,'low')+'; with '+v('companions',0,'low')+' and '+v('companions',1,'low')+', against '+v('posture',0,'the')+', told by '+v('persona')+'.';
 }
@@ -741,7 +767,7 @@ function renderTable(fresh){
     '<div class="felt lit">'+motesHTML()+'<div class="tabletop">'+
       '<div class="pile" aria-hidden="true"><div class="stack">'+[4,3,2,1,0].map(function(i){return '<img src="'+c.back+'" alt="" style="--i:'+i+'">'}).join('')+'</div><div class="lbl">Her deck · '+T.pile+'</div></div>'+
       '<div class="row" id="row" style="--n:'+slotsOf(c).length+'">'+rowHTML()+'</div></div>'+
-      '<div class="synopsis"><div class="lbl">'+esc(c.title)+' · the story you are filling in</div><p>'+esc(c.tagline)+' <span>Level '+esc(c.level)+' · '+esc(c.length)+'.</span></p></div>'+
+      '<div class="synopsis"><div class="lbl">'+(c.own?'':esc(c.title)+' · ')+'the story you are filling in</div><p>'+esc(c.tagline)+' <span>Level '+esc(c.level)+' · '+esc(c.length)+'.</span></p></div>'+
       '<div class="hand'+(fresh?' fresh':'')+'" id="hand">'+handHTML()+'</div></div>';
   wire();paintSound();
 }
@@ -753,14 +779,14 @@ function play(k,card){
     if(at>=0){l.splice(at,1);rerender();return}
     if(l.length>=2)l.shift();l.push(card);key='companions'+(l.length-1);
     if(l.length>=2)T.active=nextActive();}
-  else{T.picks[k]=card;T.active=nextActive()}
+  else{T.picks[k]=card;if(k==='trope')followTrope();T.active=nextActive()}
   if(laid())herFilter();
   rerender(true);smoke(slotEl(key),5);
   if(laid()&&T.her.length&&!T.herUp)setTimeout(function(){smoke($('her'),5)},350);
 }
 function redeal(k,n){
   // The Loom's "reroll one thing": a fresh deal for that slot, and one drawn from it that isn't the current pick.
-  T.hands[k]=drawHand(k);
+  T.hands[k]=handFor(k);
   var cur=k==='companions'?T.picks.companions.map(function(p){return p.id}):[T.picks[k]&&T.picks[k].id];
   var fresh=T.hands[k].filter(function(x){return cur.indexOf(x.id)<0});
   if(k==='companions'){if(fresh.length)T.picks.companions[n]=fresh[0]}
@@ -775,8 +801,9 @@ function turnHer(){
 function wire(){
   var c=T.c;
   $('newHand').onclick=function(){deal(c);renderTable(true);smoke(document.querySelector('.pile .stack'),6)};
-  $('dealAgain').onclick=function(){if(!T.active)return;T.hands[T.active]=drawHand(T.active);rerender(true);smoke(document.querySelector('.pile .stack'),4)};
+  $('dealAgain').onclick=function(){if(!T.active)return;T.hands[T.active]=handFor(T.active);rerender(true);smoke(document.querySelector('.pile .stack'),4)};
   $('playOut').onclick=function(){
+    if(T.hands.trope&&!T.picks.trope){T.picks.trope=shuffle(T.hands.trope)[0];followTrope()}
     Object.keys(T.hands).forEach(function(k){var h=shuffle(T.hands[k]);
       if(k==='companions')T.picks.companions=h.slice(0,2);else if(!T.picks[k])T.picks[k]=h[0]});
     herFilter();T.active=null;T.herUp=!!T.her.length;rerender(false);
@@ -869,7 +896,7 @@ function dialsHTML(c){
       '<div class="track"><div class="rail"></div><div class="allowed" style="left:'+lo+'%;width:'+(hi-lo)+'%"></div>'+
       '<input type="range" id="dial-'+x[0]+'" min="0" max="100" value="'+d[x[0]]+'" data-lo="'+lo+'" data-hi="'+hi+'" aria-label="'+x[1]+'"></div>'+
       '<div class="ends"><span>'+x[2]+'</span><span>'+x[3]+'</span></div>'+
-      '<div class="why">'+x[4]+' This campaign allows '+lo+'–'+hi+'.</div></div>'}).join('')+'</div>';
+      '<div class="why">'+x[4]+(lo>0||hi<100?' This campaign allows '+lo+'–'+hi+'.':'')+'</div></div>'}).join('')+'</div>';
 }
 function wireDials(c){
   DIALS.forEach(function(x){var el=$('dial-'+x[0]);if(!el)return;el.oninput=function(){var lo=+el.dataset.lo,hi=+el.dataset.hi;
@@ -1170,7 +1197,7 @@ function openTune(){
 }
 function plainSentence(){var d=document.createElement('div');d.innerHTML=sentence();return d.textContent}
 function weaveIt(c){
-  var s=c.deck.slots,cards={},picks={campaign:c.slug,campaign_title:c.title};
+  var s=c.deck.slots,cards={},picks=c.own?{level:+c.level}:{campaign:c.slug,campaign_title:c.title};
   var face=function(k){return{id:k.id,name:k.name,line:k.line,changes:k.changes,as:k.as,own:k.own||undefined}};
   Object.keys(s).forEach(function(k){if(s[k].mode==='locked'||s[k].mode==='you'){cards[k]=face(s[k].card);picks[k]=s[k].card.id}});
   Object.keys(T.picks).forEach(function(k){if(k!=='companions'&&T.picks[k]){cards[k]=face(T.picks[k]);picks[k]=T.picks[k].id}});
@@ -1334,7 +1361,7 @@ window.serenMischief=mischief;
 (function next(){setTimeout(function(){mischief();next()},FAST?(5000+Math.random()*4000):(40000+Math.random()*45000))})();
 // Inside Claude the app swaps these for MCP tool calls (seren/mcp/server.py injects them).
 (window.serenShelf||function(){return fetch('/api/published').then(function(r){return r.json()})})().then(function(j){
-  D.campaigns=j.campaigns||[];D.characters=j.characters||[];FAKE=!!j.fake_ai;
+  D.campaigns=j.campaigns||[];D.characters=j.characters||[];FAKE=!!j.fake_ai;if(j.own)Object.assign(OWN,j.own);
   $('note').textContent=FAKE?'Local · fake AI · nothing spent':'The deal';
   renderList();renderDetail();
 }).catch(function(){$('detail').innerHTML='<p class="desc" style="padding:24px">Could not load the campaigns.</p>'});

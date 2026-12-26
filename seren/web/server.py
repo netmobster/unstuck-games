@@ -326,7 +326,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/deal", "/deal/"):
             return self._file(STATIC / "deal.html")
         if path == "/api/published":
-            return self._json(200, {"campaigns": published.listing(),
+            return self._json(200, {"campaigns": published.listing(), "own": published.own(),
                                     "characters": published.characters(),
                                     "fake_ai": weave.mocking()})
         if path.startswith("/characters/"):

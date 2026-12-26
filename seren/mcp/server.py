@@ -252,7 +252,9 @@ def seren_deal() -> dict[str, Any]:
         p = dict(p)
         p["art"] = {k: f"{PUBLIC}/assets{v}" for k, v in p["art"].items()}
         chars.append(p)
-    return {"campaigns": [_art(c) for c in published.listing()], "characters": chars, "fake_ai": weave.mocking()}
+    own = published.own()
+    return {"campaigns": [_art(c) for c in published.listing()], "own": _art(own) if own else None,
+            "characters": chars, "fake_ai": weave.mocking()}
 
 
 @apps.tool(
