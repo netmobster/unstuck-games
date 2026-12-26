@@ -6,9 +6,11 @@ server is the pattern we follow, not code we copy:
 - The app is a tool. `open_seren` is the one tool Claude sees; it opens the app.
 - The app's own work goes through app-only tools (`visibility: ["app"]`): `seren_deal` reads the
   shelf and the decks, `seren_weave` writes the book. Claude never sees them in its tool list.
-- One HTML resource, served as `text/html;profile=mcp-app`, at an address that carries a hash of
-  the HTML. A catch-all template answers old addresses, because claude.ai keeps the tool list it
-  saw when it connected.
+- One HTML resource, served as `text/html;profile=mcp-app`: a tiny page (DOORSTEP) that fetches the
+  table from `/assets/table.html` each time it opens. Claude keeps the tool list and the page it was
+  given, so a whole table sent this way went stale after every change, and at 460 KB it could knock
+  the tunnel over mid-send (26 Dec). The doorstep is 3 KB and hardly ever changes; the table is
+  compressed, checked for its last line, and asked for again if it was cut short.
 - Tools are typed read-only or write, with matching hints (the vault server's tool-types.js).
 - Streamable HTTP, stateless.
 
@@ -16,7 +18,8 @@ server is the pattern we follow, not code we copy:
 the tools import the web port's own modules: `published` (campaigns, never truths), `weave` (the
 weaver, fake or real, and the book), `audit` (the auditor). Nothing is copied.
 
-**Assets over the tunnel.** Art and music are served by this server at `/assets/...`, and the
+**Assets.** Music comes from the public Seren site: a 4 MB file through the quick tunnel dropped it every
+time (26 Dec). Art is private, so it's served here at `/assets/...`, as small copies, and the
 app's content security policy allows `SEREN_PUBLIC_URL`, the tunnel's address (see run-tunnel.ps1).
 
 Run it:   .venv/Scripts/python server.py      (http://127.0.0.1:3020/mcp)
@@ -24,6 +27,7 @@ Test it:  .venv/Scripts/python test_server.py
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -33,6 +37,7 @@ import shutil
 import sys
 import threading
 import time
+import urllib.request
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -72,7 +77,7 @@ from starlette.responses import FileResponse, JSONResponse, Response  # noqa: E4
 
 VENDOR = HERE / "vendor" / "ext-apps-1.7.5-app-with-deps.js"
 DEAL = WEB / "static" / "deal.html"
-AUDIO = WEB / "static" / "audio" / "forest-pulse.mp3"
+SITE = "https://seren.unstuck-games.com"    # the public site; whatever is already there needn't cross the tunnel
 BOOKS = LOCAL / "books"            # every woven book, kept for red team
 TIER = os.environ.get("SEREN_TIER", "free")
 PORT = int(os.environ.get("SEREN_MCP_PORT", "3020"))
@@ -189,19 +194,86 @@ window.__mcpReady=new Promise(function(r){window.__mcpResolve=r});
 def app_html() -> str:
     """The deal page, with the MCP Apps library and the bridge put in front of its own script."""
     page = DEAL.read_text(encoding="utf-8")
-    head = (BRIDGE % {"audio": json.dumps(f"{PUBLIC}/assets/audio/forest-pulse.mp3")}
+    head = (BRIDGE % {"audio": json.dumps(f"{SITE}/static/audio/forest-pulse.mp3")}
             + "<script type=\"module\">" + _library() + "</script>\n")
     marker = "<script>\n(function(){"
     if marker not in page:
         raise RuntimeError("deal.html: can't find the start of its script to put the bridge before")
-    return page.replace(marker, head + marker, 1)
+    return page.replace(marker, head + marker, 1) + "\n" + LAST_LINE
 
 
-HTML = app_html()
-HASH = hashlib.sha256((HTML + PUBLIC).encode("utf-8")).hexdigest()[:8]
+LAST_LINE = "<!--the whole table-->"       # a page that doesn't end with this was cut short on the way
+_table = {"stamp": None, "html": ""}
+
+
+def table_page() -> str:
+    """Today's table. Read again when deal.html changes, so a change to it needs no restart."""
+    stamp = DEAL.stat().st_mtime_ns
+    if stamp != _table["stamp"]:
+        try:
+            _table.update(html=app_html(), stamp=stamp)
+        except (OSError, RuntimeError) as e:
+            if not _table["html"]:
+                raise
+            print(f"deal.html can't be used, so the last good table is still being served: {e}", flush=True)
+    return _table["html"]
+
+
+# What Claude is given. It asks for the table by fetch, then by script tag, turn about, in case a host
+# allows only one of them; six tries, then a button.
+DOORSTEP = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seren</title><style>
+html,body{margin:0;height:100%;background:#0f1728;color:#e9dcb5;font:italic 20px/1.4 Georgia,serif}
+body{display:grid;place-items:center;text-align:center}p{margin:0 0 18px;padding:0 20px}
+i{display:inline-block;width:8px;height:8px;margin:0 9px;border-radius:50%;background:#d6efe2;box-shadow:0 0 10px 3px rgba(160,212,186,.6);animation:w 2.4s ease-in-out infinite}
+i:nth-child(2){animation-delay:.4s}i:nth-child(3){animation-delay:.8s}@keyframes w{50%{opacity:.25;transform:translateY(-5px)}}
+button{font:600 14px/1 system-ui,sans-serif;padding:14px 22px;border-radius:999px;border:1px solid #c9a44a;background:none;color:#e3c06a;cursor:pointer}
+@media(prefers-reduced-motion:reduce){i{animation:none}}
+</style></head><body><div><p id="say">She\u2019s setting the table.</p><div id="lights"><i></i><i></i><i></i></div></div>
+<script>
+(function(){
+  var AT=__AT__,LAST=__LAST__,tries=0,done=false,say=document.getElementById('say'),lights=document.getElementById('lights');
+  function lay(html){
+    if(done)return;
+    if(typeof html!=='string'||html.slice(-60).indexOf(LAST)<0)throw new Error('cut short');
+    done=true;document.open();document.write(html);document.close();
+  }
+  function byFetch(){
+    return fetch(AT+'.html?'+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('answered '+r.status);return r.text()});
+  }
+  function byScript(){
+    return new Promise(function(ok,no){
+      var s=document.createElement('script');window.__serenTable=ok;
+      s.onload=s.onerror=function(){setTimeout(function(){no(new Error('no table in it'))},0)};
+      s.src=AT+'.js?'+Date.now();document.head.appendChild(s)});
+  }
+  // A try that stalls isn't cancelled: the next one starts after five seconds, and the first whole table wins.
+  function go(){
+    var n=++tries,moved=false;
+    function next(){
+      if(done||moved)return;moved=true;
+      if(n<6){if(n===2)say.textContent='The road to the table dropped. Trying again.';return setTimeout(function(){if(!done)go()},300*n)}
+      say.textContent='Seren isn\u2019t answering. Is her server running?';
+      lights.innerHTML='<button type="button">Try again</button>';
+      lights.firstChild.onclick=function(){tries=0;say.textContent='Trying again.';lights.innerHTML='<i></i><i></i><i></i>';go()};
+    }
+    setTimeout(next,5000);(n%2?byFetch():byScript()).then(lay).catch(next);
+  }
+  go();
+})();
+</script></body></html>"""
+
+
+def doorstep() -> str:
+    return DOORSTEP.replace("__AT__", json.dumps(f"{PUBLIC}/assets/table")).replace("__LAST__", json.dumps(LAST_LINE))
+
+
+table_page()                                  # a table that can't be built should stop the server here, not at the door
+HTML = doorstep()
+HASH = hashlib.sha256(HTML.encode("utf-8")).hexdigest()[:8]
 APP_URI = f"ui://seren/table-{HASH}.html"
 CSP = ResourceCsp(
-    resource_domains=[PUBLIC, "https://fonts.googleapis.com", "https://fonts.gstatic.com"],
+    resource_domains=[PUBLIC, SITE, "https://fonts.googleapis.com", "https://fonts.gstatic.com"],
     connect_domains=[PUBLIC],
 )
 
@@ -449,9 +521,10 @@ server = MCPServer(
 )
 
 
-@server.resource("ui://seren/{file}", mime_type="text/html;profile=mcp-app", name="Seren (any address)")
+@server.resource("ui://seren/{file}", mime_type="text/html;profile=mcp-app", name="Seren (any address)",
+                 meta={"ui": {"csp": CSP.model_dump(by_alias=True, exclude_none=True), "prefersBorder": False}})
 def any_address(file: str) -> str:
-    """Old app addresses still answer, with today's page (MINDER's catch-all, apps.js 376-382)."""
+    """Old app addresses still answer, with the same page (MINDER's catch-all, apps.js 376-382)."""
     return HTML
 
 
@@ -459,9 +532,28 @@ def any_address(file: str) -> str:
 SAFE = re.compile(r"^[a-z0-9-]{1,64}$")
 
 
+def _squeezed(request: Request, text: str, kind: str) -> Response:
+    """The table is 460 KB as text and a quarter of that squeezed, and the tunnel feels the difference."""
+    head = {"Cache-Control": "no-store", "Access-Control-Allow-Origin": "*", "Vary": "Accept-Encoding"}
+    body = text.encode("utf-8")
+    if "gzip" in request.headers.get("accept-encoding", "").lower():
+        body, head["Content-Encoding"] = gzip.compress(body, 6), "gzip"
+    return Response(body, media_type=kind, headers=head)
+
+
+@server.custom_route("/assets/table.html", methods=["GET"])
+async def table_html(request: Request) -> Response:
+    return _squeezed(request, table_page(), "text/html; charset=utf-8")
+
+
+@server.custom_route("/assets/table.js", methods=["GET"])
+async def table_js(request: Request) -> Response:
+    return _squeezed(request, f"window.__serenTable&&window.__serenTable({json.dumps(table_page())});", "text/javascript; charset=utf-8")
+
+
 @server.custom_route("/assets/published/{slug}/{name}", methods=["GET"])
 async def art(request: Request) -> Response:
-    body = published.art(request.path_params["slug"], request.path_params["name"])
+    body = published.art(request.path_params["slug"], request.path_params["name"], small=True)
     if body is None:
         return JSONResponse({"error": "no such art"}, status_code=404)
     return Response(body, media_type="image/webp", headers={"Cache-Control": "public, max-age=3600"})
@@ -478,15 +570,10 @@ async def character_art_situ(request: Request) -> Response:
 
 
 def _char(name: str) -> Response:
-    body = published.character_art(name)
+    body = published.character_art(name, small=True)
     if body is None:
         return JSONResponse({"error": "no such art"}, status_code=404)
     return Response(body, media_type="image/webp", headers={"Cache-Control": "public, max-age=3600"})
-
-
-@server.custom_route("/assets/audio/forest-pulse.mp3", methods=["GET"])
-async def music(request: Request) -> Response:
-    return FileResponse(AUDIO, media_type="audio/mpeg")
 
 
 @server.custom_route("/book/{file}", methods=["GET"])
@@ -567,6 +654,28 @@ class Tee:
         return getattr(self.stream, name)
 
 
+def watch_the_road(every: int = 60) -> None:
+    """Ask for our own public address once a minute, and say so when it stops answering.
+
+    On 26 Nov a tunnel died without a word: cloudflared kept running and every request got a 530. This
+    can't mend that (a quick tunnel's address dies with it), but it puts the reason in the window and the log."""
+    missed = 0
+    while True:
+        time.sleep(every)
+        try:
+            ask = urllib.request.Request(f"{PUBLIC}/health", headers={"User-Agent": "seren/1"})
+            with urllib.request.urlopen(ask, timeout=15) as r:
+                r.read()
+            if missed >= 2:
+                print("The tunnel is answering again.", flush=True)
+            missed = 0
+        except Exception as e:                      # any failure at all is the same news
+            missed += 1
+            if missed == 2 or missed % 10 == 0:
+                print(f"THE TUNNEL HAS GONE QUIET ({e}). Claude can't reach Seren. If it doesn't come back in a minute, "
+                      "press Ctrl+C, run run-tunnel.ps1 again and give Claude the new address.", flush=True)
+
+
 def main() -> None:
     """HTTPS when there's a local certificate, which is how the tunnel reaches us.
 
@@ -577,6 +686,8 @@ def main() -> None:
     import uvicorn
     sys.stdout, sys.stderr = Tee(sys.stdout), Tee(sys.stderr)      # before uvicorn picks up its streams
     print(f"Seren server starting on port {PORT}, AI {ai_mode()}, public {PUBLIC}", flush=True)
+    if PUBLIC.startswith("https://"):
+        threading.Thread(target=watch_the_road, daemon=True).start()
     tls = {"ssl_certfile": str(CERT), "ssl_keyfile": str(KEY)} if CERT.is_file() and KEY.is_file() else {}
     uvicorn.run(asgi_app(), host=os.environ.get("SEREN_MCP_HOST", "127.0.0.1"), port=PORT, log_level="info", **tls)
 

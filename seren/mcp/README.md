@@ -33,7 +33,8 @@ bin/               cloudflared.exe (gitignored)
 ```
 
 Then in claude.ai: Settings > Connectors > Add custom connector, paste the printed `https://....trycloudflare.com/mcp`,
-and ask Claude to open Seren. `-Real` uses the real weaver on Bedrock (run `aws login` first); `-Tier paid`
+and ask Claude to open Seren. If a connector is already there, a new address means removing it and adding it again.
+`-Real` uses the real weaver on Bedrock (run `aws login` first); `-Tier paid`
 uses the paid model. The address changes every run. No sign-in: anyone with the address can use the tools
 while it's up (accepted by Jay, 26 Nov); the tools never serve truths.
 

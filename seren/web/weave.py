@@ -32,7 +32,7 @@ SCHEMA = """Return ONE json object and nothing else:
   "premise": "two sentences: what is happening, and why it will not wait",
   "where": "the opening scene's place and time of day, one line",
   "pc": {"name": "", "class": "an SRD class", "why_here": "one line, out of the origin"},
-  "companions": [{"name": "the card's name", "does": "", "friction": ""}],
+  "companions": [{"name": "the card's name", "age": "a person's age, 18 or over, or the word animal", "does": "", "friction": ""}],
   "fronts": [
     {"name": "", "impulse": "to <verb> ...",
      "wants_from": "the NAME of another front in this list, and what it holds",
@@ -72,6 +72,11 @@ RULES = """How to write it:
 - NOBODY IS PURE. Say in the grudge what the antagonist is right about.
 - NOBODY IS CALLED SEREN. That is the dungeon master's name, not a character's. Do not use
   it for the player, a companion, an antagonist, a place or a family.
+- ROMANCE IS FINE, SEX IS NOT. A crush, a courtship or a marriage can be in it. Nothing goes past a
+  kiss, and no front, fact, grudge or hook is built on sex.
+- EVERY COMPANION WHO IS A PERSON IS A GROWN ADULT. Give each one an `age`, 18 or over; for an
+  animal (the dog, the crow), write the word "animal". Anyone younger in the world is written plainly
+  as a child: no romance, no attraction, no remark on their looks, anywhere.
 - The opening is a SCENE: one concrete image, somebody present, something already moving.
 - Use the cards you were dealt. All of them. Do not swap one out for a better idea."""
 
@@ -206,7 +211,8 @@ def _mock_campaign(picks: dict, cards: dict) -> dict:
         "pc": {"name": name("pc", "Wren Cole"),
                "class": str((cards.get("pc") or {}).get("changes", "Rogue")).split(".")[0],
                "why_here": f"The {origin.lower()}: someone here owes you."},
-        "companions": [{"name": str(c.get("name", "")), "does": str(c.get("line", "")),
+        "companions": [{"name": str(c.get("name", "")), "age": "animal" if c.get("id") in ("dog", "crow") else 34,
+                        "does": str(c.get("line", "")),
                         "friction": str(c.get("changes", ""))} for c in comps],
         "fronts": [
             {"name": "The Parish Clerk", "impulse": "to keep the register closed",
@@ -278,7 +284,8 @@ or has heard. A suspicion is written as a suspicion, in the character's own term
 answer. The antagonist appears only by public reputation: what people say. Everything you write is
 true from the first scene, and every place and person you name becomes somewhere the player can go
 and someone they can find, so write them as places to go, not scenery. Invent places freely; never
-use a published setting. Nobody is called Seren. About 900 to 1,400 words.
+use a published setting. Nobody is called Seren. Romance can be hinted at, never past a kiss, and
+nobody under 18 is written with any romance, attraction or remark on their looks. About 900 to 1,400 words.
 
 Markdown, in exactly this order and with exactly these headings:
 
