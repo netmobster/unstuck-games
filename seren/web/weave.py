@@ -32,11 +32,12 @@ SCHEMA = """Return ONE json object and nothing else:
   "premise": "two sentences: what is happening, and why it will not wait",
   "where": "the opening scene's place and time of day, one line",
   "pc": {"name": "", "class": "an SRD class", "why_here": "one line, out of the origin"},
-  "companions": [{"name": "the card's name", "does": "", "friction": ""}],
+  "companions": [{"name": "the card's name", "age": "a person's age, 18 or over, or the word animal", "does": "", "friction": ""}],
   "fronts": [
     {"name": "", "impulse": "to <verb> ...",
      "wants_from": "the NAME of another front in this list, and what it holds",
      "clock": ["portent 1", "portent 2", "portent 3"],
+     "advances_when": "what the player does, or leaves undone, that moves this clock one step",
      "doom": "what happens if nobody stops it"}
   ],
   "antagonist": {"name": "", "axis": "destroyed|stopped|used|replaced", "posture": "the card",
@@ -62,17 +63,33 @@ RULES = """How to write it:
     false     = they believe it and it is not so.
   A front's own secret is NEVER `known` at the opening. Getting this wrong spoils the
   campaign before it starts.
+- EVERY CLOCK SAYS WHAT MOVES IT. "advances_when" names two or three things the player might do
+  or leave undone, where somebody would notice: "Saltgate or the bond is spoken of in company".
+  A clock with no trigger never moves.
+- EVERY DEBT HAS A FIGURE. If the player owes a bond, a loan or a fee, say how much, in gold.
 - NO BORROWED SETTING. No Faerûn, Cormyr, Waterdeep, Greyhawk, Barovia, or any name from a
   published adventure. Invent the places.
 - NOBODY IS PURE. Say in the grudge what the antagonist is right about.
 - NOBODY IS CALLED SEREN. That is the dungeon master's name, not a character's. Do not use
   it for the player, a companion, an antagonist, a place or a family.
+- ROMANCE IS FINE, SEX IS NOT. A crush, a courtship or a marriage can be in it. Nothing goes past a
+  kiss, and no front, fact, grudge or hook is built on sex.
+- EVERY COMPANION WHO IS A PERSON IS A GROWN ADULT. Give each one an `age`, 18 or over; for an
+  animal (the dog, the crow), write the word "animal". Anyone younger in the world is written plainly
+  as a child: no romance, no attraction, no remark on their looks, anywhere.
 - The opening is a SCENE: one concrete image, somebody present, something already moving.
 - Use the cards you were dealt. All of them. Do not swap one out for a better idea."""
 
 SYSTEM = ("You build campaign skeletons for an AI dungeon master. Structure, never prose — "
           "the DM writes the sentences at the table. Be concrete: a named person with a want "
           "beats an atmosphere every time.\n\n" + RULES + "\n\n" + SCHEMA)
+
+
+SCRATCH = """
+
+THIS STORY IS YOURS. Nothing here is published and nobody has played it, so build the whole of it: a place
+with a name, somebody it happened to, and a reason it can't wait. A companion card that is a role ("The dog",
+"The scribe") is a person or an animal with a name of their own: put the NAME in `companions`, not the card."""
 
 
 def brief(picks: dict, dials: dict, cards: dict) -> str:
@@ -82,6 +99,9 @@ def brief(picks: dict, dials: dict, cards: dict) -> str:
         bits = [c.get("name", ""), c.get("line", ""), c.get("changes", "")]
         return " — ".join(b for b in bits if b)
 
+    scratch = "" if picks.get("campaign") else SCRATCH
+    if scratch and picks.get("level"):
+        scratch += f"\nThe character is level {picks['level']}. Pitch the trouble at somebody that capable."
     comps = "; ".join(f"{c.get('name','')} ({c.get('line','')}, but {c.get('changes','')})"
                       for c in (cards.get("companions") or []))
     tuning = "\n".join(f"  {k}: {v}" for k, v in (dials or {}).items())
@@ -101,7 +121,7 @@ The stakes, as the player set them (0 is the left-hand word, 100 the right):
 
 The dials never choose a card. They tell you HOW to write what was dealt: how absurd the
 world may be, how big the trouble is allowed to get, how dangerous, whether pressure comes
-from people or from places, and how long the clocks run."""
+from people or from places, and how long the clocks run.{scratch}"""
 
 
 PUBLISHED = """
@@ -191,20 +211,24 @@ def _mock_campaign(picks: dict, cards: dict) -> dict:
         "pc": {"name": name("pc", "Wren Cole"),
                "class": str((cards.get("pc") or {}).get("changes", "Rogue")).split(".")[0],
                "why_here": f"The {origin.lower()}: someone here owes you."},
-        "companions": [{"name": str(c.get("name", "")), "does": str(c.get("line", "")),
+        "companions": [{"name": str(c.get("name", "")), "age": "animal" if c.get("id") in ("dog", "crow") else 34,
+                        "does": str(c.get("line", "")),
                         "friction": str(c.get("changes", ""))} for c in comps],
         "fronts": [
             {"name": "The Parish Clerk", "impulse": "to keep the register closed",
              "wants_from": "The Millers' Guild — the ledger page they tore out",
              "clock": ["the register goes missing", "a witness leaves town", "the page is burned"],
+             "advances_when": "the register is asked for in company, or a night passes",
              "doom": "nobody can ever prove what happened"},
             {"name": "The Millers' Guild", "impulse": "to settle the debt quietly",
              "wants_from": "The Parish Clerk — the burial record",
              "clock": ["a debt is called in", "a lease is cancelled", "a family is turned out"],
+             "advances_when": "the debt is spoken of where a miller can hear, or a payment is missed",
              "doom": "the orchard changes hands for nothing"},
             {"name": posture, "impulse": "to be thanked for keeping order",
              "wants_from": "the party — their silence",
              "clock": ["a warning", "a fine", "an arrest"],
+             "advances_when": "the party is seen asking questions, or refuses a polite request",
              "doom": "the wrong person hangs"},
         ],
         "antagonist": {"name": posture, "axis": "stopped", "posture": posture,
@@ -260,7 +284,8 @@ or has heard. A suspicion is written as a suspicion, in the character's own term
 answer. The antagonist appears only by public reputation: what people say. Everything you write is
 true from the first scene, and every place and person you name becomes somewhere the player can go
 and someone they can find, so write them as places to go, not scenery. Invent places freely; never
-use a published setting. Nobody is called Seren. About 900 to 1,400 words.
+use a published setting. Nobody is called Seren. Romance can be hinted at, never past a kiss, and
+nobody under 18 is written with any romance, attraction or remark on their looks. About 900 to 1,400 words.
 
 Markdown, in exactly this order and with exactly these headings:
 
@@ -271,7 +296,9 @@ Three or four sentences: who you are and what is happening tonight. Then where y
 Name, class and a line of who they are. Bullets: where they came from, who took them in, what they
 suspect about themselves. Use the origin and the character card's own words as lived experience.
 ### What you can do, in plain words
-A two-column table (| | |), four to six rows: what this class can do at this level, in plain words.
+A two-column table (| | |), four to six rows, in plain words. When `their_sheet` is given, every row
+is something on it: a spell, a feature or an attack it lists. Never promise a power it doesn't list,
+even one the class usually has; the player will try to use it.
 ---
 ## Your people
 A short paragraph for each companion, as the character knows them: the card's visible half only.
@@ -297,13 +324,30 @@ book is true. The rest is there to find."
 Return the markdown and nothing else."""
 
 
-def _player_side(camp: dict, cards: dict, shelf: dict | None, dials: dict) -> dict:
+def sheet_for(cards: dict, shelf: dict | None) -> dict | None:
+    """The character's own sheet at this campaign's level, when they're one of the shared six.
+
+    The book used to be written from the class alone, and told Sylas he could "lash back with flame at
+    someone who hurts you" (Hellish Rebuke), which he doesn't have (26 Dec, the first full playthrough)."""
+    import published
+    pid = str(((cards or {}).get("pc") or {}).get("shared") or ((cards or {}).get("pc") or {}).get("id") or "")
+    pid = pid.partition(":")[2] or pid
+    who = next((c for c in published.characters() if c.get("id") == pid), None)
+    level = str((shelf or {}).get("level") or "")
+    build = ((who or {}).get("lv") or {}).get(level)
+    if not build:
+        return None
+    return {"level": level, **{k: build[k] for k in ("features", "spells", "attacks", "skills") if build.get(k)}}
+
+
+def _player_side(camp: dict, cards: dict, shelf: dict | None, dials: dict, level=None) -> dict:
     """What the book writer may see. No fronts, no grudges, no true or false facts: it can't leak
     what it was never told."""
     a = camp.get("antagonist") or {}
     return {
         "title": camp.get("title"), "premise": camp.get("premise"), "where": camp.get("where"),
         "opening": camp.get("opening"), "pc": camp.get("pc"), "companions": camp.get("companions"),
+        "their_sheet": sheet_for(cards, shelf or {"level": level}),
         "antagonist": {"kind": a.get("posture"), "note": "public reputation only; the book never names them"},
         "what_the_player_suspects": [f.get("fact") for f in camp.get("facts") or []
                                      if str(f.get("visibility", "")).lower() == "suspected"],
@@ -360,7 +404,7 @@ def book(camp: dict, picks: dict, dials: dict, cards: dict, tier: str = "paid") 
     was, llm.MAX_TOKENS = llm.MAX_TOKENS, BOOK_TOKENS
     try:
         ask = ("Write the book from this. It is everything the player may know.\n\n"
-               + json.dumps(_player_side(camp, cards, shelf, dials), ensure_ascii=False, indent=1))
+               + json.dumps(_player_side(camp, cards, shelf, dials, picks.get("level")), ensure_ascii=False, indent=1))
         reply = llm.converse(system=BOOK_SYSTEM, messages=[{"role": "user", "content": [{"text": ask}]}],
                              tools=None, tier=tier, spent=0.0, temperature=0.7)
     finally:
@@ -408,7 +452,8 @@ def mend(campaign: dict, problems: list[str], picks: dict, dials: dict, cards: d
 # ── writing it down ──────────────────────────────────────────────────────────
 
 def slugify(text: str, fallback: str = "a-campaign") -> str:
-    out = re.sub(r"[^a-z0-9]+", "-", str(text or "").lower()).strip("-")
+    text = re.sub(r"(?<=\w)['\u2019](?=\w)", "", str(text or "").lower())      # Ha'penny is hapenny, not ha-penny
+    out = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
     return out[:48] or fallback
 
 
@@ -439,7 +484,7 @@ def write_module(out: Path, camp: dict, picks: dict, dials: dict, cards: dict, s
 {(camp.get('pc') or {}).get('why_here', '')}
 
 ## At the table
-""" + nl.join(f"- **{c.get('name','')}** — {c.get('does','')}, but {c.get('friction','')}" for c in comps)
+""" + nl.join(f"- **{c.get('name','')}** — {str(c.get('does','')).strip()} **But:** {str(c.get('friction','')).strip()}" for c in comps)
         + f"""
 
 ## The opening
@@ -468,6 +513,7 @@ It changes how a thing is said and never what is true.
 **Impulse:** {f.get('impulse','')}
 **Wants from:** {f.get('wants_from','')}
 **Doom:** {f.get('doom','')}
+**Advances when:** {f.get('advances_when','')}
 
 """ + nl.join(f"{i+1}. {step}" for i, step in enumerate(f.get("clock") or []))
         for f in fronts)
@@ -554,6 +600,9 @@ foes:     {{}}
 """)
 
     # The provenance the brief asks for: the same hand, one dial moved, is a re-weave.
+    # The weave whole, DM-side, for whoever seats it (SEREN scripts/seat.py). When there is no published
+    # campaign behind it, this is all there is.
+    files.write(out / "woven.json", json.dumps({k: v for k, v in camp.items() if k != "briefing"}, indent=1, ensure_ascii=False))
     files.write(out / "hand.json", json.dumps(
         {"picks": picks, "dials": dials, "seed": seed,
          "cards": {k: (v if isinstance(v, list) else (v or {}).get("name"))

@@ -57,9 +57,28 @@ def listing() -> list[dict]:
             for name, slot in (deck.get("slots") or {}).items():
                 if slot.get("mode") == "hidden":
                     deck["slots"][name] = {"mode": "hidden"}
-            c["deck"] = deck
+            # Notes to the writer stay here too; they aren't the player's to read (26 Dec).
+            c["deck"] = {k: v for k, v in deck.items() if not k.startswith("note")}
         out.append(c)
     return out
+
+
+SCRATCH = "from-scratch"
+SCRATCH_LEVELS = (3, 5)                # the shared six have a build at each
+
+
+def own() -> dict | None:
+    """"Make your own": the whole Loom's decks as one more thing to deal, with nothing locked.
+
+    None when the deck isn't there, and the shelf falls back to the Loom's own page. It has no story and
+    no truths, so there is nothing here to hide."""
+    base = root()
+    deck = _read(base / SCRATCH / "deck.json") if base else None
+    if not deck:
+        return None
+    return {"slug": "", "title": "Make your own", "tagline": "Nothing locked. She deals from the whole Loom.",
+            "level": SCRATCH_LEVELS[0], "levels": list(SCRATCH_LEVELS), "length": "you choose", "selectable": True,
+            "header": f"/published/{SCRATCH}/header.webp", "back": f"/published/{SCRATCH}/card-back.webp", "deck": deck}
 
 
 def sealed(slug: str) -> dict:
@@ -139,21 +158,25 @@ def characters() -> list[dict]:
     return out
 
 
-def character_art(name: str) -> bytes | None:
+def _picture(path: Path, small: bool) -> bytes | None:
+    """A picture's bytes. `small` prefers the copy tools/small_art.py keeps beside it, for a slow road."""
+    for p in ([path.parent / "small" / path.name] if small else []) + [path]:
+        try:
+            return p.read_bytes()
+        except OSError:
+            continue
+    return None
+
+
+def character_art(name: str, small: bool = False) -> bytes | None:
     base = _shared()
     if base is None or not CHAR_ART.match(name):
         return None
-    try:
-        return (base / "art" / name).read_bytes()
-    except OSError:
-        return None
+    return _picture(base / "art" / name, small)
 
 
-def art(slug: str, name: str) -> bytes | None:
+def art(slug: str, name: str, small: bool = False) -> bytes | None:
     base = root()
     if base is None or not SLUG.match(slug) or name not in ART:
         return None
-    try:
-        return (base / slug / "art" / name).read_bytes()
-    except OSError:
-        return None
+    return _picture(base / slug / "art" / name, small)

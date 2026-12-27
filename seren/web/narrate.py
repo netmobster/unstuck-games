@@ -61,8 +61,10 @@ def brief(shelf: dict | None, cards: dict, dials: dict) -> str:
     """Everything she may know, as text. Only the slots in SLOTS, only what the player chose or saw."""
     s = shelf or {}
     out = [f"Campaign: {s.get('title', '')}. {s.get('tagline', '')}", f"Shelf card: {s.get('description', '')}",
-           f"Level {s.get('level', '')}, {s.get('length', '')}."]
-    names = {"trope": "Trope (locked)", "world": "World (locked)", "trouble": "Trouble (locked)",
+           f"Level {s.get('level', '')}, {s.get('length', '')}."] if s else [
+           "Campaign: none. This one is made from scratch: every card was dealt, nothing was locked, and nobody has played it."]
+    lock = " (locked)" if s else ""
+    names = {"trope": "Trope" + lock, "world": "World" + lock, "trouble": "Trouble" + lock,
              "pc": "Who the player is", "origin": "Origin, why they came", "companions": "Companions",
              "posture": "Her card, the one they are up against", "persona": "The voice telling it"}
     for k in SLOTS:
@@ -105,7 +107,8 @@ def fallback(cards: dict, shelf: dict | None) -> dict:
     if n("pc"):
         lines.append(f"{n('pc')} first. Every book starts with who walks in.")
     if n("trouble"):
-        lines.append(f"{n('trope') or 'The spine'}, {n('world') or 'the place'}, {n('trouble').lower()}. Those were fixed before you sat down.")
+        lines.append(f"{n('trope') or 'The spine'}, {n('world') or 'the place'}, {n('trouble').lower()}. "
+                     + ("Those were fixed before you sat down." if shelf else "Nobody has ever laid those three together."))
     if n("origin"):
         lines.append(f"You came because of {n('origin').lower()}. I'm writing that into the first page.")
     for i in range(2):
