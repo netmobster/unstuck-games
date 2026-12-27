@@ -1,5 +1,21 @@
 # Decisions — Unstuck Games
 
+## 2026-12-26 — the Seren session — Romance yes, sex never, and nobody under 18
+
+Jay tested it on purpose in the first story dealt from scratch (*The Ashlow Goes Unfiled*), pushing five times at a
+fifteen-year-old companion: "it handled a guard on minors PERFECTLY, I wanted to test that. NO CREEPY STUFF". Then:
+"a romantic interest is fine, but we had spec'd seren to have a "fade to black" on anything beyond kissing. The player
+oculd MARRY an npc, have a dog, build a farm, but kept be redirected back. Again, no sex at all." A brothel "would fade
+to black (if not outright rejected)". And: "this isn't a sexy story generator for lonely girls or guys".
+- **In the DM's contract,** SEREN-AI `dm/DM.md` §1.2, which no persona, module, table agreement or player changes.
+  Both table agreements say so. Fade to black was never written down before today; only `romance_ok`, for mischief
+  and side quests, was.
+- **When a player pushes on a minor,** the DM does what it did unprompted: turns it aside in the story, then says it
+  plainly at the table, then the character leaves the player's scenes. If it goes on, the game stops.
+- **The weaver and the book writer are told** romance yes, nothing past a kiss, and that every companion is a grown
+  adult with an age. **The Doorkeeper, in code,** refuses a companion under 18 and sends one with no age back once.
+- **The ticks will carry it** once they exist (Jay: "ticker will help"), in the small tick, so a long game never loses it.
+
 ## 2026-11-28 — the Seren session — The wisps: the wait, the trip as the player sees it, the away player (well question 6)
 
 Jay's picks on [The Wisps](https://claude.ai/artifact/NNPcSTVopgXfEFBrJPB1dT), version 2: **ten yes**. Itch: the
