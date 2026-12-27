@@ -17,6 +17,8 @@ shelf of built, played-through books; legendary is chosen, then grows epoch by e
 thing". Inside the locked length, the dial sets the density, chiefly how many trips to the well, so a one-shot stays a
 one-shot. (Today the dial changes nothing: `seat.py` always writes 4-step clocks.)
 **The catalogue.** Jay: "we have 3 one-shots, then a bunch of campaigns (the wheel), then the epic one (LEGENDARY) so something like 200 hours of total gamgeplay". *Claude's arithmetic:* 3 one-shots (about 8 hours) + about 8 campaigns (15 to 20 hours each, 120 to 160) + Legendary's first arc (about 45 to 50 hours) comes to roughly 175 to 215, so the shelf target is about eight campaigns, one or two per engine: Fable's top twelve, narrowed by the guess test and play.
+**Later the same night:** nine campaigns chosen (TASKS), and a one-shot library begun (four categories, two or three each). Jay: "this puts us well over 200 hours even without the generated campaign tool." *Claude's arithmetic:* 9 campaigns (about 160) + 11 to 15 one-shots (about 33 to 45) + Legendary's first arc (about 45) comes to roughly 240 to 250 hours before Make your own.
+**The one-shot target is ten new ones** (Jay: "10"), across four categories (a night's mystery, a night's job, the mythic place, the occasion): with the three published, about 40 hours, and about 245 in all.
 *Open:* **a compression test for one-shots** (from GPT's final gap review): now that the Loom feeds one-shots, cards whose clocks run in weeks, quarters or years (`concern`, `oldans`, `penfriend`) need the weaver to fit them into one evening without losing what they mean.
 *Open:* whether each new legendary epoch is dealt from the Loom (Claude's pick: the chronicle locks some slots) or
 written ahead.

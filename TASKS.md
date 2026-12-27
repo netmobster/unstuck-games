@@ -4,6 +4,15 @@ Decided work, in priority order. `[ ]` open · `[x]` done. Ideas that aren't dec
 [`IDEAS.md`](IDEAS.md). Where things run: [`INFRA.md`](INFRA.md). The 19 Nov audit behind this
 list: [`STATUS-2026-11-19.md`](STATUS-2026-11-19.md).
 
+## Seren: the first campaign shelf (27 Dec)
+
+Jay picked nine of the twelve finalists to build in full, after Fable's ranking, the blind guess test, Claude's pre-marks and GPT's red team (Jay: "our goal was 8, so I'm fine taking the 8 and letting 4 sit as to-work-on"; the Road kept both). The pitches stay in SEREN's ignored `sunday/campaigns/pitches-v2/` until Jay has reviewed each by voice.
+
+- [ ] **Review the nine by voice** (`review/campaigns/` on SEREN's `review/campaign-pitches` branch, never merged): Pledges Taken, The Answers Came First, Lot Forty-One, Nobody's Cow, Home Before You, A Hundred Tons of Winter, Anyone Who Knocks, The Wall at Kell, The Answering Scar. Home Before You needs a character rule at selection (the player is a soldier coming home).
+- [ ] **Then build them in full** with the long-campaign kit (SEREN `sunday/loop2/`), and play each through by AI.
+- [ ] **To work on later, three:** Remember Pell (its identity rules: whose name, whose memory), Thirty-One Bells (the bell count, the vow's legal effect, who gets the money), Two to One On (the tenth key, the keeper's liability, which plate is real). GPT's notes are kept with each.
+- [ ] **For the next batch of pitches** (GPT, across the twelve): an exploration campaign and a relationship-first campaign are missing; the record-as-machinery motif and "the system worked differently than you thought" turns are close to saturation.
+
 ## Seren: three women for the shared roster (27 Dec)
 
 - [ ] **Add three female player characters to the shared roster.** Jay, 27 Dec: "we don't have any female PCs?!!!" The shared six (SEREN `characters/shared/shared-six.json`, drafted 27 Nov, CC-169) are five men and Sable, who is "they". Jay: "part of the play, I realized, is these are all VERY tropey 'the bard's bard' type thing", so the three are tropes too, played as knowingly as the six: each a familiar fantasy archetype with one hook that undercuts it (Ellery: "Kind to everyone, and quietly certain that everyone is beneath him"). Same format as the six: SRD 5.2.1, standard array, builds at levels 3 and 5, rules-checked against the SRD text, adults with ages; portraits and small art for the table (the art pipeline: CC builds, Claude Design draws). Frame first: pick the three archetypes with Jay before writing.
