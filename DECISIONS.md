@@ -1,5 +1,87 @@
 # Decisions — Unstuck Games
 
+## 2026-12-27 — the Seren session — Three lengths: one-shot, campaign, legendary
+
+Jay: "I think we've effectively landed on one-shots, campaigns, and epic campaigns (legendary) lol which is fine,
+players are used to that." So Seren has three lengths, named the way players already know them:
+- **One-shot:** one evening. Every book Seren makes today (the published books and Make your own).
+- **Campaign:** the Wheel, about 7 sessions and 15 to 20 hours, with a required turn (the long-campaign kit in SEREN
+  `sunday/loop2/`, and the pitches in `sunday/campaigns/`). `seat.py` can't seat chapters yet.
+- **Legendary:** the Forever Campaign, a chain of finished stories (epochs) with a chronicle and a fresh weave between
+  them; the House of Unfinished Business, or the djinn, can be the bridge. Needs the ticker and the server's memory.
+**The type comes first, and it sets the length.** Jay: "I think randomizer is for one-shots, and the play lenght is
+lockced by play type so players need to choose one of the three?" So a player picks one-shot, campaign or legendary
+before anything else. **The campaign generator on the homepage (Make your own) makes one-shots** (Jay: "by randomizer Imenat campaign generator on homepage"): its Loom cards are dealt, tuned, then woven. **Campaigns are chosen** from a
+shelf of built, played-through books; legendary is chosen, then grows epoch by epoch.
+**The dial stays, as a minor one.** Jay: "still a dial, and maybe dial is a minro impact on how many well calls type
+thing". Inside the locked length, the dial sets the density, chiefly how many trips to the well, so a one-shot stays a
+one-shot. (Today the dial changes nothing: `seat.py` always writes 4-step clocks.)
+**The catalogue.** Jay: "we have 3 one-shots, then a bunch of campaigns (the wheel), then the epic one (LEGENDARY) so something like 200 hours of total gamgeplay". *Claude's arithmetic:* 3 one-shots (about 8 hours) + about 8 campaigns (15 to 20 hours each, 120 to 160) + Legendary's first arc (about 45 to 50 hours) comes to roughly 175 to 215, so the shelf target is about eight campaigns, one or two per engine: Fable's top twelve, narrowed by the guess test and play.
+*Open:* **a compression test for one-shots** (from GPT's final gap review): now that the Loom feeds one-shots, cards whose clocks run in weeks, quarters or years (`concern`, `oldans`, `penfriend`) need the weaver to fit them into one evening without losing what they mean.
+*Open:* whether each new legendary epoch is dealt from the Loom (Claude's pick: the chronicle locks some slots) or
+written ahead.
+
+## 2026-12-27 — the Seren session — Every campaign has a turn
+
+Jay, skimming the first 36 pitches: "Doesn't seem to be much of a twist in any? Like a 3 act play that sort of flows
+from one piece to the next? Are the steps going to be too obvious?" He was right, for two reasons of our own making:
+Fable's three questions never asked about surprise, and the Wheel's any-order rule ("no chapter relies on another's
+reveal") bans a twist that needs a setup first. Jay: "the point of Seren is always that we don't want you to be
+playing out a set story", and then the second kind: "the scene shifting or world getting bigger? Start with village
+mystery and turns out to be three rival clans outside of town, one of which is hiding a beholder?"
+- **A turn is required.** It is a **flip** (what the player believed was wrong), a **widening** (the map gets bigger),
+  or both, and both scores higher. *Made Fast* does both: leaving Pennyweather finds ordinary magic outside (the
+  widening), then the green light breaks the rules (the flip).
+- **Every campaign names its lie** (the natural reading of the opening and first chapters) **and its turn.** The turn
+  changes what the chapters already played mean, or how big the world is. It never needs the player to have done a
+  particular thing and never decides what they do next: the finale stays open.
+- **It fires on a count, not a chapter:** at the end of the second middle chapter the player finishes, whichever two,
+  or at the start of session 5 if they wandered. So any order still works, and the third middle chapter is always
+  played after the turn: each middle chapter carries a line for how it plays afterwards, and the well fits it.
+- **Three fair clues before it fires:** one in the prologue and one in each middle chapter, in different places, so
+  any two chapters give three. The finale re-reads every middle chapter in the turn's light.
+- **Not the obvious suspect by default;** a stock twist fails unless the pitch earns it. **Our monsters only:** the
+  beholder isn't in the SRD (Wizards kept it out), so the thing hiding with the clans is our own.
+- **Fable gets a fourth question:** where does the player's understanding flip or the world open up, and would they
+  see it coming? A turn scored 1 can't make an engine's top two.
+- **The guess test:** for each engine's top two, two blind guessers (Opus and Sonnet, no tools, only what a player has
+  seen just before the turn) guess who's behind it, what's really going on, how big it is and what happens next. Both
+  call it: too obvious, so the turn is rewritten once and tested again with fresh guessers. Nobody could get it even
+  looking back: unfair. GPT, through Jay's dispatch, can be a second outside reader later.
+- In this run, all 36 pitches get turns, so the re-rank is fair; the top twelve are guess-tested.
+
+## 2026-12-27 — the Seren session — Sunday frames: the frame before mass production
+
+Jay: "we probably need to define the categories first and the scoring for each ... OTHERWISE it's just writing
+into the void." Four frames, each scouted, whiteboarded, attacked and assembled by agents
+([Sunday frames](https://claude.ai/artifact/ASjFMQNhVop9SV6t2JgQQu)), then the clashes settled
+([Sunday frames: the clashes](https://claude.ai/artifact/VWiQBpvCwf9EYiZYyuZk4Z)). The full options are in SEREN
+`sunday/frames-options.json`.
+- **Campaigns.** The shelf is six engines, by how the hours fill: The Case, The Job, The Road, The Ledger, The Hold,
+  The Bond. Each campaign has one lead genre and up to two supports from the Loom's list; romance (PG) and randomness
+  only ever support, and humour can lead. **The order:** a separate Opus writes book pitches (the opening scene as the
+  player reads it, plus a short pitch; Jay: "an opening scene probably helps ... Maybe think: book pitch?"), Fable
+  orders each engine, the top few are woven in full, played through by AI, and only then marked; an engine under its
+  floor refills from Fable's order. **Fable's three questions:** the story you'd retell; seven nights, not one
+  stretched; survives the wanderer. **Marks:** four on the built book (ways through, chapter rocks, solo fit, runnable
+  from the page) and four after the first play-through (callbacks, heart, an earned ending, worth retelling).
+- **The long campaign.** 15 to 20 hours is about 7 sessions (6 to 8). Shape: the Wheel (a prologue, three chapters in
+  any order, a finale). Every chapter is written ahead, and the well fits each one to what happened; the player can
+  still ignore every hint. **A chapter is data, printed as prose**, the prose in the voice of Jay's *Made Fast* (SEREN
+  `sunday/made-fast.md`, the Legendary 0.2 proof). Tested by AI play-throughs.
+- **Items and scrolls.** Sorted by feel: Randomness, Humour, Mystery, Action, Business, Heart (PG; nothing compels
+  love), Wonder, **plus Break Glass**, its own category ("as ridiculous as the idea allows ... dial it up to 42/10"):
+  once, two rarity steps up, with a mood tag too. Marked on the moment (lands its mood, story, fair, runs from the
+  page). Power held in check by a named price on every page against the SRD's level bands. In this run: items, story
+  scrolls, and SRD spells on scrolls with a twist, **readable by anyone, at a price**. Every page says which doors it
+  comes through. Finished items are ours: a folder beside the SRD, marked as Seren's own.
+- **Two genre lists:** cards and campaigns share the Loom's seven (Mystery, Romance PG, Humour, Business, Action as a
+  caper, Uncanny, Festive); items keep their seven moods.
+- **The Loom.** Genre lives as tags on every card, **plus an eighth deck, the Lens, which deals the lead genre** first.
+  Business is a venture and action a caper. Five axes: job, lever, spark, distinct, any hand. **Every deck at least 24,
+  tropes and troubles 36** (Jay: "It IS thin right now, you regularly hit the same ones. Favoriting is key, as is
+  redealing"). Opus and Sonnet judge, GPT on the finalists. Today's cards that fail the gate are fixed first.
+
 ## 2026-12-26 — the Seren session — Romance yes, sex never, and nobody under 18
 
 Jay tested it on purpose in the first story dealt from scratch (*The Ashlow Goes Unfiled*), pushing five times at a

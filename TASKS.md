@@ -4,6 +4,10 @@ Decided work, in priority order. `[ ]` open · `[x]` done. Ideas that aren't dec
 [`IDEAS.md`](IDEAS.md). Where things run: [`INFRA.md`](INFRA.md). The 19 Nov audit behind this
 list: [`STATUS-2026-11-19.md`](STATUS-2026-11-19.md).
 
+## Seren: three women for the shared roster (27 Dec)
+
+- [ ] **Add three female player characters to the shared roster.** Jay, 27 Dec: "we don't have any female PCs?!!!" The shared six (SEREN `characters/shared/shared-six.json`, drafted 27 Nov, CC-169) are five men and Sable, who is "they". Jay: "part of the play, I realized, is these are all VERY tropey 'the bard's bard' type thing", so the three are tropes too, played as knowingly as the six: each a familiar fantasy archetype with one hook that undercuts it (Ellery: "Kind to everyone, and quietly certain that everyone is beneath him"). Same format as the six: SRD 5.2.1, standard array, builds at levels 3 and 5, rules-checked against the SRD text, adults with ages; portraits and small art for the table (the art pipeline: CC builds, Claude Design draws). Frame first: pick the three archetypes with Jay before writing.
+
 ## Seren: fixes from the first full playthrough (26 Dec)
 
 Jay played Blood and Ink start to finish as Sylas, tried to break it for 40 minutes, and it held. What
