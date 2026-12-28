@@ -1,5 +1,25 @@
 # Decisions — Unstuck Games
 
+## 2026-12-28 — the Seren session — The frame gets its adventure back; the nine become seed sheets
+
+Jay's picks, by picker, late on 28 Dec, after the voice review found no adventure in the nine and traced it to the
+27 Dec frame ("Business is a venture and action a caper"):
+- **The frame, all three:** fighting goes back in the genre list (Action means a fight again, not only a caper);
+  one or two **adventure engines** join the six (a delve, a hunt, an expedition or a siege; drafts for Jay to pick
+  from); and **adventure lens cards** are drafted for the Loom, for his swipe. The 27 Dec entry stands otherwise.
+- **All nine stories become seed sheets** on the template (SEREN `sunday/loop2/seed-sheet.md`: fifteen fields,
+  the world with teeth, never a script; the shuffle), each woven by three hands and judged, then revised. They're
+  seeds: "the mini worlds are good intrigue" (Jay), and the adventure behind each turn is what gets written.
+- **Lot Forty-One becomes a one-shot** (a one night's job) instead of a campaign.
+- **The danger dial:** a power far above the party's level is fine when it's meant to be kept asleep, bargained
+  with, or ended by a means the world offers, never fought head-on. Written into the seed sheet.
+- **A light shared pantheon** is drafted as a proposal; every seed sheet puts a god or a power that size where the
+  player can meet it.
+- **Story 06's Syndic is renamed:** "Corwen Hale" is the villain bench's antagonist file, which came first.
+- **The ten one-shots** get the adventure pass (a world with teeth), Fable's ten fixes and the name repeats fixed,
+  a fresh blind guess test, then a new GPT red-team file. Originals kept.
+- Not decided tonight: the mythic cut (tomorrow), the shared world map (filed in IDEAS).
+
 ## 2026-12-28 — the Seren session — The rock is the problem, never the solution
 
 Jay: "add the rock-is-the-problem rule to DM.md". It's in SEREN `dm/DM.md` as **§1.3**: a rock names a problem as
