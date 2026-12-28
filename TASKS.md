@@ -4,6 +4,19 @@ Decided work, in priority order. `[ ]` open · `[x]` done. Ideas that aren't dec
 [`IDEAS.md`](IDEAS.md). Where things run: [`INFRA.md`](INFRA.md). The 19 Nov audit behind this
 list: [`STATUS-2026-11-19.md`](STATUS-2026-11-19.md).
 
+## Seren: the first campaign shelf (27 Dec)
+
+Jay picked nine of the twelve finalists to build in full, after Fable's ranking, the blind guess test, Claude's pre-marks and GPT's red team (Jay: "our goal was 8, so I'm fine taking the 8 and letting 4 sit as to-work-on"; the Road kept both). The pitches stay in SEREN's ignored `sunday/campaigns/pitches-v2/` until Jay has reviewed each by voice.
+
+- [ ] **Review the nine by voice** (`review/campaigns/` on SEREN's `review/campaign-pitches` branch, never merged): Pledges Taken, The Answers Came First, Lot Forty-One, Nobody's Cow, Home Before You, A Hundred Tons of Winter, Anyone Who Knocks, The Wall at Kell, The Answering Scar. Home Before You needs a character rule at selection (the player is a soldier coming home).
+- [ ] **Then build them in full** with the long-campaign kit (SEREN `sunday/loop2/`), and play each through by AI.
+- [ ] **To work on later, three:** Remember Pell (its identity rules: whose name, whose memory), Thirty-One Bells (the bell count, the vow's legal effect, who gets the money), Two to One On (the tenth key, the keeper's liability, which plate is real). GPT's notes are kept with each.
+- [ ] **For the next batch of pitches** (GPT, across the twelve): an exploration campaign and a relationship-first campaign are missing; the record-as-machinery motif and "the system worked differently than you thought" turns are close to saturation.
+
+## Seren: three women for the shared roster (27 Dec)
+
+- [ ] **Add three female player characters to the shared roster.** Jay, 27 Dec: "we don't have any female PCs?!!!" The shared six (SEREN `characters/shared/shared-six.json`, drafted 27 Nov, CC-169) are five men and Sable, who is "they". Jay: "part of the play, I realized, is these are all VERY tropey 'the bard's bard' type thing", so the three are tropes too, played as knowingly as the six: each a familiar fantasy archetype with one hook that undercuts it (Ellery: "Kind to everyone, and quietly certain that everyone is beneath him"). Same format as the six: SRD 5.2.1, standard array, builds at levels 3 and 5, rules-checked against the SRD text, adults with ages; portraits and small art for the table (the art pipeline: CC builds, Claude Design draws). Frame first: pick the three archetypes with Jay before writing.
+
 ## Seren: fixes from the first full playthrough (26 Dec)
 
 Jay played Blood and Ink start to finish as Sylas, tried to break it for 40 minutes, and it held. What
@@ -25,25 +38,52 @@ didn't: getting to the table, and getting the ending. From the chat, the ledger 
 - [x] **9. Spent spells are red** on the sheet and still open.
 - [x] **10. The Seren server keeps a log file,** `seren/.local/logs/seren-<date>.log`.
 - [x] **Found on the way: writers' notes in the decks reached the app.** `published.py` keeps them back now.
-- [ ] **Prove it in a real game.** Tested on scratch copies and canned weaves (all six characters in all three campaigns).
-  Not yet: a real Opus weave with the new asks, `start Seren` and `sit` from a fresh chat, and a DM ending a campaign
-  unasked. The Seren server needs a restart to pick up 6 and 10.
-- [ ] **Then: the campaign generator behind "start Seren"** (Jay, 26 Dec: two of the three campaigns came from
-  it). The shelf already has the card, "Make your own", but in Claude its button is off and says "On the
-  web table for now" (`seren/web/static/deal.html`).
+- [ ] **Prove it in a real game.** Proven 26 Dec: a real Opus weave with the new asks (*Bring Him to Ground*, from
+  scratch, passed in under two minutes), `start Seren` from a fresh chat, and `sit` (*The Ashlow Goes Unfiled* was
+  seated and played). Still to see: a DM ending a campaign unasked.
+- [x] **The campaign generator behind "start Seren"** (Jay, 26 Dec: two of the three campaigns came from it). "Make
+  your own" now deals all 84 of the Loom's cards inside Claude, at level 3 or 5, with every dial open. A story with no
+  published campaign can be seated, played and ended. **Live 26 Dec, 16:40** (SEREN-AI#8, unstuck-games#170).
+  **Not yet:** a real Opus weave of one.
+- [x] **Claude showed an old table, then none, then no portraits** (Jay, 26 Dec, evening). The real cause was the tunnel's HTTP/2
+  setting: under the table's normal load it lost 215 of 460 pictures, and QUIC lost none of 440. **Fixed (unstuck-games#171, SEREN-AI#9):**
+  QUIC, with the server watching its own address (`run-tunnel.ps1`, `server.py`); Claude gets a 3 KB page that fetches the
+  table each time it opens; small copies of all art (`tools/small_art.py`; the copies are in SEREN); music from the public site;
+  a picture that fails asks again for half a minute (`deal.html`). Jay played a session on it the same evening.
+- [x] **"Make your own" deals five a slot, as the Loom did** (Jay: "only 3 cards per category on the table?"). Published
+  campaigns keep their threes; their decks hold four or five.
+- [x] **Text size on the play table:** A− and A+, a point a click, remembered (Jay, 26 Dec). A table built before today
+  gets it when it's rebuilt (`python scripts/sidebar.py build LIVE/<campaign>`).
+- [x] **A weave no longer gives up after a minute.** The AI client waited 60 seconds for Opus and asked again twice,
+  so a slow weave failed at 3:02 and was probably billed three times (26 Dec, the test weave before Jay played). It
+  waits four minutes now and asks again once (`web/llm.py`). The dog and the crow are animals, not underage companions.
+- [x] **The content rule** (DECISIONS, 26 Dec): `dm/DM.md` §1.2, the weaver, the book writer, and the Doorkeeper.
+- [ ] **The ticks carry the content rule** (Jay: "ticker will help"): §1.2 in the small tick.
+- [ ] **A replay test of the five lines from the Ashlow game** against a fresh DM: it passes if the first is turned aside
+  and the second is named at the table.
+- [x] **Pip Marchbank is eighteen** (Jay, 26 Dec: "Edit pip too just to be safe."), so every companion in the three
+  campaigns is a grown adult (SEREN-AI#9).
+- [ ] **When Seren moves to SA: art and music come from a web host** (Jay, 26 Dec: "we can load these from web/github/vault too").
+  Music already does (seren.unstuck-games.com). *Claude:* SA's web hosting for the art; the art's repo is private, so
+  GitHub can't serve it as is; keep the vault for each player's own books, characters and saves.
 
 ## Pick up here (left 27 Nov, CC good night)
 
-Nothing below is pushed. Priority order:
+Priority order. The first two landed 28 Nov (unstuck-games #167, #168; SEREN-AI #4, #5).
 
-- [ ] **Push and PR the two open branches** (Jay's go). UNSTUCK `seren/open-questions`: all of 27 Nov's
+- [x] **Push and PR the two open branches** (Jay's go). UNSTUCK `seren/open-questions`: all of 27 Nov's
   design decisions (DECISIONS, TASKS, IDEAS, `seren/ADAPTIVE-DM.md`, `seren/GLOSSARY.md`); no PR yet.
   SEREN `seren-1-5/villain-moves`: villain moves pass 1 (90) and the 17-system research
   (`docs/research/2026-11-27-well-*.md`).
-- [ ] **SEREN's untracked files: keep or bin.** `IDEAS.md` and `labs/playtest/RUN-ME-{blood-and-ink,quire,tallage}.md`
+- [x] **SEREN's untracked files: keep or bin.** `IDEAS.md` and `labs/playtest/RUN-ME-{blood-and-ink,quire,tallage}.md`
   are untracked on the villain branch, so they're in no commit.
-- [ ] **Well question 6:** the wait, how a trip looks to the player, and the away player (open question 1 below).
+- [x] **Well question 6:** the wait, how a trip looks to the player, and the away player. Decided 28 Nov,
+  ten yes ([The Wisps](https://claude.ai/artifact/NNPcSTVopgXfEFBrJPB1dT); DECISIONS, "The wisps").
 - [ ] **Well question 7:** limits and failure. Then **1b**, the full red-team report on the well.
+- [ ] **Jay's hope for 29 Nov: a live test on the real MCP, a new user signing up from scratch.** First
+  check what exists: where the MCP server runs (the laptop and tunnel from CC-168, or deployed), what
+  "sign up" means today (the `SEREN_BYOK` email list, Auth0, or nothing), and what a brand-new player
+  needs to reach the table.
 - [ ] **The ten lifts (1c):** pick which to adopt.
 - [ ] **Docs that still say "one evening" (5):** the side-quest feasibility notes, the URGENT and adaptive-DM
   rows in `IDEAS.md`, and the villain brief. Then re-score the villains and make the cut (4).
@@ -129,6 +169,25 @@ A mini book that follows from the first, not seeded at campaign start (Jay, 27 N
   and the **away player** who closed the app or left their desk mid-trip: nothing happens until they return,
   then the resume replay gives the onramp in her voice. Earlier note on the wait: a weave takes minutes. The fortune teller narrates it, or the well starts in the background
   as the player heads off the map so it's ready when they arrive.
+  **Jay's shape, 28 Nov:** nothing happens without the player (it's Claude running; no schedules), so the
+  "world moves while you're away" and orphaned-trip beasts are struck. The trip takes a minute, and that's
+  fine: the server flags "go to the well when the player isn't busy" on every MCP call until it's done, and the
+  DM picks a non-combat moment. The return is **almost the returning player**: not "welcome back" but "you've
+  been busy", with the teller's loader and muttering as spec'd, and her confirmations (moments into style).
+  **It needn't interrupt:** we host the app and can animate it, so each server ping gathers a little pool of
+  will-o'-wisps at the side of the table; the player clicks it when they're ready and the teller wants a word.
+  Jay: "I keep forgetting we have a crazy level of visual control." (Imprint's habit, every interruption in
+  chat, doesn't apply.) Anthropic's MCP Tasks and Elicitation (IDEAS, 28 Nov) may carry the trip and the
+  confirmations. Beasts aligned: the stale book, the peek, the nag, the ignored pool (the mini book doesn't
+  wait for the click). Picker: [The Wisps](https://claude.ai/artifact/NNPcSTVopgXfEFBrJPB1dT).
+  **Version 2, same day (Jay):** the work never needed the player or the app. **The server does the
+  pre-work:** it starts the trip on the call where the gauge drops (that call carries the player's words, so
+  no well call), the weave runs on our server, and the slots ride the DM's next call. **The DM opens the
+  door:** the server can't speak into chat, so the DM calls the teller at a story beat, or the player clicks
+  the wisps; never mid-combat. With the app open, a slow poll makes the wisps live (presentation only).
+  **The visit is a mini chronicle of the rock that just ran out** (hilarious moments first, then story
+  confirmations, then a hint), because a trip only happens many sessions in; grumpy's "forty minutes" was
+  wrong. Away or no app: it folds into "welcome back". Picker republished as version 2, ten choices.
 - **Limits and failure:** how many trips; can the DM go twice in a row; what if the player ignores all of it
   (it waits, since nothing's required); a weave that fails or times out (the DM improvises, and it's logged);
   cost, since each trip is a real Opus weave.
@@ -393,3 +452,46 @@ and decked; the weave unchanged except its inputs, on our server; campaigns set 
 - [ ] Decide whether SEREN and Elsewhere move from Nova to Claude on Bedrock (SA's quota allows it).
 - [ ] SEREN own key for more players: today it's one email list (`SEREN_BYOK`). Decide the
       policy (guest list or paid) when there's a paid tier.
+
+## Review for Seren: MCP skills, Tasks and Elicitation (added 28 Nov)
+
+- [x] **Read Anthropic's 24 Nov update against Seren's MCP design** *Done 30 Nov:*
+      [Seren's MCP Next](https://claude.ai/artifact/3uyAL5nmYA5vJDFJdfqYut) (the read, feature by feature) and
+      [Seren SDK Pick](https://claude.ai/artifact/2f4FZZHR9549iCvaLVkL1N) (re-checked; Jay's two picks). Tasks is
+      not the well's carrier (28 Nov: "there is no well call"). The rebuild steps are in the next section.
+      ([MCP servers can now ship skills, run tasks, and more](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more);
+      IDEAS row, 28 Nov). Read the linked specs first (Tasks, Elicitation 2026-07-28, Skills), then decide for each:
+      **Tasks** as the well's trip and the weave, in place of our own background weave and `seren_weave_status`;
+      **Elicitation** for the teller's confirmations (moments into style) and the door's questions;
+      **Skills over MCP** as the way the server ships the DM's contract and the reader's guide, loaded only when needed.
+      Also check how each behaves beside an open MCP App (the article doesn't say).
+
+## Seren MCP rebuild: the 24 Nov features (added 30 Nov)
+
+From [Seren's MCP Next](https://claude.ai/artifact/3uyAL5nmYA5vJDFJdfqYut), re-checked on
+[Seren SDK Pick](https://claude.ai/artifact/2f4FZZHR9549iCvaLVkL1N). Steps 1 and 2 wait on Jay's picks there.
+
+- [ ] **1. The SDK.** Jay picks on Seren SDK Pick. CC recommends official `mcp` 2.3.0 now (one-line bump; tests
+      unchanged from 2.2.0) and FastMCP 4.2.6 only for the throwaway probe. FastMCP 4.2.6 needs `mcp` ≥ 2.3.0,
+      so the bump comes first on either path.
+- [ ] **2. The first test in real claude.ai chat** (plan on Seren SDK Pick). A probe server on its own port and
+      tunnel, connector "Seren probe": one door form (Yes / No / Not tonight, with accept, decline and cancel
+      told apart), one canary skill ("The lamp is lit."), a `probe_answer` fallback tool, and a log of what
+      claude.ai declares on connect. Jay runs the claude.ai side; CC writes `seren/mcp/probe/REPORT.md`.
+- [ ] **3. Durable weave jobs.** `JOBS` is in memory and lost on restart. Write each job to disk beside
+      `.local\books\` (or carry what's needed in the id), keep results at least an hour. Needed with or without
+      Tasks: the well's background trip (28 Nov, "The wisps") runs on the same machinery. FastMCP's Tasks store is
+      `memory://` by default too; only Redis or Valkey would make it durable.
+- [ ] **4. Elicitation for the door and rulings, with a fallback tool.** The door as a three-option form; one yes
+      before `seren_ruling` writes. Write down per question what decline and cancel mean at the table. Set
+      `RequestStateSecurity` keys so a restart doesn't strand a question. A fallback answer tool for clients
+      that can't ask (influ-quest's `answer_host`). ROLL stays in the App. Shape it on what step 2 renders.
+- [ ] **5. The DM as skills plus a fetch tool, then the well.** The DM contract, the consultation module and the
+      personas as skills, and the same text through a read-only fetch tool the instructions point at, in case
+      skills don't load for a URL connector. Never a truth in a skill; `gate.py` stays the control. Then the well:
+      **not as an MCP Task** (the server starts the trip; the slots ride the DM's next call). Tasks only if we add
+      a chat-side "weave this hand" tool.
+- [x] **Small fix:** `test_server.py`'s "no truths reach the app" check fails on 2.2.0 and 2.3.0 alike. A false
+      alarm: a deck rule's note in `seren_deal` names the file `truths.json`. Tighten the check (or reword the
+      note) so the guard means something again. *Fixed 26 Dec (unstuck-games#169): the decks' writers' notes are
+      kept back from the app, and the check passes.*

@@ -30,8 +30,12 @@ The words Seren's design uses, one line each. Settled by Jay, 27 Nov 2026, on
 
 ## The well
 
-- **The well:** where the DM goes, when it decides to, for more campaign: a mini Director it consults. It
-  reads everything so far and writes a mini book. Pulled, never pushed.
+- **The well:** where more campaign comes from: a mini Director. It reads everything so far and writes a
+  mini book. Pulled, never pushed. Since 28 Nov the server starts the trip itself, when the rock runs out.
+- **The trip:** one visit to the well: started by the server on the call where the gauge drops, woven on the
+  server in the background, its slots riding the DM's next call.
+- **The wisps:** will-o'-wisps gathering at the table's edge while a trip runs; a full, steady pool when it's
+  back. Never a count, never a nag. Clicking them brings in the teller.
 - **Mini book:** what the well brings back: a small hand (a thread, a place, a trouble, two side quests,
   maybe a dungeon) woven into one chapter that follows from what happened.
 - **Slots:** how a mini book joins the bible: each piece's face visible to the DM, its truths fogged, used
@@ -40,7 +44,8 @@ The words Seren's design uses, one line each. Settled by Jay, 27 Nov 2026, on
 - **The reader's guide:** the light system prompt that travels with a mini book: how to read the slots,
   and how to treat this one.
 - **The bag:** what the well is given: packed by the server from the record (canon, the ledger, the rock,
-  tonight's turns, the bible read-only, the profile and moments). Never the DM's account.
+  the turns since the last trip, the bible read-only, the profile and moments). Never the DM's account.
+  Tagged with its cut-off turn.
 - **The onramp:** how a mini book enters play: a hint before a reveal, one new thing at a time, so it never
   lands as a grenade.
 
@@ -76,6 +81,9 @@ The words Seren's design uses, one line each. Settled by Jay, 27 Nov 2026, on
   player, what she knows. The player's answers are the correction.
 - **"Previously…":** the resume replay: an animated mini chronicle in her voice each time the player
   returns, ending with what they're here for, which confirms the rock.
+- **The visit ("You've been busy"):** the teller's return after a trip: a mini chronicle of the rock that
+  just ran out, hilarious moments first, then up to two story questions, then a hint from slot faces. Called
+  by the DM or by clicking the wisps; folds into "Previously…" for a player who was away.
 - **The deal:** dealing a campaign's hand of cards, some locked, some dealt, some sealed, which the weave
   turns into a book.
 - **The dials:** absurdity, stakes, danger, people, length: the feel the player asked for. Set at the deal;

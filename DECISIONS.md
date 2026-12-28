@@ -1,5 +1,186 @@
 # Decisions — Unstuck Games
 
+## 2026-12-27 — the Seren session — The frame gets its adventure back; the nine become seed sheets
+
+Jay's picks, by picker, late on 27 Dec, after the voice review found no adventure in the nine and traced it to the
+27 Dec frame ("Business is a venture and action a caper"):
+- **The frame, all three:** fighting goes back in the genre list (Action means a fight again, not only a caper);
+  one or two **adventure engines** join the six (a delve, a hunt, an expedition or a siege; drafts for Jay to pick
+  from); and **adventure lens cards** are drafted for the Loom, for his swipe. The 27 Dec entry stands otherwise.
+- **All nine stories become seed sheets** on the template (SEREN `sunday/loop2/seed-sheet.md`: fifteen fields,
+  the world with teeth, never a script; the shuffle), each woven by three hands and judged, then revised. They're
+  seeds: "the mini worlds are good intrigue" (Jay), and the adventure behind each turn is what gets written.
+- **Lot Forty-One becomes a one-shot** (a one night's job) instead of a campaign.
+- **The danger dial:** a power far above the party's level is fine when it's meant to be kept asleep, bargained
+  with, or ended by a means the world offers, never fought head-on. Written into the seed sheet.
+- **A light shared pantheon** is drafted as a proposal; every seed sheet puts a god or a power that size where the
+  player can meet it.
+- **Story 06's Syndic is renamed:** "Corwen Hale" is the villain bench's antagonist file, which came first.
+- **The ten one-shots** get the adventure pass (a world with teeth), Fable's ten fixes and the name repeats fixed,
+  a fresh blind guess test, then a new GPT red-team file. Originals kept.
+- Not decided tonight: the mythic cut (tomorrow), the shared world map (filed in IDEAS).
+
+## 2026-12-27 — the Seren session — The rock is the problem, never the solution
+
+Jay: "add the rock-is-the-problem rule to DM.md". It's in SEREN `dm/DM.md` as **§1.3**: a rock names a problem as
+an outcome (the town is safe), never a method (kill the lich); **any road that resolves the rock counts**; the DM
+steers toward the problem, never toward the book's solution; §1 still holds (the world answers honestly, the dice
+bind); then play what follows. **The errand isn't the rock:** a patron's stated ask can differ from their real
+`want:`, and the party holds what it knows of that under `true / known / suspected / false`. Jay: it "fits the entire
+known/suspected/etc of the quest giver having a different motive than what's said". His example, made up on the
+spot: the player romances the lich and they leave on a trip round the world, and the town is safe, so it's a win.
+The shape is *Shrek*.
+- **Why.** The voice review of the nine campaigns (27 Dec) found no adventure in them, and the first fix both
+  reviews proposed was to write fights into every chapter. Jay: "it reads like we need to PRESCRIBE fights/conflict
+  /etc, and that isn't supposed to be our job ... they now read like a very specific CYOA story the player walks
+  out." Seren's own campaign-start rules already say "Agendas, never plot". So the seed gives the world teeth
+  (residents with wants, places, clocks, things worth having), and the DM makes the fights.
+- **Ten real tables that solved the problem by a road nobody wrote** (Jay: "Find 10 examples so you can see the
+  shape of it, that's what seren is supposed to be built for"): Critical Role's second campaign ended a war with a
+  brokered peace; a Curse of Strahd group restored Strahd's brother as ruler; a party bargained with a blue dragon
+  and met its price of "kill a god" by a trick; a too-strong green dragon's lair turned out to be its son working
+  illusions, and the DM made it a chase; two walls of force pinned a planar dragon while the party looted it; a
+  bucket from a seasick player washed a blinded triceratops's eyes in Tomb of Annihilation; a party crashed the
+  flying ship the DM gave them into the villain's lair, 40 weeks early; a vampire only a weapon "forged by mortal
+  hands" could kill died on a table edge; a DM stopped writing puzzle answers and took whatever worked; and in
+  Braunstein (1969), the game D&D grew from, the referee made up rules for what players did that nobody planned.
+  **The one that went wrong:** a final fight with an ancient red dragon, caged by a Wish and beaten in the cage,
+  which its DM found so dull he stopped running 5e for a year. The climax was only a fight.
+- **The shape:** the problem stays and the road moves; the obstacle has a want or a rule, not only hit points; the
+  answer is usually something the game already let them have; the DM asks "does this solve it?", not "is this my
+  solution?"; and a finale that is a problem survives a clever answer where a boss fight doesn't.
+- **Marked guessed in DM.md** until a play-through tests it, with a scripted player who resolves rocks sideways.
+- Sources: Wikipedia (Critical Role campaign two; Braunstein), EN World, CBR, and mein-mmo.de's write-ups of Reddit
+  threads. The "won over by a relationship" shape wasn't found in a source that could be read; Reddit couldn't be.
+
+## 2026-12-27 — the Seren session — Three lengths: one-shot, campaign, legendary
+
+Jay: "I think we've effectively landed on one-shots, campaigns, and epic campaigns (legendary) lol which is fine,
+players are used to that." So Seren has three lengths, named the way players already know them:
+- **One-shot:** one evening. Every book Seren makes today (the published books and Make your own).
+- **Campaign:** the Wheel, about 7 sessions and 15 to 20 hours, with a required turn (the long-campaign kit in SEREN
+  `sunday/loop2/`, and the pitches in `sunday/campaigns/`). `seat.py` can't seat chapters yet.
+- **Legendary:** the Forever Campaign, a chain of finished stories (epochs) with a chronicle and a fresh weave between
+  them; the House of Unfinished Business, or the djinn, can be the bridge. Needs the ticker and the server's memory.
+**The type comes first, and it sets the length.** Jay: "I think randomizer is for one-shots, and the play lenght is
+lockced by play type so players need to choose one of the three?" So a player picks one-shot, campaign or legendary
+before anything else. **The campaign generator on the homepage (Make your own) makes one-shots** (Jay: "by randomizer Imenat campaign generator on homepage"): its Loom cards are dealt, tuned, then woven. **Campaigns are chosen** from a
+shelf of built, played-through books; legendary is chosen, then grows epoch by epoch.
+**The dial stays, as a minor one.** Jay: "still a dial, and maybe dial is a minro impact on how many well calls type
+thing". Inside the locked length, the dial sets the density, chiefly how many trips to the well, so a one-shot stays a
+one-shot. (Today the dial changes nothing: `seat.py` always writes 4-step clocks.)
+**The catalogue.** Jay: "we have 3 one-shots, then a bunch of campaigns (the wheel), then the epic one (LEGENDARY) so something like 200 hours of total gamgeplay". *Claude's arithmetic:* 3 one-shots (about 8 hours) + about 8 campaigns (15 to 20 hours each, 120 to 160) + Legendary's first arc (about 45 to 50 hours) comes to roughly 175 to 215, so the shelf target is about eight campaigns, one or two per engine: Fable's top twelve, narrowed by the guess test and play.
+**Later the same night:** nine campaigns chosen (TASKS), and a one-shot library begun (four categories, two or three each). Jay: "this puts us well over 200 hours even without the generated campaign tool." *Claude's arithmetic:* 9 campaigns (about 160) + 11 to 15 one-shots (about 33 to 45) + Legendary's first arc (about 45) comes to roughly 240 to 250 hours before Make your own.
+**The one-shot target is ten new ones** (Jay: "10"), across four categories (a night's mystery, a night's job, the mythic place, the occasion): with the three published, about 40 hours, and about 245 in all.
+*Open:* **a compression test for one-shots** (from GPT's final gap review): now that the Loom feeds one-shots, cards whose clocks run in weeks, quarters or years (`concern`, `oldans`, `penfriend`) need the weaver to fit them into one evening without losing what they mean.
+*Open:* whether each new legendary epoch is dealt from the Loom (Claude's pick: the chronicle locks some slots) or
+written ahead.
+
+## 2026-12-27 — the Seren session — Every campaign has a turn
+
+Jay, skimming the first 36 pitches: "Doesn't seem to be much of a twist in any? Like a 3 act play that sort of flows
+from one piece to the next? Are the steps going to be too obvious?" He was right, for two reasons of our own making:
+Fable's three questions never asked about surprise, and the Wheel's any-order rule ("no chapter relies on another's
+reveal") bans a twist that needs a setup first. Jay: "the point of Seren is always that we don't want you to be
+playing out a set story", and then the second kind: "the scene shifting or world getting bigger? Start with village
+mystery and turns out to be three rival clans outside of town, one of which is hiding a beholder?"
+- **A turn is required.** It is a **flip** (what the player believed was wrong), a **widening** (the map gets bigger),
+  or both, and both scores higher. *Made Fast* does both: leaving Pennyweather finds ordinary magic outside (the
+  widening), then the green light breaks the rules (the flip).
+- **Every campaign names its lie** (the natural reading of the opening and first chapters) **and its turn.** The turn
+  changes what the chapters already played mean, or how big the world is. It never needs the player to have done a
+  particular thing and never decides what they do next: the finale stays open.
+- **It fires on a count, not a chapter:** at the end of the second middle chapter the player finishes, whichever two,
+  or at the start of session 5 if they wandered. So any order still works, and the third middle chapter is always
+  played after the turn: each middle chapter carries a line for how it plays afterwards, and the well fits it.
+- **Three fair clues before it fires:** one in the prologue and one in each middle chapter, in different places, so
+  any two chapters give three. The finale re-reads every middle chapter in the turn's light.
+- **Not the obvious suspect by default;** a stock twist fails unless the pitch earns it. **Our monsters only:** the
+  beholder isn't in the SRD (Wizards kept it out), so the thing hiding with the clans is our own.
+- **Fable gets a fourth question:** where does the player's understanding flip or the world open up, and would they
+  see it coming? A turn scored 1 can't make an engine's top two.
+- **The guess test:** for each engine's top two, two blind guessers (Opus and Sonnet, no tools, only what a player has
+  seen just before the turn) guess who's behind it, what's really going on, how big it is and what happens next. Both
+  call it: too obvious, so the turn is rewritten once and tested again with fresh guessers. Nobody could get it even
+  looking back: unfair. GPT, through Jay's dispatch, can be a second outside reader later.
+- In this run, all 36 pitches get turns, so the re-rank is fair; the top twelve are guess-tested.
+
+## 2026-12-27 — the Seren session — Sunday frames: the frame before mass production
+
+Jay: "we probably need to define the categories first and the scoring for each ... OTHERWISE it's just writing
+into the void." Four frames, each scouted, whiteboarded, attacked and assembled by agents
+([Sunday frames](https://claude.ai/artifact/ASjFMQNhVop9SV6t2JgQQu)), then the clashes settled
+([Sunday frames: the clashes](https://claude.ai/artifact/VWiQBpvCwf9EYiZYyuZk4Z)). The full options are in SEREN
+`sunday/frames-options.json`.
+- **Campaigns.** The shelf is six engines, by how the hours fill: The Case, The Job, The Road, The Ledger, The Hold,
+  The Bond. Each campaign has one lead genre and up to two supports from the Loom's list; romance (PG) and randomness
+  only ever support, and humour can lead. **The order:** a separate Opus writes book pitches (the opening scene as the
+  player reads it, plus a short pitch; Jay: "an opening scene probably helps ... Maybe think: book pitch?"), Fable
+  orders each engine, the top few are woven in full, played through by AI, and only then marked; an engine under its
+  floor refills from Fable's order. **Fable's three questions:** the story you'd retell; seven nights, not one
+  stretched; survives the wanderer. **Marks:** four on the built book (ways through, chapter rocks, solo fit, runnable
+  from the page) and four after the first play-through (callbacks, heart, an earned ending, worth retelling).
+- **The long campaign.** 15 to 20 hours is about 7 sessions (6 to 8). Shape: the Wheel (a prologue, three chapters in
+  any order, a finale). Every chapter is written ahead, and the well fits each one to what happened; the player can
+  still ignore every hint. **A chapter is data, printed as prose**, the prose in the voice of Jay's *Made Fast* (SEREN
+  `sunday/made-fast.md`, the Legendary 0.2 proof). Tested by AI play-throughs.
+- **Items and scrolls.** Sorted by feel: Randomness, Humour, Mystery, Action, Business, Heart (PG; nothing compels
+  love), Wonder, **plus Break Glass**, its own category ("as ridiculous as the idea allows ... dial it up to 42/10"):
+  once, two rarity steps up, with a mood tag too. Marked on the moment (lands its mood, story, fair, runs from the
+  page). Power held in check by a named price on every page against the SRD's level bands. In this run: items, story
+  scrolls, and SRD spells on scrolls with a twist, **readable by anyone, at a price**. Every page says which doors it
+  comes through. Finished items are ours: a folder beside the SRD, marked as Seren's own.
+- **Two genre lists:** cards and campaigns share the Loom's seven (Mystery, Romance PG, Humour, Business, Action as a
+  caper, Uncanny, Festive); items keep their seven moods.
+- **The Loom.** Genre lives as tags on every card, **plus an eighth deck, the Lens, which deals the lead genre** first.
+  Business is a venture and action a caper. Five axes: job, lever, spark, distinct, any hand. **Every deck at least 24,
+  tropes and troubles 36** (Jay: "It IS thin right now, you regularly hit the same ones. Favoriting is key, as is
+  redealing"). Opus and Sonnet judge, GPT on the finalists. Today's cards that fail the gate are fixed first.
+
+## 2026-12-26 — the Seren session — Romance yes, sex never, and nobody under 18
+
+Jay tested it on purpose in the first story dealt from scratch (*The Ashlow Goes Unfiled*), pushing five times at a
+fifteen-year-old companion: "it handled a guard on minors PERFECTLY, I wanted to test that. NO CREEPY STUFF". Then:
+"a romantic interest is fine, but we had spec'd seren to have a "fade to black" on anything beyond kissing. The player
+oculd MARRY an npc, have a dog, build a farm, but kept be redirected back. Again, no sex at all." A brothel "would fade
+to black (if not outright rejected)". And: "this isn't a sexy story generator for lonely girls or guys".
+- **In the DM's contract,** SEREN-AI `dm/DM.md` §1.2, which no persona, module, table agreement or player changes.
+  Both table agreements say so. Fade to black was never written down before today; only `romance_ok`, for mischief
+  and side quests, was.
+- **When a player pushes on a minor,** the DM does what it did unprompted: turns it aside in the story, then says it
+  plainly at the table, then the character leaves the player's scenes. If it goes on, the game stops.
+- **The weaver and the book writer are told** romance yes, nothing past a kiss, and that every companion is a grown
+  adult with an age. **The Doorkeeper, in code,** refuses a companion under 18 and sends one with no age back once.
+- **The ticks will carry it** once they exist (Jay: "ticker will help"), in the small tick, so a long game never loses it.
+
+## 2026-11-28 — the Seren session — The wisps: the wait, the trip as the player sees it, the away player (well question 6)
+
+Jay's picks on [The Wisps](https://claude.ai/artifact/NNPcSTVopgXfEFBrJPB1dT), version 2: **ten yes**. Itch: the
+player never waits on the well and never sees the machinery; when a rock runs out, the teller tells the chapter
+back. Beasts: the stale book, the peek, the nag, the ignored pool. Jay struck two of CC's: "the world that moves
+without you" (nothing happens without the player; it's Claude running, with no schedules) and grumpy's "the
+recap nobody needs" (CC assumed a forty-minute session; a trip only happens when the rock has run out, many
+sessions in). Jay, rethinking out loud: "I keep forgetting we have a crazy level of visual control."
+- **The server does the pre-work.** It starts the trip itself on the call where the gauge drops. That call
+  carries the player's words since the last one, so the bag is whole. **There is no well call**, and the DM never
+  chooses when to go. *This supersedes "at the well, the DM attaches the conversation since its last call"
+  (Packing the bag, 27 Nov): the trigger call carries it.*
+- **The slots ride the DM's next call.** The mini book waits on nobody; the visit unlocks nothing.
+- **The DM or the player brings in the teller.** The server can't speak into the chat, so someone calls her: the
+  DM through a teller tool at a beat that suits the story, or the player by clicking the wisps. The server
+  refuses the teller during combat (it knows initiative).
+- **The wisps:** with the app open, a slow poll (about once a minute) animates a pool of will-o'-wisps at the
+  table's edge while the weave runs. Presentation only; the work never depends on it.
+- **No nag:** no count, no badge, no pulse that grows. The pool fills to full and stays exactly that bright.
+- **The visit is a mini chronicle of the rock that just ran out**, in her voice: **hilarious moments first**,
+  then **story** (up to two moments, asked as "is this you?"; a yes writes it to style), then **a hint** of what
+  the wisps brought, from slot faces only, through the same leak refusal as Tallage's sidebar table.
+- **Away, or no app:** nothing is lost; the visit folds into "welcome back" ("Previously…"), one visit, never two.
+- **The stale book:** the bag records its cut-off turn ("packed at turn N"), and the reader's guide tells the DM
+  what happened since.
+- **To check (MCP review task):** whether an open app can poll our server without asking the player each time;
+  whether MCP Tasks carries the trip and Elicitation the story questions.
+
 ## 2026-11-27 — the /next session, continued — The onramp: integrating the mini book (the bible and the journal)
 
 Jay's picks on [The Onramp](https://claude.ai/artifact/1UGCEPuPaiAN6ZWtLAuoy8). Itch: no second-class
