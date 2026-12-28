@@ -1,5 +1,38 @@
 # Decisions — Unstuck Games
 
+## 2026-12-28 — the Seren session — The rock is the problem, never the solution
+
+Jay: "add the rock-is-the-problem rule to DM.md". It's in SEREN `dm/DM.md` as **§1.3**: a rock names a problem as
+an outcome (the town is safe), never a method (kill the lich); **any road that resolves the rock counts**; the DM
+steers toward the problem, never toward the book's solution; §1 still holds (the world answers honestly, the dice
+bind); then play what follows. **The errand isn't the rock:** a patron's stated ask can differ from their real
+`want:`, and the party holds what it knows of that under `true / known / suspected / false`. Jay: it "fits the entire
+known/suspected/etc of the quest giver having a different motive than what's said". His example, made up on the
+spot: the player romances the lich and they leave on a trip round the world, and the town is safe, so it's a win.
+The shape is *Shrek*.
+- **Why.** The voice review of the nine campaigns (27 Dec) found no adventure in them, and the first fix both
+  reviews proposed was to write fights into every chapter. Jay: "it reads like we need to PRESCRIBE fights/conflict
+  /etc, and that isn't supposed to be our job ... they now read like a very specific CYOA story the player walks
+  out." Seren's own campaign-start rules already say "Agendas, never plot". So the seed gives the world teeth
+  (residents with wants, places, clocks, things worth having), and the DM makes the fights.
+- **Ten real tables that solved the problem by a road nobody wrote** (Jay: "Find 10 examples so you can see the
+  shape of it, that's what seren is supposed to be built for"): Critical Role's second campaign ended a war with a
+  brokered peace; a Curse of Strahd group restored Strahd's brother as ruler; a party bargained with a blue dragon
+  and met its price of "kill a god" by a trick; a too-strong green dragon's lair turned out to be its son working
+  illusions, and the DM made it a chase; two walls of force pinned a planar dragon while the party looted it; a
+  bucket from a seasick player washed a blinded triceratops's eyes in Tomb of Annihilation; a party crashed the
+  flying ship the DM gave them into the villain's lair, 40 weeks early; a vampire only a weapon "forged by mortal
+  hands" could kill died on a table edge; a DM stopped writing puzzle answers and took whatever worked; and in
+  Braunstein (1969), the game D&D grew from, the referee made up rules for what players did that nobody planned.
+  **The one that went wrong:** a final fight with an ancient red dragon, caged by a Wish and beaten in the cage,
+  which its DM found so dull he stopped running 5e for a year. The climax was only a fight.
+- **The shape:** the problem stays and the road moves; the obstacle has a want or a rule, not only hit points; the
+  answer is usually something the game already let them have; the DM asks "does this solve it?", not "is this my
+  solution?"; and a finale that is a problem survives a clever answer where a boss fight doesn't.
+- **Marked guessed in DM.md** until a play-through tests it, with a scripted player who resolves rocks sideways.
+- Sources: Wikipedia (Critical Role campaign two; Braunstein), EN World, CBR, and mein-mmo.de's write-ups of Reddit
+  threads. The "won over by a relationship" shape wasn't found in a source that could be read; Reddit couldn't be.
+
 ## 2026-12-27 — the Seren session — Three lengths: one-shot, campaign, legendary
 
 Jay: "I think we've effectively landed on one-shots, campaigns, and epic campaigns (legendary) lol which is fine,
