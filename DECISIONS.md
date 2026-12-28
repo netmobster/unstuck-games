@@ -1,8 +1,8 @@
 # Decisions — Unstuck Games
 
-## 2026-12-28 — the Seren session — The frame gets its adventure back; the nine become seed sheets
+## 2026-12-27 — the Seren session — The frame gets its adventure back; the nine become seed sheets
 
-Jay's picks, by picker, late on 28 Dec, after the voice review found no adventure in the nine and traced it to the
+Jay's picks, by picker, late on 27 Dec, after the voice review found no adventure in the nine and traced it to the
 27 Dec frame ("Business is a venture and action a caper"):
 - **The frame, all three:** fighting goes back in the genre list (Action means a fight again, not only a caper);
   one or two **adventure engines** join the six (a delve, a hunt, an expedition or a siege; drafts for Jay to pick
@@ -20,7 +20,7 @@ Jay's picks, by picker, late on 28 Dec, after the voice review found no adventur
   a fresh blind guess test, then a new GPT red-team file. Originals kept.
 - Not decided tonight: the mythic cut (tomorrow), the shared world map (filed in IDEAS).
 
-## 2026-12-28 — the Seren session — The rock is the problem, never the solution
+## 2026-12-27 — the Seren session — The rock is the problem, never the solution
 
 Jay: "add the rock-is-the-problem rule to DM.md". It's in SEREN `dm/DM.md` as **§1.3**: a rock names a problem as
 an outcome (the town is safe), never a method (kill the lich); **any road that resolves the rock counts**; the DM
